@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootConjugaison CE2 - Présent de l'Indicatif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .font-stadium {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Arrière-plan terrain de foot */
+        .pitch-bg {
+            background-color: #2e7d32;
+            background-image: 
+                linear-gradient(to bottom, rgba(255,255,255,0.15) 50%, transparent 50%),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 0px, transparent 1px);
+            background-size: 100% 80px, 40px 100%;
+        }
+
+        /* Motif du gazon */
+        .pitch-stripes {
+            background: repeating-linear-gradient(
+                0deg,
+                #2e7d32,
+                #2e7d32 40px,
+                #388e3c 40px,
+                #388e3c 80px
+            );
+        }
+
+        /* Cage de but SVG / CSS effect */
+        .goal-net {
+            background-image: radial-gradient(#ffffff 15%, transparent 16%);
+            background-size: 12px 12px;
+        }
+
+        /* Animations */
+        @keyframes kick-ball {
+            0% { transform: scale(1) translateY(0) rotate(0deg); }
+            50% { transform: scale(1.4) translateY(-120px) rotate(360deg); }
+            100% { transform: scale(0.6) translateY(-220px) rotate(720deg); }
+        }
+        .animate-kick {
+            animation: kick-ball 0.8s ease-in-out forwards;
+        }
+
+        @keyframes goal-celebrate {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+        .animate-goal {
+            animation: goal-celebrate 0.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-pulse-gentle {
+            animation: pulse-gentle 2s infinite ease-in-out;
+        }
+
+        .ball-btn {
+            transition: all 0.2s ease;
+        }
+        .ball-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+        .ball-btn:active {
+            transform: translateY(2px) scale(0.95);
+        }
+    </style>
+</head>
+<body class="pitch-stripes min-h-screen flex items-center justify-center p-2 sm:p-4 text-gray-800 relative overflow-x-hidden">
+
+    <!-- Lignes du terrain decoratives -->
+    <div class="fixed inset-4 border-4 border-white/30 rounded-3xl pointer-events-none flex flex-col justify-between">
+        <div class="w-48 h-24 border-b-4 border-x-4 border-white/30 mx-auto rounded-b-2xl"></div>
+        <div class="w-full border-t-4 border-white/20 relative flex items-center justify-center">
+            <div class="w-32 h-32 border-4 border-white/20 rounded-full absolute -top-16"></div>
+        </div>
+        <div class="w-48 h-24 border-t-4 border-x-4 border-white/30 mx-auto rounded-t-2xl"></div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="game-card" class="w-full max-w-3xl bg-slate-900/90 backdrop-blur-md text-white rounded-3xl shadow-2xl border-4 border-amber-400 p-4 sm:p-6 relative z-10 overflow-hidden">
+        
+        <!-- HEADER / SCOREBOARD -->
+        <header class="flex justify-between items-center bg-slate-800/90 p-3 rounded-2xl border-2 border-amber-400/50 mb-4">
+            <!-- Accueil & Stats -->
+            <button onclick="showScreen('welcome')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-stadium px-3 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-house"></i> MENU
+            </button>
+
+            <!-- Score match -->
+            <div class="flex items-center gap-2 bg-black/60 px-4 py-1.5 rounded-xl border border-white/20 font-stadium text-sm sm:text-base">
+                <span class="text-emerald-400">BUTS ⚽</span>
+                <span id="score-display" class="text-amber-400 text-xl sm:text-2xl ml-1">0</span>
+                <span class="text-gray-400 mx-1">/</span>
+                <span id="total-display" class="text-gray-300">10</span>
+            </div>
+
+            <!-- Niveau / Exercice -->
+            <div class="bg-emerald-600 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-trophy text-amber-300"></i>
+                <span id="mode-badge">Entraînement</span>
+            </div>
+        </header>
+
+        <!-- BARRE DE PROGRESSION -->
+        <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden border border-white/10 mb-5 relative">
+            <div id="progress-bar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-full w-0 transition-all duration-500"></div>
+        </div>
+
+        <!-- 1. ÉCRAN D'ACCUEIL -->
+        <div id="screen-welcome" class="flex flex-col items-center text-center space-y-6 py-4">
+            <div class="space-y-2">
+                <span class="bg-amber-400 text-slate-950 font-stadium px-3 py-1 rounded-full text-xs sm:text-sm tracking-wider uppercase">CE2 • Présent de l'indicatif</span>
+                <h1 class="text-3xl sm:text-5xl font-stadium text-amber-300 drop-shadow-md tracking-wide">
+                    FOOT CONJUGAISON ! ⚽
+                </h1>
+                <p class="text-gray-300 text-sm sm:text-base max-w-lg mx-auto">
+                    Entraîne ton équipe, réussis tes tirs au but et deviens le Champion de la conjugaison au Présent !
+                </p>
+            </div>
+
+            <!-- Animation Ballon -->
+            <div class="text-7xl sm:text-8xl my-2 animate-pulse-gentle">
+                ⚽️🏆
+            </div>
+
+            <!-- Sélection des Modes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+                
+                <button onclick="startMode('penalty')" class="bg-gradient-to-b from-emerald-500 to-emerald-700 hover:from-emerald-400 hover:to-emerald-600 p-4 rounded-2xl border-2 border-emerald-300 text-left space-y-2 shadow-lg transition transform hover:-translate-y-1">
+                    <div class="text-3xl">🎯</div>
+                    <div class="font-stadium text-lg text-amber-300">1. Les Pénaltys</div>
+                    <div class="text-xs text-emerald-100">Choisis la bonne forme du verbe au présent.</div>
+                </button>
+
+                <button onclick="startMode('striker')" class="bg-gradient-to-b from-blue-600 to-blue-800 hover:from-blue-500 hover:to-blue-700 p-4 rounded-2xl border-2 border-blue-300 text-left space-y-2 shadow-lg transition transform hover:-translate-y-1">
+                    <div class="text-3xl">👟</div>
+                    <div class="font-stadium text-lg text-amber-300">2. La Frappe</div>
+                    <div class="text-xs text-blue-100">Écris la terminaison manquante au clavier.</div>
+                </button>
+
+                <button onclick="startMode('var')" class="bg-gradient-to-b from-purple-600 to-purple-800 hover:from-purple-500 hover:to-purple-700 p-4 rounded-2xl border-2 border-purple-300 text-left space-y-2 shadow-lg transition transform hover:-translate-y-1">
+                    <div class="text-3xl">🖥️</div>
+                    <div class="font-stadium text-lg text-amber-300">3. Le VAR</div>
+                    <div class="text-xs text-purple-100">Repère le verbe conjugué ou l'infinitif dans la phrase.</div>
+                </button>
+            </div>
+
+            <!-- Bouton Grand Match (Tout mélanger) -->
+            <button onclick="startMode('mixed')" class="w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-stadium text-xl py-3.5 px-6 rounded-2xl shadow-xl border-2 border-amber-200 transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-play"></i> JOUER LE GRAND MATCH CHAMPIONSHIP (10 Q)
+            </button>
+        </div>
+
+        <!-- 2. ÉCRAN DU JEU -->
+        <div id="screen-game" class="hidden flex-col space-y-4">
+            
+            <!-- STADE & CONSEIL ENTRAÎNEUR -->
+            <div id="question-box" class="bg-slate-800 rounded-2xl p-4 sm:p-5 border-2 border-amber-400/40 relative">
+                
+                <!-- Fanion consigne -->
+                <div class="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
+                    <span id="instruction-title" class="text-xs sm:text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn"></i> Consigne du Coach
+                    </span>
+                    <span id="question-count-badge" class="text-xs bg-slate-700 px-2.5 py-1 rounded-full text-gray-300 font-bold">
+                        Question 1/10
+                    </span>
+                </div>
+
+                <!-- Texte de la phrase à résoudre -->
+                <div id="sentence-container" class="text-xl sm:text-3xl text-center font-bold my-4 min-h-[60px] flex items-center justify-center gap-2 flex-wrap text-white leading-relaxed">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- ZONE D'ACTION / INTERACTION (Varie selon le mode) -->
+            
+            <!-- MODE 1 : CHOIX MULTIPLE (PÉNALTYS) -->
+            <div id="action-penalty" class="grid grid-cols-2 gap-3 sm:gap-4 my-2">
+                <!-- 4 boutons ballons dynamiques -->
+            </div>
+
+            <!-- MODE 2 : TERMINAISON A ÉCRIRE (FRAPPE) -->
+            <div id="action-striker" class="hidden flex-col items-center space-y-4 my-2">
+                <div class="flex items-center justify-center gap-2 bg-slate-800 p-3 rounded-2xl border-2 border-amber-400/50 w-full max-w-md">
+                    <span id="stem-display" class="font-stadium text-2xl text-amber-300">jou</span>
+                    <input type="text" id="ending-input" maxlength="6" placeholder="..." autocomplete="off" autocorrect="off" spellcheck="false" class="w-28 sm:w-36 h-12 bg-slate-900 border-2 border-emerald-400 rounded-xl text-center font-stadium text-2xl text-emerald-300 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-300">
+                    <button onclick="submitStrikerAnswer()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-stadium px-4 py-3 rounded-xl text-lg shadow-md transition">
+                        TIRER ! ⚽
+                    </button>
+                </div>
+
+                <!-- Clavier virtuel rapide terminaisons pour tablette/mobile -->
+                <div class="flex flex-wrap justify-center gap-1.5 max-w-md">
+                    <button onclick="addEnding('e')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-e</button>
+                    <button onclick="addEnding('es')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-es</button>
+                    <button onclick="addEnding('ons')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-ons</button>
+                    <button onclick="addEnding('ez')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-ez</button>
+                    <button onclick="addEnding('ent')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-ent</button>
+                    <button onclick="addEnding('s')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-s</button>
+                    <button onclick="addEnding('t')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-t</button>
+                    <button onclick="addEnding('d')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-sm">-d</button>
+                    <button onclick="clearEnding()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 rounded-lg text-sm"><i class="fa-solid fa-erase"></i> EFFACER</button>
+                </div>
+            </div>
+
+            <!-- MODE 3 : DÉTECTEUR VAR (CLIC SUR MOT) -->
+            <div id="action-var" class="hidden text-center text-sm text-gray-300">
+                <i class="fa-solid fa-hand-pointer animate-bounce mr-1"></i> Cliquez directement sur le bon mot dans la phrase ci-dessus !
+            </div>
+
+            <!-- EXPLICATION / RAPPEL DU COACH (Visible après validation) -->
+            <div id="coach-explanation" class="hidden bg-slate-800/95 border-2 rounded-2xl p-4 transition-all">
+                <div class="flex items-start gap-3">
+                    <div id="coach-avatar" class="text-3xl sm:text-4xl">👨‍🏫</div>
+                    <div class="space-y-1 flex-1">
+                        <div id="coach-verdict" class="font-stadium text-base sm:text-lg"></div>
+                        <div id="coach-rule" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></div>
+                    </div>
+                </div>
+                <button onclick="nextQuestion()" class="mt-3 w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-stadium py-2.5 rounded-xl text-base transition shadow-md">
+                    QUESTION SUIVANTE <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. ÉCRAN DE FIN DE MATCH -->
+        <div id="screen-result" class="hidden flex-col items-center text-center space-y-5 py-6">
+            <div id="result-trophy" class="text-7xl sm:text-8xl animate-bounce">
+                🏆
+            </div>
+
+            <div class="space-y-1">
+                <h2 id="result-title" class="text-3xl sm:text-4xl font-stadium text-amber-300">FIN DU MATCH !</h2>
+                <p id="result-subtitle" class="text-gray-300 text-base">Superbe performance sur le terrain !</p>
+            </div>
+
+            <!-- Tableau récapitulatif -->
+            <div class="bg-slate-800 p-5 rounded-2xl border-2 border-amber-400/40 w-full max-w-md space-y-3">
+                <div class="flex justify-between items-center text-lg border-b border-white/10 pb-2">
+                    <span class="text-gray-300 font-bold">Buts marqués :</span>
+                    <span id="final-goals" class="font-stadium text-2xl text-emerald-400">0 / 10</span>
+                </div>
+                <div class="flex justify-between items-center text-lg">
+                    <span class="text-gray-300 font-bold">Trophée obtenu :</span>
+                    <span id="final-rank" class="font-stadium text-xl text-amber-300">Ballon d'Or ⚽</span>
+                </div>
+            </div>
+
+            <!-- Boutons actions -->
+            <div class="flex gap-4 w-full max-w-md">
+                <button onclick="showScreen('welcome')" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-stadium text-base py-3 rounded-xl border border-white/20">
+                    MENU
+                </button>
+                <button onclick="startMode(currentMode)" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-stadium text-base py-3 rounded-xl shadow-lg">
+                    REJOUER ⚽
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE JEU -->
+    <script>
+        // BASE DE DONNÉES DE CONJUGAISON (CE2 - Présent de l'indicatif)
+        const questionsDatabase = [
+            // --- EXERCICE 1 : PÉNALTY (Choix multiple) ---
+            {
+                mode: 'penalty',
+                instruction: "TIR AU BUT : Choisis le verbe correctement conjugué !",
+                sentence: "Les joueurs _______ le ballon avec précision.",
+                verb: "passer",
+                options: ["passent", "passe", "passons", "passer"],
+                correct: "passent",
+                rule: "Avec 'Les joueurs' (qui peut être remplacé par 'ils' au pluriel), la terminaison des verbes du 1er groupe au présent est toujours **-ent**."
+            },
+            {
+                mode: 'penalty',
+                instruction: "TIR AU BUT : Choisis le verbe correctement conjugué !",
+                sentence: "Nous _______ le match à la télévision.",
+                verb: "regarder",
+                options: ["regardons", "regardez", "regarde", "regardent"],
+                correct: "regardons",
+                rule: "Avec le sujet **'Nous'**, la terminaison des verbes au présent finit presque toujours par **-ons**."
+            },
+            {
+                mode: 'penalty',
+                instruction: "TIR AU BUT : Choisis le verbe correctement conjugué !",
+                sentence: "Tu _______ le terrain à toute vitesse.",
+                verb: "traverser",
+                options: ["traverse", "traverses", "traversez", "traversent"],
+                correct: "traverses",
+                rule: "Avec **'Tu'**, n'oublie jamais le petit serpent : la terminaison prend toujours un **-s** !"
+            },
+            {
+                mode: 'penalty',
+                instruction: "TIR AU BUT : Choisis le verbe du 2ème groupe !",
+                sentence: "L'attaquant _______ sa frappe dans la lucarne.",
+                verb: "réussir",
+                options: ["réussit", "réussis", "réussissent", "réussir"],
+                correct: "réussit",
+                rule: "Au présent, les verbes du 2ème groupe comme *réussir* font **-is, -is, -it**. Avec *L'attaquant* (il), la terminaison est **-it**."
+            },
+            {
+                mode: 'penalty',
+                instruction: "TIR AU BUT : Attention au verbe irrégulier (3ème groupe) !",
+                sentence: "Les supporters _______ un grand drapeau.",
+                verb: "faire",
+                options: ["font", "faisons", "faites", "fontes"],
+                correct: "font",
+                rule: "Le verbe **faire** est très particulier au présent : *ils / elles* **font** !"
+            },
+            {
+                mode: 'penalty',
+                instruction: "TIR AU BUT : Verbe ALLER (3ème groupe)",
+                sentence: "Je _______ au stade ce soir pour encourager mon équipe.",
+                verb: "aller",
+                options: ["vais", "va", "vas", "allons"],
+                correct: "vais",
+                rule: "Le verbe **aller** change au présent : *Je* **vais** (avec un -s à la fin)."
+            },
+            {
+                mode: 'penalty',
+                instruction: "TIR AU BUT : Verbe PRENDRE",
+                sentence: "Vous _______ vos gourdes d'eau avant l'entraînement.",
+                verb: "prendre",
+                options: ["prenez", "prends", "prenons", "prennent"],
+                correct: "prenez",
+                rule: "Avec le sujet **'Vous'**, la terminaison est pratiquement toujours **-ez** !"
+            },
+
+            // --- EXERCICE 2 : LA FRAPPE (Saisie terminaison) ---
+            {
+                mode: 'striker',
+                instruction: "LA FRAPPE : Écris la terminaison manquante du verbe !",
+                sentenceBefore: "Le gardien arrêt",
+                sentenceAfter: " le ballon de justesse !",
+                stem: "arrêt",
+                correctEnding: "e",
+                rule: "Le sujet est *Le gardien* (il). Pour un verbe du 1er groupe (*arrêter*), la terminaison avec *il* est **-e**."
+            },
+            {
+                mode: 'striker',
+                instruction: "LA FRAPPE : Écris la terminaison manquante du verbe !",
+                sentenceBefore: "Les défenseurs finiss",
+                sentenceAfter: " leur échauffement.",
+                stem: "finiss",
+                correctEnding: "ent",
+                rule: "Le sujet est *Les défenseurs* (ils). Pour les verbes du 2ème groupe (*finir*), le pluriel s'écrit avec **-issent** / **-ent**."
+            },
+            {
+                mode: 'striker',
+                instruction: "LA FRAPPE : Écris la terminaison manquante du verbe !",
+                sentenceBefore: "Nous gagn",
+                sentenceAfter: " le tournoi de football !",
+                stem: "gagn",
+                correctEnding: "ons",
+                rule: "Avec le sujet **Nous**, la terminaison du verbe au présent est **-ons**."
+            },
+            {
+                mode: 'striker',
+                instruction: "LA FRAPPE : Écris la terminaison manquante du verbe !",
+                sentenceBefore: "Tu peind",
+                sentenceAfter: " le maillot de ton équipe.",
+                stem: "peind",
+                correctEnding: "s",
+                rule: "Avec **Tu**, les verbes comme *prendre* ou *peindre* gardent leur **-d** et prennent un **-s** final (*tu peinds*)."
+            },
+            {
+                mode: 'striker',
+                instruction: "LA FRAPPE : Écris la terminaison du verbe VOULOIR !",
+                sentenceBefore: "Il veu",
+                sentenceAfter: " marquer un but magnifique.",
+                stem: "veu",
+                correctEnding: "t",
+                rule: "Au présent, les verbes *pouvoir* et *vouloir* se terminent par **-x, -x, -t** (*je veux, tu veux, il veut*)."
+            },
+
+            // --- EXERCICE 3 : LE VAR (Trouver le verbe conjugué ou infinitif) ---
+            {
+                mode: 'var',
+                instruction: "DÉTECTEUR VAR : Clique sur le VERBE CONJUGUÉ dans la phrase !",
+                words: ["L'arbitre", "siffle", "la", "fin", "du", "match."],
+                targetIndex: 1, // "siffle"
+                targetType: "verbe conjugué",
+                rule: "Le verbe conjugué est **siffle** (verbe *siffler* conjugué au présent avec le sujet *L'arbitre*)."
+            },
+            {
+                mode: 'var',
+                instruction: "DÉTECTEUR VAR : Clique sur le VERBE À L'INFINITIF !",
+                words: ["Le", "joueur", "aime", "marquer", "des", "buts."],
+                targetIndex: 3, // "marquer"
+                targetType: "verbe à l'infinitif",
+                rule: "**marquer** est à l'infinitif (il se termine par -er et n'est pas conjugué après le verbe *aime*)."
+            },
+            {
+                mode: 'var',
+                instruction: "DÉTECTEUR VAR : Clique sur le VERBE CONJUGUÉ !",
+                words: ["Elles", "courent", "vite", "sur", "le", "terrain."],
+                targetIndex: 1, // "courent"
+                targetType: "verbe conjugué",
+                rule: "**courent** est le verbe *courir* conjugué au présent avec le sujet *Elles*."
+            },
+            {
+                mode: 'var',
+                instruction: "DÉTECTEUR VAR : Clique sur le VERBE À L'INFINITIF !",
+                words: ["Il", "faut", "s'entraîner", "tous", "les", "jours."],
+                targetIndex: 2, // "s'entraîner"
+                targetType: "verbe à l'infinitif",
+                rule: "**s'entraîner** est le verbe à l'infinitif (nom du verbe non transformé)."
+            },
+            {
+                mode: 'var',
+                instruction: "DÉTECTEUR VAR : Clique sur le VERBE CONJUGUÉ !",
+                words: ["Vous", "choisissez", "les", "crampons", "jaunes."],
+                targetIndex: 1, // "choisissez"
+                targetType: "verbe conjugué",
+                rule: "**choisissez** est le verbe *choisir* (2ème groupe) conjugué avec le sujet *Vous*."
+            }
+        ];
+
+        // ÉTATS DE LA PARTIE
+        let currentMode = 'mixed';
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let selectedWordIndex = null;
+
+        // SYNTHÉTISEUR AUDIO (Web Audio API sans fichier externe)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'goal') {
+                    // Sifflet arbitre + Son de But
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1500, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(1800, audioCtx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(1500, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.4);
+
+                    // Applaudissements synthétisés légers après sifflet
+                    setTimeout(() => {
+                        const osc2 = audioCtx.createOscillator();
+                        const gain2 = audioCtx.createGain();
+                        osc2.connect(gain2);
+                        gain2.connect(audioCtx.destination);
+                        osc2.type = 'triangle';
+                        osc2.frequency.setValueAtTime(440, audioCtx.currentTime);
+                        osc2.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3);
+                        gain2.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                        gain2.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                        osc2.start();
+                        osc2.stop(audioCtx.currentTime + 0.3);
+                    }, 200);
+
+                } else if (type === 'miss') {
+                    // Carton jaune / Tir manqué
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(250, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.05);
+                }
+            } catch (e) {
+                // Audio non disponible
+            }
+        }
+
+        // GESTION DES ÉCRANS
+        function showScreen(screenId) {
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById(`screen-${screenId}`).classList.remove('hidden');
+        }
+
+        // DÉMARRER UN MODE DE JEU
+        function startMode(mode) {
+            currentMode = mode;
+            score = 0;
+            currentIndex = 0;
+
+            // Filtrer les questions
+            if (mode === 'mixed') {
+                // Mélanger tout le catalogue et prendre 10 questions
+                activeQuestions = [...questionsDatabase].sort(() => 0.5 - Math.random()).slice(0, 10);
+                document.getElementById('mode-badge').innerText = "Grand Match";
+            } else {
+                activeQuestions = questionsDatabase.filter(q => q.mode === mode);
+                document.getElementById('mode-badge').innerText = 
+                    mode === 'penalty' ? "Pénaltys" : (mode === 'striker' ? "La Frappe" : "Le VAR");
+            }
+
+            document.getElementById('score-display').innerText = score;
+            document.getElementById('total-display').innerText = activeQuestions.length;
+
+            showScreen('game');
+            loadQuestion();
+        }
+
+        // CHARGER LA QUESTION EN COURS
+        function loadQuestion() {
+            const q = activeQuestions[currentIndex];
+            
+            // Re-initialiser les composants
+            document.getElementById('coach-explanation').classList.add('hidden');
+            document.getElementById('instruction-title').innerHTML = `<i class="fa-solid fa-bullhorn"></i> ${q.instruction}`;
+            document.getElementById('question-count-badge').innerText = `Question ${currentIndex + 1}/${activeQuestions.length}`;
+            
+            // Mise à jour de la barre de progression
+            const pct = (currentIndex / activeQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            // Cacher les différentes zones d'action
+            document.getElementById('action-penalty').classList.add('hidden');
+            document.getElementById('action-striker').classList.add('hidden');
+            document.getElementById('action-var').classList.add('hidden');
+
+            const container = document.getElementById('sentence-container');
+            container.innerHTML = '';
+
+            // 1. CHARGEMENT SELON LE TYPE D'EXERCICE
+            if (q.mode === 'penalty') {
+                document.getElementById('action-penalty').classList.remove('hidden');
+                
+                // Afficher la phrase avec un trou stylisé
+                const parts = q.sentence.split('_______');
+                container.innerHTML = `
+                    <span>${parts[0]}</span>
+                    <span id="blank-target" class="border-b-4 border-amber-400 text-amber-300 px-3 py-1 bg-slate-900/60 rounded-xl min-w-[120px] inline-block text-center shadow-inner">?</span>
+                    <span>${parts[1]}</span>
+                `;
+
+                // Générer les boutons ballons de foot
+                const penaltyBox = document.getElementById('action-penalty');
+                penaltyBox.innerHTML = '';
+                
+                // Mélanger les options
+                const shuffledOpts = [...q.options].sort(() => 0.5 - Math.random());
+                
+                shuffledOpts.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "ball-btn bg-slate-800 hover:bg-slate-700 border-2 border-emerald-400/60 hover:border-emerald-300 p-3 sm:p-4 rounded-2xl flex items-center justify-center gap-3 font-stadium text-lg sm:text-xl text-white shadow-lg";
+                    btn.innerHTML = `<span class="text-2xl">⚽</span> <span>${opt}</span>`;
+                    btn.onclick = () => validatePenalty(opt);
+                    penaltyBox.appendChild(btn);
+                });
+
+            } else if (q.mode === 'striker') {
+                document.getElementById('action-striker').classList.remove('hidden');
+
+                container.innerHTML = `
+                    <span>${q.sentenceBefore}</span><span class="text-emerald-400 underline font-stadium decoration-amber-400">${q.stem}</span><span id="ending-target" class="text-amber-300 underline font-stadium">...</span><span>${q.sentenceAfter}</span>
+                `;
+
+                document.getElementById('stem-display').innerText = q.stem;
+                const input = document.getElementById('ending-input');
+                input.value = '';
+                input.focus();
+
+            } else if (q.mode === 'var') {
+                document.getElementById('action-var').classList.remove('hidden');
+                selectedWordIndex = null;
+
+                // Afficher chaque mot sous forme de bouton cliquable
+                q.words.forEach((word, idx) => {
+                    const wordBtn = document.createElement('button');
+                    wordBtn.className = "var-word bg-slate-800 hover:bg-amber-400 hover:text-slate-950 border border-white/20 px-3 py-2 rounded-xl transition transform hover:scale-105 font-bold text-lg sm:text-2xl m-1 shadow-sm";
+                    wordBtn.innerText = word;
+                    wordBtn.onclick = () => validateVar(idx);
+                    container.appendChild(wordBtn);
+                });
+            }
+        }
+
+        // CLAVIER VIRTUEL TERMINAISON
+        function addEnding(letters) {
+            playSound('click');
+            const input = document.getElementById('ending-input');
+            input.value += letters;
+            document.getElementById('ending-target').innerText = input.value;
+        }
+
+        function clearEnding() {
+            playSound('click');
+            const input = document.getElementById('ending-input');
+            input.value = '';
+            document.getElementById('ending-target').innerText = '...';
+        }
+
+        // Ecouter la saisie réelle dans l'input
+        document.getElementById('ending-input').addEventListener('input', (e) => {
+            document.getElementById('ending-target').innerText = e.target.value || '...';
+        });
+
+        document.getElementById('ending-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                submitStrikerAnswer();
+            }
+        });
+
+        // VALIDATIONS DES RÉPONSES
+
+        // 1. Validation Pénalty
+        function validatePenalty(selectedOption) {
+            const q = activeQuestions[currentIndex];
+            const isCorrect = (selectedOption === q.correct);
+            
+            document.getElementById('blank-target').innerText = selectedOption;
+            document.getElementById('blank-target').className = isCorrect 
+                ? "border-b-4 border-emerald-400 text-emerald-300 px-3 py-1 bg-emerald-950/80 rounded-xl inline-block text-center animate-bounce"
+                : "border-b-4 border-rose-500 text-rose-300 px-3 py-1 bg-rose-950/80 rounded-xl inline-block text-center";
+
+            // Désactiver les boutons ballons
+            const btns = document.querySelectorAll('#action-penalty button');
+            btns.forEach(b => b.disabled = true);
+
+            showFeedback(isCorrect, q.rule, `La bonne réponse était : <strong>${q.correct}</strong>.`);
+        }
+
+        // 2. Validation Striker (Saisie terminaison)
+        function submitStrikerAnswer() {
+            const q = activeQuestions[currentIndex];
+            const inputVal = document.getElementById('ending-input').value.trim().toLowerCase();
+            const isCorrect = (inputVal === q.correctEnding.toLowerCase());
+
+            showFeedback(isCorrect, q.rule, `La bonne terminaison était : <strong>-${q.correctEnding}</strong> (${q.stem}${q.correctEnding}).`);
+        }
+
+        // 3. Validation VAR (Clic mot)
+        function validateVar(wordIndex) {
+            const q = activeQuestions[currentIndex];
+            const isCorrect = (wordIndex === q.targetIndex);
+
+            const wordsBtns = document.querySelectorAll('#sentence-container button');
+            wordsBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.targetIndex) {
+                    btn.className = "bg-emerald-500 text-slate-950 font-stadium px-3 py-2 rounded-xl text-lg sm:text-2xl m-1 border-2 border-white animate-bounce";
+                } else if (idx === wordIndex && !isCorrect) {
+                    btn.className = "bg-rose-600 text-white font-stadium px-3 py-2 rounded-xl text-lg sm:text-2xl m-1";
+                }
+            });
+
+            showFeedback(isCorrect, q.rule, `Le mot recherché (${q.targetType}) était : <strong>${q.words[q.targetIndex]}</strong>.`);
+        }
+
+        // AFFICHER LE RAPPEL DU COACH / CORRECTION
+        function showFeedback(isCorrect, ruleText, solutionDetail) {
+            const coachBox = document.getElementById('coach-explanation');
+            const verdict = document.getElementById('coach-verdict');
+            const ruleDisplay = document.getElementById('coach-rule');
+            const avatar = document.getElementById('coach-avatar');
+
+            coachBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                playSound('goal');
+                score++;
+                document.getElementById('score-display').innerText = score;
+
+                coachBox.className = "bg-emerald-950/90 border-2 border-emerald-400 rounded-2xl p-4 transition-all shadow-xl animate-goal";
+                avatar.innerText = "⚽️";
+                verdict.className = "font-stadium text-emerald-400 text-lg sm:text-xl flex items-center gap-2";
+                verdict.innerHTML = `<i class="fa-solid fa-circle-check"></i> BUT MAGNIFIQUE ! C'est exact !`;
+                ruleDisplay.innerHTML = `${ruleText}`;
+            } else {
+                playSound('miss');
+                coachBox.className = "bg-rose-950/90 border-2 border-rose-500 rounded-2xl p-4 transition-all shadow-xl";
+                avatar.innerText = "🟨";
+                verdict.className = "font-stadium text-amber-400 text-lg sm:text-xl flex items-center gap-2";
+                verdict.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> TIR MANQUÉ / HORS-JEU !`;
+                ruleDisplay.innerHTML = `${solutionDetail}<br><span class="text-amber-200 mt-1 inline-block">💡 <strong>Rappel de la règle :</strong> ${ruleText}</span>`;
+            }
+        }
+
+        // QUESTION SUIVANTE OU FIN DE MATCH
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < activeQuestions.length) {
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        // FIN DU MATCH
+        function endGame() {
+            showScreen('result');
+            document.getElementById('progress-bar').style.width = `100%`;
+            document.getElementById('final-goals').innerText = `${score} / ${activeQuestions.length}`;
+
+            const trophy = document.getElementById('result-trophy');
+            const title = document.getElementById('result-title');
+            const subtitle = document.getElementById('result-subtitle');
+            const rank = document.getElementById('final-rank');
+
+            const ratio = score / activeQuestions.length;
+
+            if (ratio === 1) {
+                trophy.innerText = "🏆🥇";
+                title.innerText = "CHAMPIONS DU MONDE !";
+                subtitle.innerText = "Un sans-faute parfait ! La coupe est à toi !";
+                rank.innerText = "Ballon d'Or ✨";
+            } else if (ratio >= 0.7) {
+                trophy.innerText = "🥈⚽";
+                title.innerText = "VICTOIRE EN FINALE !";
+                subtitle.innerText = "Très grand match ! Tu maîtrises super bien la conjugaison.";
+                rank.innerText = "Capitaine de l'Équipe 🌟";
+            } else if (ratio >= 0.5) {
+                trophy.innerText = "🥉🌱";
+                title.innerText = "MATCH NUL HONORABLE !";
+                subtitle.innerText = "Bon effort ! Relis bien les conseils du coach pour progresser.";
+                rank.innerText = "Titulaire en L1 ⚽";
+            } else {
+                trophy.innerText = "👟💪";
+                title.innerText = "RETOUR À L'ENTRAÎNEMENT !";
+                subtitle.innerText = "N'abandonne pas ! Révise bien les terminaisons au présent.";
+                rank.innerText = "Espoir du Centre 🐾";
+            }
+        }
+    </script>
+</body>
+</html>

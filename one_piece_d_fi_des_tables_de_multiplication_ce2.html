@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>One Piece - La Chasse aux Multiplications (CE2)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment-bg: #f6ead4;
+            --parchment-dark: #e6d1ab;
+            --parchment-border: #8b5a2b;
+            --ocean-deep: #0c4a6e;
+            --ocean-light: #0284c7;
+            --pirate-red: #dc2626;
+            --pirate-gold: #f59e0b;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: radial-gradient(circle at top, #0ea5e9 0%, #0369a1 45%, #082f49 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-pirate {
+            font-family: 'Pirata One', cursive;
+            letter-spacing: 0.04em;
+        }
+
+        /* Effet Parchemin / Avis de Recherche */
+        .wanted-poster {
+            background-color: var(--parchment-bg);
+            background-image: 
+                radial-gradient(rgba(139, 90, 43, 0.08) 1px, transparent 0),
+                linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(214, 184, 135, 0.35) 100%);
+            background-size: 16px 16px, 100% 100%;
+            border: 4px solid #5c3a21;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(139, 90, 43, 0.25);
+        }
+
+        /* Vagues animées en arrière-plan */
+        .ocean-waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 90px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C150,90 350,0 600,40 C850,80 1050,10 1200,40 L1200,120 L0,120 Z' fill='%230284c7' fill-opacity='0.35'/%3E%3C/svg%3E") repeat-x;
+            background-size: 600px 90px;
+            animation: waveMove 12s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-600px); }
+        }
+
+        /* Animations de feedback */
+        @keyframes popBounce {
+            0% { transform: scale(0.92); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+
+        @keyframes pulseUrgent {
+            0%, 100% { transform: scale(1); background-color: #dc2626; }
+            50% { transform: scale(1.05); background-color: #991b1b; }
+        }
+
+        .anim-pop { animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .anim-shake { animation: shakeError 0.4s ease-in-out; }
+        .anim-urgent { animation: pulseUrgent 0.8s infinite; }
+
+        /* Touches du pavé numérique 3D */
+        .keypad-btn {
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            box-shadow: 0 4px 0 #78350f;
+        }
+        .keypad-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #78350f;
+        }
+
+        .keypad-btn-validate {
+            box-shadow: 0 4px 0 #14532d;
+        }
+        .keypad-btn-validate:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #14532d;
+        }
+
+        .keypad-btn-clear {
+            box-shadow: 0 4px 0 #7f1d1d;
+        }
+        .keypad-btn-clear:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #7f1d1d;
+        }
+    </style>
+</head>
+<body class="text-stone-900 flex flex-col items-center justify-between p-2 sm:p-4 relative">
+
+    <!-- Décor vagues -->
+    <div class="ocean-waves"></div>
+
+    <!-- EN-TÊTE : Titre, Prime (Berrys), Rang & Son -->
+    <header class="w-full max-w-2xl z-10 flex flex-wrap items-center justify-between gap-2 bg-amber-950/85 backdrop-blur-sm text-amber-50 px-3 py-2.5 rounded-2xl border-2 border-amber-500/60 shadow-lg">
+        <div class="flex items-center gap-2.5">
+            <!-- Icône Chapeau de Paille SVG -->
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-amber-400 flex items-center justify-center border-2 border-amber-900 shadow-inner shrink-0">
+                <svg viewBox="0 0 64 64" class="w-8 h-8">
+                    <ellipse cx="32" cy="40" rx="28" ry="9" fill="#facc15" stroke="#713f12" stroke-width="3"/>
+                    <path d="M16 38 C16 20, 48 20, 48 38 Z" fill="#fde047" stroke="#713f12" stroke-width="3"/>
+                    <path d="M16 33 Q32 37 48 33 L48 38 Q32 42 16 38 Z" fill="#dc2626"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="font-pirate text-xl sm:text-2xl text-amber-300 leading-none tracking-wider">GRAND LINE MATHS</h1>
+                <p id="rank-badge" class="text-xs sm:text-sm font-semibold text-sky-200">Rang : Mousse de l'Équipage</p>
+            </div>
+        </div>
+
+        <!-- Compteur de Prime en Berrys + Bouton Audio -->
+        <div class="flex items-center gap-2">
+            <div class="bg-stone-900/90 border border-amber-400/70 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-inner">
+                <span class="text-amber-400 font-bold text-base sm:text-lg">฿</span>
+                <span id="berry-display" class="font-bold text-amber-300 text-sm sm:text-base tracking-wide">0</span>
+            </div>
+            <button id="sound-toggle" aria-label="Activer ou couper le son" class="p-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white border border-amber-400 transition">
+                <span id="sound-icon" class="text-lg">🔊</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENEUR PRINCIPAL -->
+    <main class="w-full max-w-2xl my-auto py-3 z-10 flex flex-col gap-3">
+
+        <!-- BARRE DE CONFIGURATION (Type d'exercice + Tables + Chrono) -->
+        <section id="control-bar" class="bg-white/95 backdrop-blur rounded-2xl p-3 shadow-md border-2 border-sky-800/40 flex flex-col gap-2.5">
+            
+            <!-- Ligne 1 : Sélecteur du type d'exercice (Classique / À trou / Mixte) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pb-2 border-b border-stone-200">
+                <span class="text-xs sm:text-sm font-bold text-sky-950 flex items-center gap-1.5">
+                    <span>🧭</span> <span>Épreuve :</span>
+                </span>
+                <div class="grid grid-cols-3 gap-1.5 flex-1 sm:max-w-md" role="group" aria-label="Type d'exercice">
+                    <button type="button" id="ex-type-classic" data-extype="classic" class="ex-type-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-stone-950 border-2 border-amber-800 shadow-sm transition">
+                        ⚔️ Classique
+                    </button>
+                    <button type="button" id="ex-type-hole" data-extype="hole" class="ex-type-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-stone-800 border-2 border-amber-800/40 transition">
+                        🧩 À trou
+                    </button>
+                    <button type="button" id="ex-type-mixed" data-extype="mixed" class="ex-type-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-stone-800 border-2 border-amber-800/40 transition">
+                        🎲 Mixte
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ligne 2 : Sélecteur de tables + Mode Libre / Chrono 3 min -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <label for="table-select" class="text-xs sm:text-sm font-bold text-sky-950 whitespace-nowrap">🗺️ Cap :</label>
+                    <select id="table-select" class="w-full sm:w-auto bg-amber-50 border-2 border-amber-700/50 text-stone-900 text-xs sm:text-sm font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:border-amber-600">
+                        <option value="adaptive" selected>🏴‍☠️ Aventure CE2 (Focus 4, 6, 7, 8, 9)</option>
+                        <option value="hard_only">🔥 Défi Capitaines (Tables 4, 6, 7, 8, 9)</option>
+                        <option value="2">Table de 2</option>
+                        <option value="3">Table de 3</option>
+                        <option value="4">Table de 4 ⭐</option>
+                        <option value="5">Table de 5</option>
+                        <option value="6">Table de 6 ⭐</option>
+                        <option value="7">Table de 7 ⭐</option>
+                        <option value="8">Table de 8 ⭐</option>
+                        <option value="9">Table de 9 ⭐</option>
+                        <option value="10">Table de 10</option>
+                    </select>
+                </div>
+
+                <!-- Boutons Mode Libre vs Chrono 3 minutes -->
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button id="btn-mode-free" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white border-2 border-sky-800 shadow-sm transition">
+                        ⚓ Mode Libre
+                    </button>
+                    <button id="btn-mode-chrono" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-stone-950 border-2 border-amber-800 shadow-sm flex items-center justify-center gap-1 transition">
+                        <span>⏱️</span> Chrono 3 min
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANDEAU CHRONO 3 MINUTES (Masqué en mode libre) -->
+        <section id="chrono-panel" class="hidden bg-stone-900 text-white rounded-2xl p-3 border-2 border-amber-500 shadow-lg">
+            <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">⏱️</span>
+                    <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">Défi Contre-la-Montre</span>
+                </div>
+                <div id="chrono-timer" class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-400 px-2.5 py-0.5 rounded-lg bg-stone-800">
+                    03:00
+                </div>
+                <button id="btn-stop-chrono" class="text-xs bg-red-600 hover:bg-red-700 px-2.5 py-1.5 rounded-lg font-bold">
+                    Arrêter
+                </button>
+            </div>
+            <!-- Barre de progression du temps -->
+            <div class="w-full h-3 bg-stone-700 rounded-full overflow-hidden border border-stone-600">
+                <div id="chrono-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-red-500 transition-all duration-500" style="width: 100%;"></div>
+            </div>
+        </section>
+
+        <!-- CARTE PRINCIPALE : AVIS DE RECHERCHE (WANTED) -->
+        <section id="game-card" class="wanted-poster rounded-3xl p-4 sm:p-6 flex flex-col items-center relative">
+            
+            <!-- En-tête WANTED -->
+            <div class="w-full flex items-center justify-between border-b-2 border-amber-900/30 pb-2 mb-3">
+                <span id="difficulty-tag" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-800/15 text-amber-950 border border-amber-900/30">
+                    Cap : Grand Line
+                </span>
+                <span class="font-pirate text-2xl sm:text-3xl text-stone-900 tracking-widest">WANTED</span>
+                <div id="combo-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-600 text-white shadow-sm opacity-0 transition-opacity">
+                    🔥 Série x0
+                </div>
+            </div>
+
+            <!-- Indicateur de révision ciblée si erreur précédente -->
+            <div id="remediation-banner" class="hidden mb-2 px-3 py-1 rounded-full bg-purple-700 text-white text-xs font-bold flex items-center gap-1.5 shadow">
+                <span>🎯</span> <span>Revanche du pirate ! Concentre-toi bien :</span>
+            </div>
+
+            <!-- Zone du calcul (Dynamique pour Classique et Multiplication à trou) -->
+            <div id="question-box" class="my-2 sm:my-4 flex flex-col items-center justify-center w-full">
+                <div id="equation-slots" class="flex items-center justify-center gap-2 sm:gap-4 text-4xl sm:text-6xl font-extrabold text-stone-900 tracking-tight flex-wrap">
+                    <!-- Les 3 emplacements (Facteur A × Facteur B = Produit) sont rendus dynamiquement ici -->
+                </div>
+            </div>
+
+            <!-- Zone de Feedback bienveillant -->
+            <div id="feedback-box" class="min-h-[48px] w-full flex items-center justify-center my-2 px-3 text-center">
+                <p id="feedback-text" class="text-sm sm:text-base font-bold text-stone-700">
+                    Trouve le résultat pour augmenter ta prime !
+                </p>
+            </div>
+
+            <!-- CLAVIER NUMÉRIQUE TACTILE GRAND FORMAT (Adapté CE2 / Mobile / Tablette) -->
+            <div id="numpad" class="w-full max-w-sm grid grid-cols-3 gap-2 sm:gap-2.5 mt-1">
+                <button type="button" data-num="1" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">1</button>
+                <button type="button" data-num="2" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">2</button>
+                <button type="button" data-num="3" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">3</button>
+                
+                <button type="button" data-num="4" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">4</button>
+                <button type="button" data-num="5" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">5</button>
+                <button type="button" data-num="6" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">6</button>
+                
+                <button type="button" data-num="7" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">7</button>
+                <button type="button" data-num="8" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">8</button>
+                <button type="button" data-num="9" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">9</button>
+                
+                <button type="button" id="btn-clear" class="keypad-btn-clear bg-red-600 hover:bg-red-700 text-white font-bold text-lg sm:text-xl py-3 sm:py-3.5 rounded-2xl border-2 border-red-900 flex items-center justify-center">
+                    ⌫ Effacer
+                </button>
+                <button type="button" data-num="0" class="keypad-btn bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-stone-900 font-extrabold text-2xl sm:text-3xl py-3 sm:py-3.5 rounded-2xl border-2 border-amber-800">0</button>
+                <button type="button" id="btn-validate" class="keypad-btn-validate bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg sm:text-xl py-3 sm:py-3.5 rounded-2xl border-2 border-emerald-950 flex items-center justify-center">
+                    ✔ Valider
+                </button>
+            </div>
+
+            <!-- Pied de l'avis de recherche -->
+            <div class="w-full flex items-center justify-between text-xs text-stone-600 font-semibold mt-4 pt-2 border-t border-amber-900/20">
+                <span>MARINE • DEAD OR ALIVE</span>
+                <span id="stats-mini">Réussites : 0 / 0</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODALE DE FIN DE CHRONO (3 MINUTES) -->
+    <div id="chrono-modal" class="hidden fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="wanted-poster w-full max-w-md rounded-3xl p-6 text-center anim-pop">
+            <div class="font-pirate text-4xl text-red-700 mb-1">FIN DU CHRONO !</div>
+            <p class="text-sm font-bold text-stone-700 mb-4">Voici le bilan de ton expédition de 3 minutes :</p>
+            
+            <div class="bg-white/90 rounded-2xl p-4 border-2 border-amber-800/40 space-y-2.5 mb-4 text-left">
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-stone-700">✅ Bonnes réponses :</span>
+                    <span id="summary-correct" class="font-extrabold text-xl text-emerald-700">0</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-stone-700">🎯 Précision :</span>
+                    <span id="summary-accuracy" class="font-extrabold text-lg text-sky-800">0%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-stone-700">💰 Prime gagnée :</span>
+                    <span id="summary-berries" class="font-extrabold text-lg text-amber-600">+ 0 ฿</span>
+                </div>
+            </div>
+
+            <!-- Liste des calculs à revoir si erreurs -->
+            <div id="summary-mistakes-box" class="hidden mb-4 text-left">
+                <p class="text-xs font-bold uppercase text-red-800 mb-1.5">📜 Calculs à réviser :</p>
+                <div id="summary-mistakes-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto bg-red-50 p-2.5 rounded-xl border border-red-200">
+                </div>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button id="btn-modal-free" class="flex-1 py-3 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm shadow">
+                    ⚓ Mode Libre
+                </button>
+                <button id="btn-modal-replay" class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-extrabold text-sm border-2 border-amber-800 shadow">
+                    🔄 Rejouer 3 min
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. SYNTHÉTISEUR AUDIO WEB AUDIO API (Effets sonores sans fichiers externes)
+         * ============================================================================
+         */
+        class PirateAudio {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        this.ctx = new AudioContext();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, duration, delay = 0, gainVal = 0.15) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    
+                    gain.gain.setValueAtTime(gainVal, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+                    
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                } catch (e) {
+                    // Ignorer si l'audio est bloqué par le navigateur
+                }
+            }
+
+            playClick() {
+                this.playTone(520, 'triangle', 0.05, 0, 0.08);
+            }
+
+            playSuccess(combo = 1) {
+                // Mélodie pièce d'or / Berry qui monte selon le combo
+                const base = Math.min(523.25 + (combo * 25), 780);
+                this.playTone(base, 'sine', 0.12, 0, 0.18);
+                this.playTone(base * 1.25, 'sine', 0.22, 0.09, 0.2);
+            }
+
+            playError() {
+                this.playTone(190, 'sawtooth', 0.18, 0, 0.14);
+                this.playTone(150, 'sawtooth', 0.25, 0.14, 0.14);
+            }
+
+            playTickUrgent() {
+                this.playTone(880, 'sine', 0.07, 0, 0.1);
+            }
+
+            playFanfare() {
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, idx) => {
+                    this.playTone(n, 'triangle', 0.25, idx * 0.11, 0.18);
+                });
+            }
+        }
+
+        const audio = new PirateAudio();
+
+        /**
+         * ============================================================================
+         * 2. ALGORITHME ADAPTATIF DE MULTIPLICATION (CE2 : Tables 2 à 10)
+         *    - Priorité élevée sur les tables difficiles : 4, 6, 7, 8, 9 (78%)
+         *    - Priorité sur les multiplicateurs difficiles (x4, x6, x7, x8, x9)
+         *    - Support des formats : Classique [a × b = ?] et À trou [a × ? = c] / [? × b = c]
+         *    - Répétition espacée / remédiation sur les erreurs (2 réussites requises)
+         * ============================================================================
+         */
+        class MultiplicationEngine {
+            constructor() {
+                // Poids des tables en mode "Aventure CE2" (Tables 2 à 10)
+                // Total = 100 : Tables [4, 6, 7, 8, 9] = 78% de probabilité !
+                this.tableWeights = {
+                    2: 5,
+                    3: 7,
+                    4: 14, // Prioritaire
+                    5: 6,
+                    6: 16, // Prioritaire
+                    7: 17, // Prioritaire
+                    8: 17, // Prioritaire
+                    9: 14, // Prioritaire
+                    10: 4
+                };
+
+                // Poids des multiplicateurs (1 à 10) pour éviter trop de x1 ou x10 faciles
+                this.multiplierWeights = {
+                    1: 2,
+                    2: 6,
+                    3: 9,
+                    4: 14, // Difficile
+                    5: 8,
+                    6: 15, // Difficile
+                    7: 16, // Difficile
+                    8: 16, // Difficile
+                    9: 11, // Difficile
+                    10: 3
+                };
+
+                // File de remédiation : Map<"a_b_holePos", { a, b, holePos, streakNeeded }>
+                this.remediationQueue = new Map();
+                this.lastQuestionKey = null;
+                this.lastHolePos = null;
+                this.questionsSinceRemediation = 0;
+            }
+
+            pickWeighted(weightsObj) {
+                const entries = Object.entries(weightsObj);
+                const totalWeight = entries.reduce((sum, [, w]) => sum + w, 0);
+                let rand = Math.random() * totalWeight;
+                for (const [val, weight] of entries) {
+                    rand -= weight;
+                    if (rand <= 0) return parseInt(val, 10);
+                }
+                return parseInt(entries[0][0], 10);
+            }
+
+            /**
+             * Détermine quelle position est manquante ('a', 'b', ou 'product')
+             * - 'classic' : toujours 'product' -> [a × b = ?]
+             * - 'hole'    : alterne aléatoirement entre 'product', 'b' et 'a' -> [a × b = ?], [a × ? = c], [? × b = c]
+             * - 'mixed'   : 50% classique ('product'), 50% à trou ('a' ou 'b')
+             */
+            chooseHolePosition(exerciseType) {
+                if (exerciseType === 'classic') {
+                    return 'product';
+                }
+                if (exerciseType === 'mixed') {
+                    if (Math.random() < 0.5) return 'product';
+                    return Math.random() < 0.5 ? 'b' : 'a';
+                }
+                // Mode 'hole' (Multiplication à trou) : alterne entre les 3 formats
+                // Légère priorité aux trous sur les facteurs (40% 'a', 40% 'b', 20% 'product')
+                const r = Math.random();
+                let chosen;
+                if (r < 0.40) chosen = 'a';
+                else if (r < 0.80) chosen = 'b';
+                else chosen = 'product';
+
+                // Éviter de répéter 3 fois le même emplacement si possible
+                if (chosen === this.lastHolePos && Math.random() < 0.5) {
+                    const others = ['a', 'b', 'product'].filter(p => p !== chosen);
+                    chosen = others[Math.floor(Math.random() * others.length)];
+                }
+                return chosen;
+            }
+
+            buildQuestionObject(a, b, holePos, isRemediation) {
+                const product = a * b;
+                let expectedAnswer;
+                if (holePos === 'a') expectedAnswer = a;
+                else if (holePos === 'b') expectedAnswer = b;
+                else expectedAnswer = product;
+
+                this.lastHolePos = holePos;
+                return {
+                    a,
+                    b,
+                    product,
+                    holePos, // 'a', 'b' ou 'product'
+                    answer: expectedAnswer,
+                    isRemediation
+                };
+            }
+
+            nextQuestion(modeFilter = 'adaptive', exerciseType = 'classic') {
+                this.questionsSinceRemediation++;
+
+                // 1. Vérifier s'il y a une erreur passée à retravailler (toutes les 2 à 3 questions)
+                if (this.remediationQueue.size > 0 && this.questionsSinceRemediation >= 2) {
+                    const candidates = Array.from(this.remediationQueue.entries())
+                        .filter(([key]) => key !== this.lastQuestionKey);
+
+                    if (candidates.length > 0) {
+                        const [chosenKey, item] = candidates[Math.floor(Math.random() * candidates.length)];
+                        this.lastQuestionKey = chosenKey;
+                        this.questionsSinceRemediation = 0;
+                        return this.buildQuestionObject(item.a, item.b, item.holePos, true);
+                    }
+                }
+
+                // 2. Sinon, générer une nouvelle question selon le filtre sélectionné
+                let a, b, holePos, key;
+                let attempts = 0;
+
+                do {
+                    if (modeFilter === 'adaptive') {
+                        a = this.pickWeighted(this.tableWeights);
+                        b = this.pickWeighted(this.multiplierWeights);
+                    } else if (modeFilter === 'hard_only') {
+                        const hardTables = { 4: 18, 6: 20, 7: 22, 8: 22, 9: 18 };
+                        a = this.pickWeighted(hardTables);
+                        b = this.pickWeighted(this.multiplierWeights);
+                    } else {
+                        // Table précise choisie (ex: "7")
+                        a = parseInt(modeFilter, 10);
+                        b = this.pickWeighted(this.multiplierWeights);
+                    }
+
+                    // Varier l'ordre d'affichage (ex: 7 x 4 ou 4 x 7) pour consolider la commutativité
+                    if (modeFilter === 'adaptive' || modeFilter === 'hard_only') {
+                        if (Math.random() < 0.45) {
+                            [a, b] = [b, a];
+                        }
+                    }
+
+                    holePos = this.chooseHolePosition(exerciseType);
+                    key = `${a}x${b}_${holePos}`;
+                    attempts++;
+                } while (key === this.lastQuestionKey && attempts < 12);
+
+                this.lastQuestionKey = key;
+                return this.buildQuestionObject(a, b, holePos, false);
+            }
+
+            recordResult(q, isCorrect) {
+                const key = `${q.a}x${q.b}_${q.holePos}`;
+                if (!isCorrect) {
+                    // L'enfant devra réussir ce calcul 2 fois pour le sortir de la file de révision
+                    this.remediationQueue.set(key, {
+                        a: q.a,
+                        b: q.b,
+                        holePos: q.holePos,
+                        streakNeeded: 2
+                    });
+                } else if (this.remediationQueue.has(key)) {
+                    const entry = this.remediationQueue.get(key);
+                    entry.streakNeeded -= 1;
+                    if (entry.streakNeeded <= 0) {
+                        this.remediationQueue.delete(key);
+                    }
+                }
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 3. GESTION DE L'ÉTAT DU JEU, DES RANGS PIRATES ET DU CHRONO 3 MINUTES
+         * ============================================================================
+         */
+        const PIRATE_RANKS = [
+            { minBerries: 0, title: "Mousse de l'Équipage" },
+            { minBerries: 5000000, title: "Navigateur d'East Blue" },
+            { minBerries: 15000000, title: "Combattant de Grand Line" },
+            { minBerries: 35000000, title: "Supernova (100M+)" },
+            { minBerries: 70000000, title: "Grand Corsaire" },
+            { minBerries: 120000000, title: "Empereur des Mers (Yonko)" },
+            { minBerries: 200000000, title: "Roi des Pirates ! 👑" }
+        ];
+
+        const HARD_TABLES = [4, 6, 7, 8, 9];
+
+        const state = {
+            berries: 0,
+            combo: 0,
+            totalAnswered: 0,
+            totalCorrect: 0,
+            currentInput: "",
+            currentQuestion: null,
+            tableFilter: "adaptive",
+            exerciseType: "classic", // 'classic' | 'hole' | 'mixed'
+            isWaitingNext: false,
+
+            // État Chrono 3 minutes (180 secondes)
+            isChronoMode: false,
+            chronoSecondsLeft: 180,
+            chronoInterval: null,
+            sessionCorrect: 0,
+            sessionTotal: 0,
+            sessionBerriesStart: 0,
+            sessionMistakes: new Map()
+        };
+
+        const engine = new MultiplicationEngine();
+
+        // Éléments DOM
+        const elEquationSlots = document.getElementById('equation-slots');
+        const elFeedbackText = document.getElementById('feedback-text');
+        const elBerryDisplay = document.getElementById('berry-display');
+        const elRankBadge = document.getElementById('rank-badge');
+        const elComboBadge = document.getElementById('combo-badge');
+        const elDifficultyTag = document.getElementById('difficulty-tag');
+        const elRemediationBanner = document.getElementById('remediation-banner');
+        const elStatsMini = document.getElementById('stats-mini');
+        const elGameCard = document.getElementById('game-card');
+
+        // Références dynamiques vers la case mystère active
+        let elActiveAnswerBox = null;
+        let elActiveAnswerText = null;
+
+        // Éléments Chrono
+        const elChronoPanel = document.getElementById('chrono-panel');
+        const elChronoTimer = document.getElementById('chrono-timer');
+        const elChronoBar = document.getElementById('chrono-bar');
+        const elBtnModeFree = document.getElementById('btn-mode-free');
+        const elBtnModeChrono = document.getElementById('btn-mode-chrono');
+        const elChronoModal = document.getElementById('chrono-modal');
+
+        function formatBerries(num) {
+            return num.toLocaleString('fr-FR');
+        }
+
+        function formatQuestionSummary(q) {
+            const left = q.holePos === 'a' ? `[${q.a}]` : q.a;
+            const right = q.holePos === 'b' ? `[${q.b}]` : q.b;
+            const prod = q.holePos === 'product' ? `[${q.product}]` : q.product;
+            return `${left} × ${right} = ${prod}`;
+        }
+
+        function updateRankAndBerries() {
+            elBerryDisplay.textContent = formatBerries(state.berries);
+            let currentRank = PIRATE_RANKS[0].title;
+            for (const r of PIRATE_RANKS) {
+                if (state.berries >= r.minBerries) {
+                    currentRank = r.title;
+                }
+            }
+            elRankBadge.textContent = `Rang : ${currentRank}`;
+        }
+
+        function updateComboBadge() {
+            if (state.combo >= 2) {
+                elComboBadge.textContent = `🔥 Série x${state.combo}`;
+                elComboBadge.classList.remove('opacity-0');
+            } else {
+                elComboBadge.classList.add('opacity-0');
+            }
+        }
+
+        /**
+         * Construit visuellement l'équation [A × B = C] en mettant en évidence
+         * la case mystère (?) selon que holePos vaut 'a', 'b' ou 'product'.
+         */
+        function renderEquation(q) {
+            elEquationSlots.innerHTML = "";
+
+            const createKnownSlot = (val) => {
+                const span = document.createElement('span');
+                span.className = "bg-amber-200/75 px-3.5 sm:px-4 py-2 rounded-2xl border-2 border-amber-900/30 shadow-inner";
+                span.textContent = val;
+                return span;
+            };
+
+            const createOperatorSlot = (symbol, colorClass) => {
+                const span = document.createElement('span');
+                span.className = `${colorClass} text-3xl sm:text-5xl font-black`;
+                span.textContent = symbol;
+                return span;
+            };
+
+            const createMysterySlot = () => {
+                const box = document.createElement('div');
+                box.className = "min-w-[84px] sm:min-w-[112px] h-[64px] sm:h-[78px] bg-white border-4 border-sky-600 ring-4 ring-sky-300/60 rounded-2xl flex items-center justify-center shadow-inner px-3 transition-all";
+                const text = document.createElement('span');
+                text.className = "text-4xl sm:text-5xl text-sky-500 font-extrabold";
+                text.textContent = "?";
+                box.appendChild(text);
+
+                elActiveAnswerBox = box;
+                elActiveAnswerText = text;
+                return box;
+            };
+
+            // Emplacement 1 : Facteur A
+            elEquationSlots.appendChild(q.holePos === 'a' ? createMysterySlot() : createKnownSlot(q.a));
+            // Opérateur ×
+            elEquationSlots.appendChild(createOperatorSlot('×', 'text-red-700'));
+            // Emplacement 2 : Facteur B
+            elEquationSlots.appendChild(q.holePos === 'b' ? createMysterySlot() : createKnownSlot(q.b));
+            // Opérateur =
+            elEquationSlots.appendChild(createOperatorSlot('=', 'text-stone-700'));
+            // Emplacement 3 : Produit
+            elEquationSlots.appendChild(q.holePos === 'product' ? createMysterySlot() : createKnownSlot(q.product));
+        }
+
+        function loadNextQuestion() {
+            state.isWaitingNext = false;
+            state.currentInput = "";
+
+            const q = engine.nextQuestion(state.tableFilter, state.exerciseType);
+            state.currentQuestion = q;
+
+            renderEquation(q);
+
+            // Badge difficulté / type d'épreuve
+            const isHard = HARD_TABLES.includes(q.a) || HARD_TABLES.includes(q.b);
+            const isHole = (q.holePos === 'a' || q.holePos === 'b');
+
+            if (isHole) {
+                elDifficultyTag.textContent = "🧩 Équation Mystère (Bonus +)";
+                elDifficultyTag.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-sky-800 text-amber-200 border border-sky-950 shadow-sm";
+            } else if (isHard) {
+                elDifficultyTag.textContent = "⭐ Table Capitaine (Bonus +)";
+                elDifficultyTag.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-red-700 text-amber-200 border border-red-900 shadow-sm";
+            } else {
+                elDifficultyTag.textContent = "⚓ Cap : Grand Line";
+                elDifficultyTag.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-amber-800/15 text-amber-950 border border-amber-900/30";
+            }
+
+            // Bannière si question de révision ciblée
+            if (q.isRemediation) {
+                elRemediationBanner.classList.remove('hidden');
+            } else {
+                elRemediationBanner.classList.add('hidden');
+            }
+
+            if (isHole) {
+                elFeedbackText.textContent = "Trouve le nombre manquant dans la case bleue !";
+            } else {
+                elFeedbackText.textContent = "À toi de jouer, moussaillon !";
+            }
+            elFeedbackText.className = "text-sm sm:text-base font-bold text-stone-700";
+        }
+
+        function appendDigit(digit) {
+            if (state.isWaitingNext || !elActiveAnswerText) return;
+            if (state.currentInput.length >= 3) return; // Max 3 chiffres (ex: 100)
+            audio.playClick();
+            state.currentInput += digit;
+            elActiveAnswerText.textContent = state.currentInput;
+            elActiveAnswerText.className = "text-4xl sm:text-5xl text-sky-950 font-extrabold";
+        }
+
+        function clearInput() {
+            if (state.isWaitingNext || !elActiveAnswerText) return;
+            audio.playClick();
+            state.currentInput = state.currentInput.slice(0, -1);
+            if (state.currentInput === "") {
+                elActiveAnswerText.textContent = "?";
+                elActiveAnswerText.className = "text-4xl sm:text-5xl text-sky-500 font-extrabold";
+            } else {
+                elActiveAnswerText.textContent = state.currentInput;
+            }
+        }
+
+        function submitAnswer() {
+            if (state.isWaitingNext || state.currentInput === "") return;
+
+            const userVal = parseInt(state.currentInput, 10);
+            const q = state.currentQuestion;
+            const isCorrect = (userVal === q.answer);
+
+            state.isWaitingNext = true;
+            state.totalAnswered++;
+            if (state.isChronoMode) state.sessionTotal++;
+
+            engine.recordResult(q, isCorrect);
+
+            if (isCorrect) {
+                state.totalCorrect++;
+                state.combo++;
+                if (state.isChronoMode) state.sessionCorrect++;
+
+                // Calcul de la prime en Berrys (Bonus si table difficile ou multiplication à trou)
+                const isHard = HARD_TABLES.includes(q.a) || HARD_TABLES.includes(q.b);
+                const isHole = (q.holePos === 'a' || q.holePos === 'b');
+                let baseGain = isHard ? 2500000 : 1000000;
+                if (isHole) baseGain += 1000000; // Prime supplémentaire pour les trous !
+                const comboBonus = Math.min(state.combo - 1, 5) * 500000;
+                const totalGain = baseGain + comboBonus;
+                state.berries += totalGain;
+
+                audio.playSuccess(state.combo);
+                updateRankAndBerries();
+                updateComboBadge();
+
+                elActiveAnswerBox.className = "min-w-[84px] sm:min-w-[112px] h-[64px] sm:h-[78px] bg-emerald-50 border-4 border-emerald-600 ring-4 ring-emerald-300/60 rounded-2xl flex items-center justify-center shadow-inner px-3 transition-all";
+                elActiveAnswerText.className = "text-4xl sm:text-5xl text-emerald-700 font-extrabold";
+
+                elGameCard.classList.remove('anim-pop');
+                void elGameCard.offsetWidth;
+                elGameCard.classList.add('anim-pop');
+
+                const messages = [
+                    `Bravo ! + ${formatBerries(totalGain)} ฿ !`,
+                    `En plein dans le mille ! + ${formatBerries(totalGain)} ฿ !`,
+                    `Superbe coup de sabre ! + ${formatBerries(totalGain)} ฿ !`,
+                    `Gomu Gomu no... JUSTE ! + ${formatBerries(totalGain)} ฿ !`
+                ];
+                elFeedbackText.textContent = messages[Math.floor(Math.random() * messages.length)];
+                elFeedbackText.className = "text-sm sm:text-base font-extrabold text-emerald-700";
+
+                elStatsMini.textContent = `Réussites : ${state.totalCorrect} / ${state.totalAnswered}`;
+
+                // Passage rapide à la question suivante
+                setTimeout(() => {
+                    if (!state.isChronoMode || state.chronoSecondsLeft > 0) {
+                        loadNextQuestion();
+                    }
+                }, state.isChronoMode ? 650 : 950);
+
+            } else {
+                // Erreur : pédagogie positive et mémorisation pour révision
+                state.combo = 0;
+                updateComboBadge();
+                audio.playError();
+
+                if (state.isChronoMode) {
+                    const exprLabel = formatQuestionSummary(q);
+                    state.sessionMistakes.set(exprLabel, q.answer);
+                }
+
+                elActiveAnswerBox.className = "min-w-[84px] sm:min-w-[112px] h-[64px] sm:h-[78px] bg-red-50 border-4 border-red-600 ring-4 ring-red-300/60 rounded-2xl flex items-center justify-center shadow-inner px-3 transition-all";
+                elActiveAnswerText.className = "text-4xl sm:text-5xl text-red-700 font-extrabold line-through";
+
+                elGameCard.classList.remove('anim-shake');
+                void elGameCard.offsetWidth;
+                elGameCard.classList.add('anim-shake');
+
+                elFeedbackText.innerHTML = `Oups ! La réponse était <span class="underline">${q.answer}</span> (${q.a} × ${q.b} = ${q.product}).`;
+                elFeedbackText.className = "text-sm sm:text-base font-extrabold text-red-700";
+
+                elStatsMini.textContent = `Réussites : ${state.totalCorrect} / ${state.totalAnswered}`;
+
+                // Laisser un peu plus de temps pour lire la bonne réponse
+                setTimeout(() => {
+                    if (!state.isChronoMode || state.chronoSecondsLeft > 0) {
+                        loadNextQuestion();
+                    }
+                }, state.isChronoMode ? 1600 : 2200);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 4. GESTION DU MODE CHRONO 3 MINUTES (180 SECONDES)
+         * ============================================================================
+         */
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function startChronoMode() {
+            stopChronoInterval();
+            state.isChronoMode = true;
+            state.chronoSecondsLeft = 180; // 3 minutes exactes
+            state.sessionCorrect = 0;
+            state.sessionTotal = 0;
+            state.sessionBerriesStart = state.berries;
+            state.sessionMistakes.clear();
+
+            // Mise à jour UI des boutons de mode
+            elBtnModeChrono.className = "flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white border-2 border-red-900 shadow-inner flex items-center justify-center gap-1";
+            elBtnModeFree.className = "flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-700 transition";
+
+            elChronoPanel.classList.remove('hidden');
+            elChronoModal.classList.add('hidden');
+            updateChronoDisplay();
+            loadNextQuestion();
+
+            state.chronoInterval = setInterval(() => {
+                state.chronoSecondsLeft--;
+                updateChronoDisplay();
+
+                if (state.chronoSecondsLeft <= 15 && state.chronoSecondsLeft > 0) {
+                    audio.playTickUrgent();
+                }
+
+                if (state.chronoSecondsLeft <= 0) {
+                    finishChronoMode();
+                }
+            }, 1000);
+        }
+
+        function stopChronoInterval() {
+            if (state.chronoInterval) {
+                clearInterval(state.chronoInterval);
+                state.chronoInterval = null;
+            }
+        }
+
+        function switchToFreeMode() {
+            stopChronoInterval();
+            state.isChronoMode = false;
+            elChronoPanel.classList.add('hidden');
+            elChronoModal.classList.add('hidden');
+
+            elBtnModeFree.className = "flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white border-2 border-sky-800 shadow-sm transition";
+            elBtnModeChrono.className = "flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-stone-950 border-2 border-amber-800 shadow-sm flex items-center justify-center gap-1 transition";
+            
+            loadNextQuestion();
+        }
+
+        function updateChronoDisplay() {
+            elChronoTimer.textContent = formatTime(state.chronoSecondsLeft);
+            const pct = (state.chronoSecondsLeft / 180) * 100;
+            elChronoBar.style.width = `${pct}%`;
+
+            if (state.chronoSecondsLeft <= 15) {
+                elChronoTimer.className = "font-mono text-xl sm:text-2xl font-extrabold text-white px-2.5 py-0.5 rounded-lg anim-urgent";
+            } else if (state.chronoSecondsLeft <= 45) {
+                elChronoTimer.className = "font-mono text-xl sm:text-2xl font-extrabold text-amber-400 px-2.5 py-0.5 rounded-lg bg-stone-800";
+            } else {
+                elChronoTimer.className = "font-mono text-xl sm:text-2xl font-extrabold text-emerald-400 px-2.5 py-0.5 rounded-lg bg-stone-800";
+            }
+        }
+
+        function finishChronoMode() {
+            stopChronoInterval();
+            state.isWaitingNext = true;
+            audio.playFanfare();
+
+            const accuracy = state.sessionTotal > 0
+                ? Math.round((state.sessionCorrect / state.sessionTotal) * 100)
+                : 0;
+            const gainedBerries = state.berries - state.sessionBerriesStart;
+
+            document.getElementById('summary-correct').textContent = `${state.sessionCorrect} / ${state.sessionTotal}`;
+            document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('summary-berries').textContent = `+ ${formatBerries(gainedBerries)} ฿`;
+
+            const mistakesBox = document.getElementById('summary-mistakes-box');
+            const mistakesList = document.getElementById('summary-mistakes-list');
+            mistakesList.innerHTML = "";
+
+            if (state.sessionMistakes.size > 0) {
+                mistakesBox.classList.remove('hidden');
+                state.sessionMistakes.forEach((ans, expr) => {
+                    const badge = document.createElement('span');
+                    badge.className = "text-xs font-bold bg-white text-red-900 px-2.5 py-1 rounded-lg border border-red-300 shadow-sm";
+                    badge.textContent = expr;
+                    mistakesList.appendChild(badge);
+                });
+            } else {
+                mistakesBox.classList.add('hidden');
+            }
+
+            elChronoModal.classList.remove('hidden');
+        }
+
+        /**
+         * ============================================================================
+         * 5. ÉCOUTEURS D'ÉVÉNEMENTS (Tactile, Souris & Clavier Physique)
+         * ============================================================================
+         */
+        document.querySelectorAll('.ex-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosenType = btn.getAttribute('data-extype');
+                if (state.exerciseType === chosenType) return;
+
+                state.exerciseType = chosenType;
+                audio.playClick();
+
+                // Mise à jour visuelle des onglets d'épreuve
+                document.querySelectorAll('.ex-type-btn').forEach(b => {
+                    if (b.getAttribute('data-extype') === chosenType) {
+                        b.className = "ex-type-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-stone-950 border-2 border-amber-800 shadow-sm transition";
+                    } else {
+                        b.className = "ex-type-btn py-1.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-stone-800 border-2 border-amber-800/40 transition";
+                    }
+                });
+
+                loadNextQuestion();
+            });
+        });
+
+        document.querySelectorAll('[data-num]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                appendDigit(btn.getAttribute('data-num'));
+            });
+        });
+
+        document.getElementById('btn-clear').addEventListener('click', clearInput);
+        document.getElementById('btn-validate').addEventListener('click', submitAnswer);
+
+        // Support du clavier physique (Ordinateur)
+        document.addEventListener('keydown', (e) => {
+            if (!elChronoModal.classList.contains('hidden')) return;
+            if (e.key >= '0' && e.key <= '9') {
+                appendDigit(e.key);
+            } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                clearInput();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                submitAnswer();
+            }
+        });
+
+        // Changement de cap (sélection des tables)
+        document.getElementById('table-select').addEventListener('change', (e) => {
+            state.tableFilter = e.target.value;
+            audio.playClick();
+            loadNextQuestion();
+        });
+
+        // Boutons Mode Libre / Chrono 3 min
+        elBtnModeChrono.addEventListener('click', () => {
+            audio.playClick();
+            startChronoMode();
+        });
+
+        elBtnModeFree.addEventListener('click', () => {
+            audio.playClick();
+            switchToFreeMode();
+        });
+
+        document.getElementById('btn-stop-chrono').addEventListener('click', () => {
+            audio.playClick();
+            finishChronoMode();
+        });
+
+        document.getElementById('btn-modal-replay').addEventListener('click', () => {
+            audio.playClick();
+            startChronoMode();
+        });
+
+        document.getElementById('btn-modal-free').addEventListener('click', () => {
+            audio.playClick();
+            switchToFreeMode();
+        });
+
+        // Activation / Désactivation du son
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+            audio.enabled = !audio.enabled;
+            document.getElementById('sound-icon').textContent = audio.enabled ? '🔊' : '🔇';
+            if (audio.enabled) audio.playClick();
+        });
+
+        // Lancement initial au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            updateRankAndBerries();
+            loadNextQuestion();
+        });
+    </script>
+</body>
+</html>

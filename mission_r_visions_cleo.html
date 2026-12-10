@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mission Révisions CLEO — CE1 / CE2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices adaptées aux enfants : Andika / Nunito pour une lecture fluide et arrondie -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+          },
+          colors: {
+            cleoGreen: {
+              light: '#e8f5ee',
+              soft: '#d1eadc',
+              DEFAULT: '#4a9d73',
+              dark: '#357a57',
+              accent: '#2b6648'
+            },
+            cleoBlue: {
+              light: '#e7f0fa',
+              soft: '#d0e2f5',
+              DEFAULT: '#4d82be',
+              dark: '#36659c',
+              accent: '#274d7a'
+            },
+            cleoAmber: {
+              light: '#fef6e6',
+              DEFAULT: '#e59f24',
+              dark: '#b87a10'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f4f6f8;
+      background-image: radial-gradient(#dce3ea 1px, transparent 1px);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Effet de soulignement manuscrit style stylo bille bleu */
+    .hand-underline {
+      position: relative;
+      display: inline-block;
+      color: #1e40af;
+      font-weight: 800;
+    }
+    .hand-underline::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: -3px;
+      height: 4px;
+      background: #2563eb;
+      border-radius: 4px;
+      transform: rotate(-1deg);
+    }
+
+    /* Encadré manuscrit CLEO pour l'infinitif */
+    .cleo-input-box {
+      border: 2.5px solid #4d82be;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: inset 0 2px 4px rgba(77, 130, 190, 0.12);
+      transition: all 0.2s ease;
+    }
+    .cleo-input-box:focus-within {
+      border-color: #274d7a;
+      box-shadow: 0 0 0 4px rgba(77, 130, 190, 0.2);
+    }
+
+    /* Animation rebond doux */
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Pastilles numérotées style CLEO (1 2 3 4 5) */
+    .cleo-step-badge {
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- EN-TÊTE MISSION RÉVISIONS CLEO -->
+  <header class="bg-white border-b-2 border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-3xl mx-auto px-3 py-2.5 sm:px-5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-cleoBlue to-cleoGreen flex items-center justify-center text-white shadow-md transform -rotate-3">
+          <span class="text-xl sm:text-2xl">🕵️</span>
+        </div>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl font-bold leading-tight text-slate-800">
+            Mission Révisions <span class="text-cleoBlue">CLÉO</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs font-bold text-slate-500">CE1 / CE2 • Objectif Évaluation !</p>
+        </div>
+      </div>
+
+      <!-- Compteur d'étoiles et série -->
+      <div class="flex items-center gap-2">
+        <div id="streak-badge" class="hidden sm:flex items-center gap-1 bg-orange-100 text-orange-700 px-2.5 py-1 rounded-xl text-xs font-extrabold border border-orange-200" title="Série de bonnes réponses">
+          <span>🔥</span> <span id="streak-count">0</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3 py-1.5 rounded-xl text-sm font-extrabold border border-amber-300 shadow-inner">
+          <span>⭐</span> <span id="total-stars">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRE DE NAVIGATION PAR COULEURS DU CAHIER CLEO -->
+    <nav class="max-w-3xl mx-auto px-2 pb-2 pt-1 grid grid-cols-4 gap-1.5 sm:gap-2">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all bg-slate-800 text-white shadow">
+        <span>🗺️</span> <span>QG Mission</span>
+      </button>
+      <button onclick="switchTab('green')" id="nav-green" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cleoGreen-light text-cleoGreen-dark border-2 border-cleoGreen/30 hover:bg-cleoGreen-soft">
+        <span class="w-3 h-3 rounded-full bg-cleoGreen inline-block"></span> <span>g, ge, gu</span>
+      </button>
+      <button onclick="switchTab('blue')" id="nav-blue" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cleoBlue-light text-cleoBlue-dark border-2 border-cleoBlue/30 hover:bg-cleoBlue-soft">
+        <span class="w-3 h-3 rounded-full bg-cleoBlue inline-block"></span> <span>Infinitif</span>
+      </button>
+      <button onclick="switchTab('exam')" id="nav-exam" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all bg-cleoAmber-light text-cleoAmber-dark border-2 border-cleoAmber/40 hover:bg-amber-100">
+        <span>🏆</span> <span>Défi Éval</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main id="app-content" class="flex-1 max-w-3xl w-full mx-auto px-3 py-4 sm:px-5 sm:py-6">
+    <!-- Injecté dynamiquement par JavaScript -->
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="text-center py-3 text-xs text-slate-400 font-semibold">
+    Basé sur le cahier CLÉO • Pages Vertes (22, 27, 31, 35, 41) & Pages Bleues (28, 35, 43, 47)
+  </footer>
+
+<script>
+/**
+ * ============================================================================
+ * DONNÉES PÉDAGOGIQUES (FIDÈLES AU CAHIER CLÉO + ENRICHISSEMENTS)
+ * ============================================================================
+ */
+
+// 1. MINI-JEU INTRUS PAGE 22 (Tableau de classement g, ge, gu)
+const INTRUDER_COLUMNS = [
+  {
+    title: "Colonne « gi » (son [ʒ])",
+    rule: "Devant i, la lettre g fait le son [ʒ] toute seule !",
+    words: [
+      { word: "une girafe", isIntruder: false, reason: "g + i = son [ʒ]" },
+      { word: "fragile", isIntruder: false, reason: "g + i = son [ʒ]" },
+      { word: "une bougie", isIntruder: false, reason: "g + i = son [ʒ]" },
+      { word: "aiguisé", isIntruder: true, reason: "Intrus ! On entend [g], il faut écrire « gui » (aiguisé)." }
+    ]
+  },
+  {
+    title: "Colonne « geo » (son [ʒ])",
+    rule: "Devant o, il faut ajouter un « e » (ge) pour garder le son [ʒ].",
+    words: [
+      { word: "un plongeon", isIntruder: false, reason: "ge + o = son [ʒ]" },
+      { word: "une nageoire", isIntruder: false, reason: "ge + o = son [ʒ]" },
+      { word: "nous mangeons", isIntruder: false, reason: "ge + o = son [ʒ]" },
+      { word: "un dragon", isIntruder: true, reason: "Intrus ! On entend [g], donc on écrit juste « g » (dragon)." }
+    ]
+  },
+  {
+    title: "Colonne « gui » (son [g])",
+    rule: "Devant i, il faut ajouter un « u » (gu) pour faire le son [g].",
+    words: [
+      { word: "une guitare", isIntruder: false, reason: "gu + i = son [g]" },
+      { word: "le guidon", isIntruder: false, reason: "gu + i = son [g]" },
+      { word: "déguisé", isIntruder: false, reason: "gu + i = son [g]" },
+      { word: "une girafe", isIntruder: true, reason: "Intrus ! On entend [ʒ], donc on écrit juste « g » (girafe)." }
+    ]
+  },
+  {
+    title: "Colonne « gu » (son [g] devant u)",
+    rule: "Devant u, le « g » fait déjà le son [g] tout seul !",
+    words: [
+      { word: "une virgule", isIntruder: false, reason: "g + u = son [g]" },
+      { word: "un légume", isIntruder: false, reason: "g + u = son [g]" },
+      { word: "déguster", isIntruder: false, reason: "g + u = son [g]" },
+      { word: "une bague", isIntruder: true, reason: "Intrus ! C'est le groupe « gue » (son [g] devant e)." }
+    ]
+  }
+];
+
+// 2. EXERCICES PAGE VERTE : "Je choisis g, ge ou gu" (Pages 22, 27, 31, 35, 41)
+const GREEN_EXERCISES = [
+  // Page 22 - Pour s'entraîner
+  {
+    id: "g1",
+    page: "p. 22",
+    parts: ["Nous na", "ons dans le ", "rand bain."],
+    blanks: [
+      { answer: "ge", word: "nageons", nextLetter: "o", sound: "[ʒ]", rule: "Devant « o », il faut mettre « ge » pour faire le son [ʒ]." },
+      { answer: "g", word: "grand", nextLetter: "r", sound: "[g]", rule: "Devant une consonne (r), « g » fait le son [g]." }
+    ]
+  },
+  {
+    id: "g2",
+    page: "p. 22",
+    parts: ["Le maitre na", "eur nous re", "arde depuis la pla", "e."],
+    blanks: [
+      { answer: "g", word: "nageur", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait déjà le son [ʒ] tout seul !" },
+      { answer: "g", word: "regarde", nextLetter: "a", sound: "[g]", rule: "Devant « a », « g » fait le son [g]." },
+      { answer: "g", word: "plage", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." }
+    ]
+  },
+  {
+    id: "g3",
+    page: "p. 22",
+    parts: ["Les lé", "umes poussent dans le jardin pota", "er."],
+    blanks: [
+      { answer: "g", word: "légumes", nextLetter: "u", sound: "[g]", rule: "Devant « u », « g » fait déjà le son [g] !" },
+      { answer: "g", word: "potager", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." }
+    ]
+  },
+  {
+    id: "g4",
+    page: "p. 22",
+    parts: ["Les ", "rimpeurs sont fati", "és, ils se reposent dans la nei", "e."],
+    blanks: [
+      { answer: "g", word: "grimpeurs", nextLetter: "r", sound: "[g]", rule: "Devant « r », « g » fait le son [g]." },
+      { answer: "gu", word: "fatigués", nextLetter: "é", sound: "[g]", rule: "Devant « é », il faut « gu » pour faire le son [g]." },
+      { answer: "g", word: "neige", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." }
+    ]
+  },
+  {
+    id: "g5",
+    page: "p. 22",
+    parts: ["Génial, j'ai ", "agné le ", "ros lot : un voya", "e au Séné", "al !"],
+    blanks: [
+      { answer: "g", word: "gagné", nextLetter: "a", sound: "[g]", rule: "Devant « a », « g » fait le son [g]." },
+      { answer: "g", word: "gros", nextLetter: "r", sound: "[g]", rule: "Devant « r », « g » fait le son [g]." },
+      { answer: "g", word: "voyage", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." },
+      { answer: "g", word: "Sénégal", nextLetter: "a", sound: "[g]", rule: "Devant « a », « g » fait le son [g]." }
+    ]
+  },
+  {
+    id: "g6",
+    page: "p. 22",
+    parts: ["Je man", "e une man", "ue bien mûre."],
+    blanks: [
+      { answer: "g", word: "mange", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait déjà le son [ʒ] !" },
+      { answer: "gu", word: "mangue", nextLetter: "e", sound: "[g]", rule: "Devant « e », il faut « gu » pour faire le son [g]." }
+    ]
+  },
+  // Page 27
+  {
+    id: "g7",
+    page: "p. 27",
+    parts: ["Hu", "ues dé", "uste un ", "âteau à l'oran", "e."],
+    blanks: [
+      { answer: "gu", word: "Hugues", nextLetter: "e", sound: "[g]", rule: "Devant « e », il faut « gu » pour faire le son [g]." },
+      { answer: "g", word: "déguste", nextLetter: "u", sound: "[g]", rule: "Devant « u », « g » fait déjà le son [g] !" },
+      { answer: "g", word: "gâteau", nextLetter: "â", sound: "[g]", rule: "Devant « â », « g » fait le son [g]." },
+      { answer: "g", word: "orange", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." }
+    ]
+  },
+  {
+    id: "g8",
+    page: "p. 27",
+    parts: ["La queue du chien ", "igote comme une petite mer", "uez !"],
+    blanks: [
+      { answer: "g", word: "gigote", nextLetter: "i", sound: "[ʒ]", rule: "Devant « i », « g » fait le son [ʒ]." },
+      { answer: "g", word: "merguez", nextLetter: "u", sound: "[g]", rule: "Attention piège ! Le « u » est déjà écrit après ! Donc juste « g »." }
+    ]
+  },
+  {
+    id: "g9",
+    page: "p. 27",
+    parts: ["Au zoo, j'ai vu une ", "irafe, des ", "orilles, un ti", "re et un dra", "on !"],
+    blanks: [
+      { answer: "g", word: "girafe", nextLetter: "i", sound: "[ʒ]", rule: "Devant « i », « g » fait le son [ʒ]." },
+      { answer: "g", word: "gorilles", nextLetter: "o", sound: "[g]", rule: "Devant « o », « g » fait le son [g]." },
+      { answer: "g", word: "tigre", nextLetter: "r", sound: "[g]", rule: "Devant « r », « g » fait le son [g]." },
+      { answer: "g", word: "dragon", nextLetter: "o", sound: "[g]", rule: "Devant « o », « g » fait le son [g]." }
+    ]
+  },
+  // Page 31
+  {
+    id: "g10",
+    page: "p. 31",
+    parts: ["J'ai ", "ommé une vir", "ule et un accent ai", "u en corri", "ant ma dictée."],
+    blanks: [
+      { answer: "g", word: "gommé", nextLetter: "o", sound: "[g]", rule: "Devant « o », « g » fait le son [g]." },
+      { answer: "g", word: "virgule", nextLetter: "u", sound: "[g]", rule: "Devant « u », « g » fait déjà le son [g] !" },
+      { answer: "g", word: "aigu", nextLetter: "u", sound: "[g]", rule: "Devant « u », « g » fait déjà le son [g] !" },
+      { answer: "ge", word: "corrigeant", nextLetter: "a", sound: "[ʒ]", rule: "Devant « a », il faut « ge » pour faire le son [ʒ] !" }
+    ]
+  },
+  {
+    id: "g11",
+    page: "p. 31",
+    parts: ["Le ma", "icien fait bou", "er sa ba", "uette ma", "ique."],
+    blanks: [
+      { answer: "g", word: "magicien", nextLetter: "i", sound: "[ʒ]", rule: "Devant « i », « g » fait le son [ʒ]." },
+      { answer: "g", word: "bouger", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." },
+      { answer: "gu", word: "baguette", nextLetter: "e", sound: "[g]", rule: "Devant « e », il faut « gu » pour faire le son [g]." },
+      { answer: "g", word: "magique", nextLetter: "i", sound: "[ʒ]", rule: "Devant « i », « g » fait le son [ʒ]." }
+    ]
+  },
+  {
+    id: "g12",
+    page: "p. 31",
+    parts: ["Le poisson rou", "e a des petites na", "oires."],
+    blanks: [
+      { answer: "g", word: "rouge", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." },
+      { answer: "ge", word: "nageoires", nextLetter: "o", sound: "[ʒ]", rule: "Devant « o », il faut « ge » pour faire le son [ʒ]." }
+    ]
+  },
+  // Page 35
+  {
+    id: "g13",
+    page: "p. 35",
+    parts: ["Les ", "endarmes arrêtent les deux bri", "ands."],
+    blanks: [
+      { answer: "g", word: "gendarmes", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." },
+      { answer: "g", word: "brigands", nextLetter: "a", sound: "[g]", rule: "Devant « a », « g » fait le son [g]." }
+    ]
+  },
+  {
+    id: "g14",
+    page: "p. 35",
+    parts: ["Le ", "uidon de mon vélo ", "rinçait, le ", "ara", "iste l'a ", "raissé."],
+    blanks: [
+      { answer: "g", word: "guidon", nextLetter: "u", sound: "[g]", rule: "Piège ! Le « u » est déjà écrit après ! Donc juste « g »." },
+      { answer: "g", word: "grinçait", nextLetter: "r", sound: "[g]", rule: "Devant « r », « g » fait le son [g]." },
+      { answer: "g", word: "garagiste", nextLetter: "a", sound: "[g]", rule: "Devant « a », « g » fait le son [g]." },
+      { answer: "g", word: "garagiste", nextLetter: "i", sound: "[ʒ]", rule: "Devant « i », « g » fait le son [ʒ]." },
+      { answer: "g", word: "graissé", nextLetter: "r", sound: "[g]", rule: "Devant « r », « g » fait le son [g]." }
+    ]
+  },
+  {
+    id: "g15",
+    page: "p. 35",
+    parts: ["", "uillaume a la ", "or", "e toute rou", "e : il a une an", "ine."],
+    blanks: [
+      { answer: "G", word: "Guillaume", nextLetter: "u", sound: "[g]", rule: "Le « u » est déjà écrit ! On met juste « G » majuscule." },
+      { answer: "g", word: "gorge", nextLetter: "o", sound: "[g]", rule: "Devant « o », « g » fait le son [g]." },
+      { answer: "g", word: "gorge", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." },
+      { answer: "g", word: "rouge", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait le son [ʒ]." },
+      { answer: "g", word: "angine", nextLetter: "i", sound: "[ʒ]", rule: "Devant « i », « g » fait le son [ʒ]." }
+    ]
+  },
+  {
+    id: "g16",
+    page: "p. 35",
+    parts: ["Le plon", "eur solitaire zi", "za", "ue entre les al", "ues."],
+    blanks: [
+      { answer: "g", word: "plongeur", nextLetter: "e", sound: "[ʒ]", rule: "Devant « e », « g » fait déjà le son [ʒ] !" },
+      { answer: "g", word: "zigzague", nextLetter: "z", sound: "[g]", rule: "Devant « z », « g » fait le son [g]." },
+      { answer: "g", word: "zigzague", nextLetter: "u", sound: "[g]", rule: "Le « u » est déjà écrit ! Donc juste « g »." },
+      { answer: "g", word: "algues", nextLetter: "u", sound: "[g]", rule: "Le « u » est déjà écrit ! Donc juste « g »." }
+    ]
+  }
+];
+
+// 3. EXERCICES PAGE BLEUE : "Je trouve l'infinitif des verbes" (Pages 28, 35, 43, 47 + nouveaux)
+const BLUE_EXERCISES = [
+  // Page 47
+  {
+    id: "b1",
+    page: "p. 47",
+    infinitive: "vouloir",
+    hint: "Il faut ... rentrer chez soi !",
+    trapNote: "Attention : « rentrer », « dormir » et « aller » sont déjà à l'infinitif, cherche le verbe qui change !",
+    sentences: [
+      { words: ["Je", "veux", "rentrer", "chez", "moi", "!"], targetIndex: 1 },
+      { words: ["Est-ce", "qu'ils", "voudront", "dormir", "ici", "?"], targetIndex: 2 },
+      { words: ["Les", "chiens", "veulent", "aller", "se", "balader."], targetIndex: 2 }
+    ]
+  },
+  {
+    id: "b2",
+    page: "p. 47",
+    infinitive: "pleuvoir",
+    hint: "Il va ... toute la journée.",
+    trapNote: "Au passé composé (« a plu »), clique sur le participe passé « plu » (ou « a plu »).",
+    sentences: [
+      { words: ["Il", "a plu", "toute", "la", "journée."], targetIndex: 1 },
+      { words: ["Demain,", "il", "ne", "pleuvra", "pas."], targetIndex: 3 },
+      { words: ["Plic,", "ploc,", "il", "pleut", "sur", "le", "toit."], targetIndex: 3 }
+    ]
+  },
+  // Page 43
+  {
+    id: "b3",
+    page: "p. 43",
+    infinitive: "voir",
+    hint: "Il faut ... ce film !",
+    trapNote: "C'est le même verbe conjugué au futur, au passé composé et à l'imparfait.",
+    sentences: [
+      { words: ["On", "verra", "bien", "si", "tu", "as", "raison."], targetIndex: 1 },
+      { words: ["Est-ce", "que", "tu", "as vu", "ce", "film", "?"], targetIndex: 3 },
+      { words: ["Je", "voyais", "bien", "que", "quelque", "chose", "n'allait", "pas."], targetIndex: 1 }
+    ]
+  },
+  {
+    id: "b4",
+    page: "p. 43",
+    infinitive: "prendre",
+    hint: "Il faut ... le bus. Attention à l'orthographe : un seul « p » et pas de « r » à la fin !",
+    trapNote: "Repère le verbe qui parle de prendre quelque chose dans chaque phrase.",
+    sentences: [
+      { words: ["Il", "a pris", "la", "plus", "grosse", "part", "du", "gâteau", "!"], targetIndex: 1 },
+      { words: ["Chaque", "matin,", "nous", "prenons", "le", "bus."], targetIndex: 3 },
+      { words: ["Mes", "parents", "prennent", "souvent", "l'avion."], targetIndex: 2 }
+    ]
+  },
+  // Page 35
+  {
+    id: "b5",
+    page: "p. 35",
+    infinitive: "dormir",
+    hint: "Il faut ... sous la tente.",
+    trapNote: "Cherche le verbe qui veut dire faire dodo dans chaque phrase.",
+    sentences: [
+      { words: ["Pendant", "les", "vacances,", "on", "a dormi", "sous", "la", "tente."], targetIndex: 4 },
+      { words: ["Meunier,", "tu", "dors,", "ton", "moulin", "va", "trop", "vite", "!"], targetIndex: 2 },
+      { words: ["Samedi", "prochain,", "je", "dormirai", "chez", "Jérémy."], targetIndex: 3 }
+    ]
+  },
+  {
+    id: "b6",
+    page: "p. 35",
+    infinitive: "apprendre",
+    hint: "Il faut ... sa leçon. Attention : deux « p » (ap-prendre) et termine par « -dre » !",
+    trapNote: "Attention au piège : « jouer » dans la 1ère phrase est déjà à l'infinitif !",
+    sentences: [
+      { words: ["Alice", "a appris", "à", "jouer", "de", "la", "guitare."], targetIndex: 1 },
+      { words: ["Laisse-moi", "tranquille,", "j'apprends", "ma", "leçon", "!"], targetIndex: 2 },
+      { words: ["Pour", "jeudi,", "vous", "apprendrez", "votre", "poésie."], targetIndex: 3 }
+    ]
+  },
+  // Page 28
+  {
+    id: "b7",
+    page: "p. 28",
+    infinitive: "perdre",
+    hint: "Il ne faut pas ... son bracelet !",
+    trapNote: "Repère le verbe qui parle de perdre dans les 3 phrases.",
+    sentences: [
+      { words: ["Ils", "ont perdu", "du", "temps", "dans", "les", "embouteillages."], targetIndex: 1 },
+      { words: ["Quand", "je", "joue", "aux", "cartes,", "je", "perds", "à", "chaque", "fois", "!"], targetIndex: 6 },
+      { words: ["Si", "tu", "ne", "répares", "pas", "ton", "bracelet,", "tu", "le", "perdras."], targetIndex: 9 }
+    ]
+  },
+  {
+    id: "b8",
+    page: "p. 28",
+    infinitive: "courir",
+    hint: "Il faut ... vite ! Attention : un seul « r » au milieu (courir, pas couvrir) !",
+    trapNote: "Attention à bien distinguer « courir » (avec les jambes) de « couvrir » (avec une couverture).",
+    sentences: [
+      { words: ["Ce", "matin,", "j'ai couru", "jusqu'à", "l'école."], targetIndex: 2 },
+      { words: ["Le", "jeune", "Karim", "court", "comme", "un", "champion."], targetIndex: 3 },
+      { words: ["À", "mon", "signal,", "vous", "courrez", "le", "plus", "vite", "possible."], targetIndex: 4 }
+    ]
+  },
+  // Nouvelles séries CE1/CE2
+  {
+    id: "b9",
+    page: "Bonus CLÉO",
+    infinitive: "dire",
+    hint: "Il faut ... la vérité !",
+    trapNote: "Cherche le verbe qui signifie parler / raconter.",
+    sentences: [
+      { words: ["Hier,", "mamie", "nous", "disait", "une", "belle", "histoire."], targetIndex: 3 },
+      { words: ["Demain,", "nous", "dirons", "bonjour", "au", "directeur."], targetIndex: 2 },
+      { words: ["Tu", "dis", "toujours", "des", "blagues", "rigolotes", "!"], targetIndex: 1 }
+    ]
+  },
+  {
+    id: "b10",
+    page: "Bonus CLÉO",
+    infinitive: "faire",
+    hint: "Il faut ... ses devoirs.",
+    trapNote: "C'est un verbe très fréquent qui change beaucoup de forme !",
+    sentences: [
+      { words: ["Les", "enfants", "font", "un", "bonhomme", "de", "neige."], targetIndex: 2 },
+      { words: ["Demain,", "je", "ferai", "un", "gâteau", "au", "chocolat."], targetIndex: 2 },
+      { words: ["Tu", "faisais", "du", "vélo", "dans", "le", "parc."], targetIndex: 1 }
+    ]
+  },
+  {
+    id: "b11",
+    page: "Bonus CLÉO",
+    infinitive: "aller",
+    hint: "Il faut ... à l'école.",
+    trapNote: "Attention, au futur il commence par « ir- » (tu iras) !",
+    sentences: [
+      { words: ["Mes", "cousins", "vont", "à", "la", "piscine", "ce", "soir."], targetIndex: 2 },
+      { words: ["L'été", "prochain,", "tu", "iras", "à", "la", "mer."], targetIndex: 3 },
+      { words: ["Autrefois,", "papy", "allait", "à", "l'école", "à", "pied."], targetIndex: 2 }
+    ]
+  },
+  {
+    id: "b12",
+    page: "Bonus CLÉO",
+    infinitive: "venir",
+    hint: "Il faut ... avec moi !",
+    trapNote: "Repère le verbe qui veut dire arriver / se déplacer vers ici.",
+    sentences: [
+      { words: ["Demain,", "ma", "tante", "viendra", "nous", "rendre", "visite."], targetIndex: 3 },
+      { words: ["Les", "hirondelles", "viennent", "chaque", "printemps."], targetIndex: 2 },
+      { words: ["Hier,", "le", "facteur", "est venu", "apporter", "un", "colis."], targetIndex: 3 }
+    ]
+  },
+  {
+    id: "b13",
+    page: "Bonus CLÉO",
+    infinitive: "pouvoir",
+    hint: "Il faut ... réussir cet exercice !",
+    trapNote: "Attention : « soulever » est déjà à l'infinitif !",
+    sentences: [
+      { words: ["Je", "peux", "t'aider", "à", "porter", "ton", "cartable."], targetIndex: 1 },
+      { words: ["Bientôt,", "ils", "pourront", "soulever", "cette", "caisse."], targetIndex: 2 },
+      { words: ["Le", "chat", "pouvait", "sauter", "très", "haut."], targetIndex: 2 }
+    ]
+  },
+  {
+    id: "b14",
+    page: "Bonus CLÉO",
+    infinitive: "savoir",
+    hint: "Il faut ... sa leçon par cœur !",
+    trapNote: "Attention : « nager » est déjà à l'infinitif !",
+    sentences: [
+      { words: ["Je", "sais", "nager", "sans", "brassards", "maintenant", "!"], targetIndex: 1 },
+      { words: ["Demain,", "ils", "sauront", "réciter", "leur", "poésie."], targetIndex: 2 },
+      { words: ["Avant,", "elle", "ne", "savait", "pas", "faire", "ses", "lacets."], targetIndex: 3 }
+    ]
+  }
+];
+
+/**
+ * ============================================================================
+ * GESTION DE L'ÉTAT & SAUVEGARDE LOCALE (LOCALSTORAGE)
+ * ============================================================================
+ */
+const STORAGE_KEY = 'cleo_mission_revisions_v1';
+
+let appState = {
+  stars: 0,
+  streak: 0,
+  completedGreen: [],
+  completedBlue: [],
+  examBestScore: 0,
+  currentTab: 'home',
+  // Sous-vues
+  greenSubTab: 'exercise', // 'lesson' | 'exercise'
+  blueSubTab: 'exercise',  // 'lesson' | 'exercise'
+  // Index courants
+  greenIndex: 0,
+  blueIndex: 0,
+  intruderIndex: 0,
+  // État d'exercice en cours
+  greenUserAnswers: [],
+  greenChecked: false,
+  blueSelectedWords: [null, null, null],
+  blueStep1Done: false,
+  blueInputValue: '',
+  blueChecked: false,
+  // Mode Défi Évaluation
+  examQuestions: [],
+  examCurrentIdx: 0,
+  examScore: 0,
+  examResults: [],
+  examFinished: false,
+  examUseTimer: false,
+  examSeconds: 0
+};
+
+let examTimerInterval = null;
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      appState.stars = parsed.stars || 0;
+      appState.streak = parsed.streak || 0;
+      appState.completedGreen = parsed.completedGreen || [];
+      appState.completedBlue = parsed.completedBlue || [];
+      appState.examBestScore = parsed.examBestScore || 0;
+    }
+  } catch (e) {
+    console.warn("Impossible de charger la sauvegarde :", e);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      stars: appState.stars,
+      streak: appState.streak,
+      completedGreen: appState.completedGreen,
+      completedBlue: appState.completedBlue,
+      examBestScore: appState.examBestScore
+    }));
+  } catch (e) {
+    console.warn("Impossible de sauvegarder :", e);
+  }
+  updateHeaderBadges();
+}
+
+function updateHeaderBadges() {
+  document.getElementById('total-stars').textContent = appState.stars;
+  const streakBadge = document.getElementById('streak-badge');
+  const streakCount = document.getElementById('streak-count');
+  streakCount.textContent = appState.streak;
+  if (appState.streak >= 2) {
+    streakBadge.classList.remove('hidden');
+    streakBadge.classList.add('flex');
+  } else {
+    streakBadge.classList.add('hidden');
+    streakBadge.classList.remove('flex');
+  }
+}
+
+/**
+ * ============================================================================
+ * SYNTHÈSE VOCALE (WEB SPEECH API) & CONFETTIS
+ * ============================================================================
+ */
+function speakFrench(text) {
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'fr-FR';
+      utterance.rate = 0.92; // Légèrement ralenti pour bien articuler pour un enfant
+      window.speechSynthesis.speak(utterance);
+    }
+  } catch (e) {
+    console.warn("Synthèse vocale non disponible", e);
+  }
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#4a9d73', '#4d82be', '#f59e0b', '#ec4899', '#8b5cf6'];
+  const pieces = Array.from({ length: 75 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 100,
+    w: 8 + Math.random() * 6,
+    h: 8 + Math.random() * 6,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vx: (Math.random() - 0.5) * 4,
+    vy: 3 + Math.random() * 4,
+    rot: Math.random() * 360,
+    vrot: (Math.random() - 0.5) * 10
+  }));
+
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 110) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  draw();
+}
+
+/**
+ * ============================================================================
+ * NAVIGATION ENTRE LES ONGLETS
+ * ============================================================================
+ */
+function switchTab(tab) {
+  appState.currentTab = tab;
+  if (tab !== 'exam' && examTimerInterval) {
+    clearInterval(examTimerInterval);
+    examTimerInterval = null;
+  }
+
+  // Mise à jour visuelle des boutons de navigation
+  const navStyles = {
+    home: { active: 'bg-slate-800 text-white shadow scale-[1.02]', inactive: 'bg-white text-slate-700 border-2 border-slate-200 hover:bg-slate-100' },
+    green: { active: 'bg-cleoGreen text-white shadow scale-[1.02]', inactive: 'bg-cleoGreen-light text-cleoGreen-dark border-2 border-cleoGreen/30 hover:bg-cleoGreen-soft' },
+    blue: { active: 'bg-cleoBlue text-white shadow scale-[1.02]', inactive: 'bg-cleoBlue-light text-cleoBlue-dark border-2 border-cleoBlue/30 hover:bg-cleoBlue-soft' },
+    exam: { active: 'bg-cleoAmber text-white shadow scale-[1.02]', inactive: 'bg-cleoAmber-light text-cleoAmber-dark border-2 border-cleoAmber/40 hover:bg-amber-100' }
+  };
+
+  ['home', 'green', 'blue', 'exam'].forEach(t => {
+    const btn = document.getElementById(`nav-${t}`);
+    btn.className = `nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-2 rounded-xl font-bold text-xs sm:text-sm transition-all ${t === tab ? navStyles[t].active : navStyles[t].inactive}`;
+  });
+
+  if (tab === 'green') initGreenExercise(appState.greenIndex);
+  if (tab === 'blue') initBlueExercise(appState.blueIndex);
+  render();
+}
+
+function render() {
+  const container = document.getElementById('app-content');
+  switch (appState.currentTab) {
+    case 'home':
+      container.innerHTML = renderHomeView();
+      break;
+    case 'green':
+      container.innerHTML = renderGreenView();
+      break;
+    case 'blue':
+      container.innerHTML = renderBlueView();
+      break;
+    case 'exam':
+      container.innerHTML = renderExamView();
+      break;
+  }
+}
+
+/**
+ * ============================================================================
+ * VUE 1 : QG DE LA MISSION (ACCUEIL)
+ * ============================================================================
+ */
+function renderHomeView() {
+  const greenPct = Math.round((appState.completedGreen.length / GREEN_EXERCISES.length) * 100);
+  const bluePct = Math.round((appState.completedBlue.length / BLUE_EXERCISES.length) * 100);
+
+  return `
+    <div class="space-y-5 animate-pop">
+      <!-- Carte Bannière Enquête -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-slate-200 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-sm">
+            🔍
+          </div>
+          <div class="text-center sm:text-left">
+            <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full mb-1">
+              DOSSIER SPÉCIAL ÉVALUATION
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">
+              Prêt(e) pour ta mission, Détective ?
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              Explore les <strong>pages vertes</strong> et les <strong>pages bleues</strong> de ton cahier CLÉO pour devenir imbattable avant l'évaluation !
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Les 2 Grandes Missions Couleurs CLEO -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- CARTE VERTE : ORTHOGRAPHE -->
+        <div class="bg-cleoGreen-light rounded-3xl p-5 border-2 border-cleoGreen shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-cleoGreen text-white font-display font-bold px-3.5 py-1 rounded-xl text-sm shadow-sm">
+                Pages Vertes • Orthographe
+              </span>
+              <span class="text-xs font-extrabold text-cleoGreen-dark bg-white px-2.5 py-1 rounded-lg border border-cleoGreen/30">
+                p. 22, 27, 31, 35, 41
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-cleoGreen-accent mb-1">
+              Je choisis g, ge ou gu
+            </h3>
+            <p class="text-sm text-slate-700 mb-4">
+              Découvre les secrets des voyelles magiques pour ne plus jamais confondre le son <strong>[g]</strong> et le son <strong>[ʒ]</strong>.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Barre de progression verte -->
+            <div>
+              <div class="flex justify-between text-xs font-extrabold text-cleoGreen-dark mb-1">
+                <span>Progression</span>
+                <span>${appState.completedGreen.length} / ${GREEN_EXERCISES.length} phrases</span>
+              </div>
+              <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-cleoGreen/30">
+                <div class="h-full bg-cleoGreen transition-all duration-500" style="width: ${greenPct}%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="appState.greenSubTab='lesson'; switchTab('green')" class="py-2.5 px-3 rounded-xl bg-white text-cleoGreen-dark font-extrabold text-sm border-2 border-cleoGreen hover:bg-cleoGreen-soft transition">
+                📖 La Leçon
+              </button>
+              <button onclick="appState.greenSubTab='exercise'; switchTab('green')" class="py-2.5 px-3 rounded-xl bg-cleoGreen text-white font-extrabold text-sm shadow hover:bg-cleoGreen-dark transition">
+                ✏️ S'entraîner
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARTE BLEUE : CONJUGAISON -->
+        <div class="bg-cleoBlue-light rounded-3xl p-5 border-2 border-cleoBlue shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-cleoBlue text-white font-display font-bold px-3.5 py-1 rounded-xl text-sm shadow-sm">
+                Pages Bleues • Verbes
+              </span>
+              <span class="text-xs font-extrabold text-cleoBlue-dark bg-white px-2.5 py-1 rounded-lg border border-cleoBlue/30">
+                p. 28, 35, 43, 47
+              </span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-cleoBlue-accent mb-1">
+              Je trouve l'infinitif des verbes
+            </h3>
+            <p class="text-sm text-slate-700 mb-4">
+              Souligne le verbe caché dans les 3 phrases et retrouve son nom à l'infinitif avec l'astuce <em>« Il faut... »</em> !
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Barre de progression bleue -->
+            <div>
+              <div class="flex justify-between text-xs font-extrabold text-cleoBlue-dark mb-1">
+                <span>Progression</span>
+                <span>${appState.completedBlue.length} / ${BLUE_EXERCISES.length} séries</span>
+              </div>
+              <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-cleoBlue/30">
+                <div class="h-full bg-cleoBlue transition-all duration-500" style="width: ${bluePct}%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="appState.blueSubTab='lesson'; switchTab('blue')" class="py-2.5 px-3 rounded-xl bg-white text-cleoBlue-dark font-extrabold text-sm border-2 border-cleoBlue hover:bg-cleoBlue-soft transition">
+                📖 La Leçon
+              </button>
+              <button onclick="appState.blueSubTab='exercise'; switchTab('blue')" class="py-2.5 px-3 rounded-xl bg-cleoBlue text-white font-extrabold text-sm shadow hover:bg-cleoBlue-dark transition">
+                ✏️ S'entraîner
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARTE DÉFI ÉVALUATION MIXTE -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-3xl p-5 border-2 border-cleoAmber shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 text-center sm:text-left">
+          <div class="w-14 h-14 rounded-2xl bg-cleoAmber text-white flex items-center justify-center text-3xl shrink-0 shadow">
+            🏆
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-slate-800">
+              Défi Évaluation CLÉO (Mix Vert & Bleu)
+            </h3>
+            <p class="text-sm text-slate-600">
+              10 missions mélangées pour tester tes super-pouvoirs avant le jour J !
+              ${appState.examBestScore > 0 ? `<span class="inline-block ml-1 font-extrabold text-amber-700">Record : ${appState.examBestScore}/10 ⭐</span>` : ''}
+            </p>
+          </div>
+        </div>
+        <button onclick="startExam(false)" class="w-full sm:w-auto shrink-0 py-3 px-6 rounded-2xl bg-cleoAmber hover:bg-cleoAmber-dark text-white font-display font-bold text-base shadow-md transition transform active:scale-95">
+          Lancer le Défi !
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * ============================================================================
+ * VUE 2 : ONGLET VERT — ORTHOGRAPHE (g, ge ou gu)
+ * ============================================================================
+ */
+function initGreenExercise(index) {
+  appState.greenIndex = (index + GREEN_EXERCISES.length) % GREEN_EXERCISES.length;
+  const ex = GREEN_EXERCISES[appState.greenIndex];
+  appState.greenUserAnswers = new Array(ex.blanks.length).fill(null);
+  appState.greenChecked = false;
+}
+
+function renderGreenView() {
+  return `
+    <div class="space-y-4 animate-pop">
+      <!-- En-tête style cartouche vert CLEO -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-cleoGreen text-white px-4 py-3 rounded-2xl shadow">
+        <div class="flex items-center gap-2">
+          <span class="bg-white text-cleoGreen font-display font-extrabold w-7 h-7 rounded-full flex items-center justify-center text-sm">3</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold">Je choisis g, ge ou gu</h2>
+        </div>
+        <div class="flex bg-cleoGreen-dark/40 p-1 rounded-xl">
+          <button onclick="appState.greenSubTab='lesson'; render()" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition ${appState.greenSubTab === 'lesson' ? 'bg-white text-cleoGreen-dark shadow' : 'text-white'}">
+            📖 Mini-Leçon
+          </button>
+          <button onclick="appState.greenSubTab='exercise'; render()" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition ${appState.greenSubTab === 'exercise' ? 'bg-white text-cleoGreen-dark shadow' : 'text-white'}">
+            ✏️ Exercices (${appState.greenIndex + 1}/${GREEN_EXERCISES.length})
+          </button>
+        </div>
+      </div>
+
+      ${appState.greenSubTab === 'lesson' ? renderGreenLesson() : renderGreenExercise()}
+    </div>
+  `;
+}
+
+function renderGreenLesson() {
+  const col = INTRUDER_COLUMNS[appState.intruderIndex];
+
+  return `
+    <div class="bg-cleoGreen-light rounded-3xl p-4 sm:p-6 border-2 border-cleoGreen/40 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-cleoGreen-accent">
+          💡 Le secret des voyelles magiques (p. 22)
+        </h3>
+        <span class="bg-white text-cleoGreen-dark text-xs font-extrabold px-3 py-1 rounded-full border border-cleoGreen/30">Pour commencer</span>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-700 font-semibold">
+        La lettre <strong>g</strong> change de son selon la lettre qui vient juste après elle :
+      </p>
+
+      <!-- Grille des 4 règles CLEO -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Règle 1 : g -> [g] -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-cleoGreen/30 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-cleoGreen text-white font-display font-bold px-3 py-0.5 rounded-lg text-base">g</span>
+            <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Son [g] comme gare</span>
+          </div>
+          <p class="text-sm text-slate-700">Devant <strong>a, o, u</strong> (ou une consonne) :</p>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-sm font-bold text-cleoGreen-accent">
+            <span class="bg-cleoGreen-light px-2 py-0.5 rounded-md">un <u>ga</u>rçon</span>
+            <span class="bg-cleoGreen-light px-2 py-0.5 rounded-md">une <u>go</u>mme</span>
+            <span class="bg-cleoGreen-light px-2 py-0.5 rounded-md">un lé<u>gu</u>me</span>
+          </div>
+        </div>
+
+        <!-- Règle 2 : g -> [ʒ] -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-cleoGreen/30 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-cleoGreen text-white font-display font-bold px-3 py-0.5 rounded-lg text-base">g</span>
+            <span class="text-xs font-extrabold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg">Son [ʒ] comme jeudi</span>
+          </div>
+          <p class="text-sm text-slate-700">Devant <strong>e, i, y</strong> :</p>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-sm font-bold text-purple-900">
+            <span class="bg-purple-50 px-2 py-0.5 rounded-md">une <u>gi</u>rafe</span>
+            <span class="bg-purple-50 px-2 py-0.5 rounded-md">le <u>ge</u>nou</span>
+            <span class="bg-purple-50 px-2 py-0.5 rounded-md">un <u>gy</u>mnaste</span>
+          </div>
+        </div>
+
+        <!-- Règle 3 : ge -> [ʒ] -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-purple-300 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-purple-600 text-white font-display font-bold px-3 py-0.5 rounded-lg text-base">ge</span>
+            <span class="text-xs font-extrabold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg">Son [ʒ] devant a, o</span>
+          </div>
+          <p class="text-sm text-slate-700">On ajoute un <strong>e</strong> muet devant <strong>a, o</strong> :</p>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-sm font-bold text-purple-900">
+            <span class="bg-purple-50 px-2 py-0.5 rounded-md">une oran<u>gea</u>de</span>
+            <span class="bg-purple-50 px-2 py-0.5 rounded-md">un plon<u>geo</u>n</span>
+          </div>
+        </div>
+
+        <!-- Règle 4 : gu -> [g] -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-emerald-400 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-emerald-600 text-white font-display font-bold px-3 py-0.5 rounded-lg text-base">gu</span>
+            <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Son [g] devant e, i</span>
+          </div>
+          <p class="text-sm text-slate-700">On ajoute un <strong>u</strong> muet devant <strong>e, i</strong> :</p>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-sm font-bold text-emerald-900">
+            <span class="bg-emerald-50 px-2 py-0.5 rounded-md">une <u>gui</u>tare</span>
+            <span class="bg-emerald-50 px-2 py-0.5 rounded-md">une va<u>gue</u></span>
+            <span class="bg-emerald-50 px-2 py-0.5 rounded-md">fati<u>gué</u></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MINI-JEU TROUVE L'INTRUS (Inspire du tableau p. 22) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-cleoGreen shadow-sm space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cleoGreen">Mini-Jeu Page 22</span>
+            <h4 class="font-display text-lg font-bold text-slate-800">🕵️ Trouve l'intrus dans le tableau !</h4>
+          </div>
+          <div class="flex gap-1">
+            ${INTRUDER_COLUMNS.map((_, idx) => `
+              <button onclick="appState.intruderIndex=${idx}; window.intruderFeedback=null; render()" class="w-7 h-7 rounded-lg font-bold text-xs ${idx === appState.intruderIndex ? 'bg-cleoGreen text-white' : 'bg-slate-100 text-slate-600'}">
+                ${idx + 1}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-cleoGreen-light/60 p-3 rounded-xl border border-cleoGreen/30">
+          <p class="font-extrabold text-cleoGreen-accent text-sm sm:text-base">${col.title}</p>
+          <p class="text-xs text-slate-600">${col.rule}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          ${col.words.map((item, idx) => `
+            <button onclick="checkIntruder(${idx})" class="p-3 rounded-xl border-2 font-bold text-base transition text-center bg-slate-50 hover:bg-cleoGreen-light border-slate-200 hover:border-cleoGreen active:scale-95">
+              ${item.word}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="intruder-feedback" class="hidden p-3 rounded-xl text-sm font-bold"></div>
+      </div>
+
+      <div class="text-center pt-1">
+        <button onclick="appState.greenSubTab='exercise'; render()" class="py-3 px-6 rounded-2xl bg-cleoGreen hover:bg-cleoGreen-dark text-white font-display font-bold text-base shadow-md transition">
+          Passer aux exercices à trous ➡️
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function checkIntruder(wordIdx) {
+  const col = INTRUDER_COLUMNS[appState.intruderIndex];
+  const item = col.words[wordIdx];
+  const fb = document.getElementById('intruder-feedback');
+  fb.classList.remove('hidden');
+  speakFrench(item.word);
+
+  if (item.isIntruder) {
+    fb.className = "p-3 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 animate-pop";
+    fb.innerHTML = `✅ Bravo Détective ! ${item.reason}`;
+    launchConfetti();
+  } else {
+    fb.className = "p-3 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300 animate-shake";
+    fb.innerHTML = `❌ Non, « ${item.word} » est bien rangé (${item.reason}). Cherche celui qui fait un autre son ou s'écrit autrement !`;
+  }
+}
+
+function renderGreenExercise() {
+  const ex = GREEN_EXERCISES[appState.greenIndex];
+  const isCompleted = appState.completedGreen.includes(ex.id);
+  const allFilled = appState.greenUserAnswers.every(a => a !== null);
+
+  // Construire la phrase interactive avec les emplacements à compléter
+  let sentenceHtml = '';
+  for (let i = 0; i < ex.parts.length; i++) {
+    sentenceHtml += `<span>${ex.parts[i]}</span>`;
+    if (i < ex.blanks.length) {
+      const userVal = appState.greenUserAnswers[i];
+      const blank = ex.blanks[i];
+      let slotClass = "inline-flex items-center justify-center min-w-[46px] px-2 py-0.5 mx-0.5 rounded-lg border-b-4 font-extrabold transition ";
+      
+      if (!appState.greenChecked) {
+        slotClass += userVal 
+          ? "bg-cleoGreen text-white border-cleoGreen-dark shadow-sm" 
+          : "bg-white text-slate-400 border-cleoGreen/50 border-dashed";
+      } else {
+        const isCorrect = userVal && userVal.toLowerCase() === blank.answer.toLowerCase();
+        slotClass += isCorrect
+          ? "bg-emerald-500 text-white border-emerald-700"
+          : "bg-rose-500 text-white border-rose-700";
+      }
+
+      const displayVal = userVal ? userVal : "___";
+      sentenceHtml += `<span class="${slotClass}">${displayVal}</span>`;
+    }
+  }
+
+  // Phrase complète pour lecture vocale
+  let fullSentenceText = '';
+  for (let i = 0; i < ex.parts.length; i++) {
+    fullSentenceText += ex.parts[i];
+    if (i < ex.blanks.length) fullSentenceText += ex.blanks[i].answer;
+  }
+
+  return `
+    <div class="bg-cleoGreen-light rounded-3xl p-4 sm:p-6 border-2 border-cleoGreen/40 space-y-5">
+      <!-- Consigne CLEO -->
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-cleoGreen-dark font-extrabold text-base">▸ Complète ces mots avec <span class="text-cleoGreen">g</span>, <span class="text-cleoGreen">ge</span> ou <span class="text-cleoGreen">gu</span>.</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-extrabold bg-white text-cleoGreen-dark px-2.5 py-1 rounded-lg border border-cleoGreen/30">
+            Cahier ${ex.page}
+          </span>
+          ${isCompleted ? '<span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2 py-1 rounded-lg">⭐ Fait</span>' : ''}
+        </div>
+      </div>
+
+      <!-- Phrase à trous -->
+      <div class="bg-white rounded-2xl p-4 sm:p-6 border-2 border-cleoGreen/30 shadow-sm">
+        <div class="flex justify-end mb-2">
+          <button onclick="speakFrench(\`${fullSentenceText.replace(/"/g, '&quot;')}\`)" class="flex items-center gap-1.5 bg-cleoGreen-light hover:bg-cleoGreen-soft text-cleoGreen-dark px-3 py-1.5 rounded-xl text-xs font-extrabold transition" title="Écouter la phrase">
+            <span>🔊</span> <span>Écouter la phrase</span>
+          </button>
+        </div>
+        <p class="text-xl sm:text-2xl leading-relaxed font-bold text-slate-800">
+          • ${sentenceHtml}
+        </p>
+      </div>
+
+      <!-- Sélecteurs g / ge / gu pour chaque mot à trou -->
+      <div class="space-y-3">
+        ${ex.blanks.map((blank, bIdx) => {
+          const currentChoice = appState.greenUserAnswers[bIdx];
+          const isCapital = blank.answer === "G";
+          const options = isCapital ? ["G", "Ge", "Gu"] : ["g", "ge", "gu"];
+          const isCorrect = appState.greenChecked && currentChoice && currentChoice.toLowerCase() === blank.answer.toLowerCase();
+
+          return `
+            <div class="bg-white/90 rounded-2xl p-3.5 border ${appState.greenChecked ? (isCorrect ? 'border-emerald-400 bg-emerald-50/70' : 'border-rose-400 bg-rose-50/70') : 'border-cleoGreen/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-cleoGreen text-white font-extrabold text-xs flex items-center justify-center shrink-0">${bIdx + 1}</span>
+                <span class="font-bold text-slate-700 text-sm sm:text-base">
+                  Mot n°${bIdx + 1} <span class="text-xs text-slate-500">(suivi de la lettre « <strong>${blank.nextLetter}</strong> »)</span>
+                </span>
+                <button onclick="speakFrench('${blank.word}')" class="text-cleoGreen hover:text-cleoGreen-dark p-1" title="Écouter le mot">🔊</button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                ${options.map(opt => {
+                  const selected = currentChoice === opt;
+                  let btnStyle = "flex-1 sm:flex-none min-w-[56px] py-2 px-4 rounded-xl font-display font-bold text-lg border-2 transition active:scale-95 ";
+                  if (selected) {
+                    btnStyle += "bg-cleoGreen text-white border-cleoGreen-dark shadow";
+                  } else {
+                    btnStyle += "bg-white text-slate-700 border-slate-300 hover:border-cleoGreen";
+                  }
+                  return `<button onclick="selectGreenOption(${bIdx}, '${opt}')" ${appState.greenChecked ? 'disabled' : ''} class="${btnStyle}">${opt}</button>`;
+                }).join('')}
+              </div>
+
+              ${appState.greenChecked ? `
+                <div class="w-full sm:w-auto text-xs font-bold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+                  ${isCorrect ? '✅' : `❌ Réponse : <strong>${blank.answer}</strong> (${blank.word}) —`} ${blank.rule}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button onclick="initGreenExercise(appState.greenIndex - 1); render()" class="py-2.5 px-4 rounded-xl bg-white text-slate-600 font-bold text-sm border border-slate-300 hover:bg-slate-100">
+          ⬅️ Précédent
+        </button>
+
+        ${!appState.greenChecked ? `
+          <button onclick="checkGreenExercise()" ${!allFilled ? 'disabled' : ''} class="flex-1 sm:flex-none py-3 px-7 rounded-2xl font-display font-bold text-base shadow-md transition ${allFilled ? 'bg-cleoGreen hover:bg-cleoGreen-dark text-white cursor-pointer' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}">
+            Vérifier mes réponses ✨
+          </button>
+        ` : `
+          <button onclick="initGreenExercise(appState.greenIndex + 1); render()" class="flex-1 sm:flex-none py-3 px-7 rounded-2xl bg-cleoGreen hover:bg-cleoGreen-dark text-white font-display font-bold text-base shadow-md transition animate-pop">
+            Phrase suivante ➡️
+          </button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function selectGreenOption(blankIdx, opt) {
+  if (appState.greenChecked) return;
+  appState.greenUserAnswers[blankIdx] = opt;
+  const ex = GREEN_EXERCISES[appState.greenIndex];
+  speakFrench(ex.blanks[blankIdx].word);
+  render();
+}
+
+function checkGreenExercise() {
+  const ex = GREEN_EXERCISES[appState.greenIndex];
+  appState.greenChecked = true;
+  const allCorrect = ex.blanks.every((b, idx) => 
+    appState.greenUserAnswers[idx] && appState.greenUserAnswers[idx].toLowerCase() === b.answer.toLowerCase()
+  );
+
+  if (allCorrect) {
+    appState.streak += 1;
+    if (!appState.completedGreen.includes(ex.id)) {
+      appState.completedGreen.push(ex.id);
+      appState.stars += 1;
+    }
+    launchConfetti();
+  } else {
+    appState.streak = 0;
+  }
+  saveState();
+  render();
+}
+
+/**
+ * ============================================================================
+ * VUE 3 : ONGLET BLEU — CONJUGAISON (L'infinitif des verbes)
+ * ============================================================================
+ */
+function initBlueExercise(index) {
+  appState.blueIndex = (index + BLUE_EXERCISES.length) % BLUE_EXERCISES.length;
+  appState.blueSelectedWords = [null, null, null];
+  appState.blueStep1Done = false;
+  appState.blueInputValue = '';
+  appState.blueChecked = false;
+}
+
+function renderBlueView() {
+  return `
+    <div class="space-y-4 animate-pop">
+      <!-- En-tête style cartouche bleu CLEO -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-cleoBlue text-white px-4 py-3 rounded-2xl shadow">
+        <div class="flex items-center gap-2">
+          <span class="bg-white text-cleoBlue font-display font-extrabold w-7 h-7 rounded-full flex items-center justify-center text-sm">3</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold">Je trouve l'infinitif des verbes</h2>
+        </div>
+        <div class="flex bg-cleoBlue-dark/40 p-1 rounded-xl">
+          <button onclick="appState.blueSubTab='lesson'; render()" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition ${appState.blueSubTab === 'lesson' ? 'bg-white text-cleoBlue-dark shadow' : 'text-white'}">
+            📖 Mini-Leçon
+          </button>
+          <button onclick="appState.blueSubTab='exercise'; render()" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold transition ${appState.blueSubTab === 'exercise' ? 'bg-white text-cleoBlue-dark shadow' : 'text-white'}">
+            ✏️ Exercices (${appState.blueIndex + 1}/${BLUE_EXERCISES.length})
+          </button>
+        </div>
+      </div>
+
+      ${appState.blueSubTab === 'lesson' ? renderBlueLesson() : renderBlueExercise()}
+    </div>
+  `;
+}
+
+function renderBlueLesson() {
+  return `
+    <div class="bg-cleoBlue-light rounded-3xl p-4 sm:p-6 border-2 border-cleoBlue/40 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-cleoBlue-accent">
+          💡 L'astuce CLÉO pour trouver l'infinitif (p. 28)
+        </h3>
+        <span class="bg-white text-cleoBlue-dark text-xs font-extrabold px-3 py-1 rounded-full border border-cleoBlue/30">Pour commencer</span>
+      </div>
+
+      <!-- Exemple du cahier page 28 -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-cleoBlue/30 shadow-sm space-y-3">
+        <p class="text-sm font-extrabold text-slate-600">Observe l'exemple de ton cahier :</p>
+        <ul class="space-y-2 text-base sm:text-lg font-bold text-slate-800">
+          <li>• Hier, j'<span class="hand-underline">ai appris</span> une leçon d'anglais.</li>
+          <li>• Aujourd'hui, j'<span class="hand-underline">apprends</span> une poésie.</li>
+          <li>• Demain, j'<span class="hand-underline">apprendrai</span> la table de 4.</li>
+        </ul>
+
+        <div class="cleo-input-box p-3 bg-cleoBlue-light/30 inline-block mt-2">
+          <span class="text-sm font-bold text-slate-700">Infinitif du verbe : </span>
+          <span class="font-display text-xl font-bold text-blue-700">apprendre</span>
+        </div>
+      </div>
+
+      <!-- Les 2 formules magiques -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl p-4 border-2 border-cleoBlue/30">
+          <span class="inline-block bg-cleoBlue text-white text-xs font-extrabold px-2.5 py-1 rounded-lg mb-2">Formule Magique n°1</span>
+          <p class="font-bold text-slate-800 text-base">« Il faut ... »</p>
+          <p class="text-sm text-slate-600 mt-1">
+            • <em>Je veux rentrer</em> ➔ Il faut <strong>vouloir</strong>.<br>
+            • <em>Tu dors</em> ➔ Il faut <strong>dormir</strong>.<br>
+            • <em>Ils prennent</em> ➔ Il faut <strong>prendre</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border-2 border-amber-300">
+          <span class="inline-block bg-amber-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg mb-2">Attention aux pièges !</span>
+          <p class="font-bold text-slate-800 text-base">Les verbes qui se ressemblent</p>
+          <p class="text-sm text-slate-600 mt-1">
+            • <strong>prendre / apprendre</strong> : pas de « r » à la fin (pas <em>aprendrer</em>) !<br>
+            • <strong>courir</strong> : un seul « r » (pas <em>couvrir</em>) !
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center pt-1">
+        <button onclick="appState.blueSubTab='exercise'; render()" class="py-3 px-6 rounded-2xl bg-cleoBlue hover:bg-cleoBlue-dark text-white font-display font-bold text-base shadow-md transition">
+          S'entraîner sur les séries de 3 phrases ➡️
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderBlueExercise() {
+  const ex = BLUE_EXERCISES[appState.blueIndex];
+  const isCompleted = appState.completedBlue.includes(ex.id);
+  const allThreeFound = appState.blueSelectedWords.every((sel, idx) => sel === ex.sentences[idx].targetIndex);
+
+  return `
+    <div class="bg-cleoBlue-light rounded-3xl p-4 sm:p-6 border-2 border-cleoBlue/40 space-y-5">
+      <!-- Consigne CLEO -->
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="font-extrabold text-slate-800 text-base sm:text-lg">
+            Le même <span class="text-rose-600">verbe</span> est utilisé dans cette série de trois phrases.
+          </p>
+          <p class="font-extrabold text-cleoBlue-accent text-sm sm:text-base mt-0.5">
+            ▸ Étape 1 : Clique sur ce verbe dans chaque phrase pour le souligner.
+          </p>
+        </div>
+        <div class="flex flex-col items-end gap-1 shrink-0">
+          <span class="text-xs font-extrabold bg-white text-cleoBlue-dark px-2.5 py-1 rounded-lg border border-cleoBlue/30">
+            Cahier ${ex.page}
+          </span>
+          ${isCompleted ? '<span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-lg">⭐ Fait</span>' : ''}
+        </div>
+      </div>
+
+      <!-- Les 3 phrases interactives -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-cleoBlue/30 shadow-sm space-y-4">
+        ${ex.sentences.map((sent, sIdx) => {
+          const selectedIdx = appState.blueSelectedWords[sIdx];
+          const isSentenceSolved = selectedIdx === sent.targetIndex;
+
+          return `
+            <div class="p-3 rounded-xl transition ${isSentenceSolved ? 'bg-blue-50/80 border border-blue-200' : 'bg-slate-50/70'}">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-slate-400">Phrase ${sIdx + 1}</span>
+                ${isSentenceSolved ? '<span class="text-xs font-extrabold text-blue-700">✅ Verbe souligné !</span>' : '<span class="text-xs font-bold text-slate-400">Touche le verbe</span>'}
+              </div>
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-2 text-lg sm:text-xl font-bold text-slate-800">
+                <span>•</span>
+                ${sent.words.map((w, wIdx) => {
+                  const isTarget = wIdx === sent.targetIndex;
+                  const isSelected = selectedIdx === wIdx;
+                  let wordClass = "px-2 py-1 rounded-lg cursor-pointer transition select-none ";
+                  
+                  if (isSelected && isTarget) {
+                    wordClass += "hand-underline bg-blue-100/80";
+                  } else if (isSelected && !isTarget) {
+                    wordClass += "bg-rose-100 text-rose-700 line-through animate-shake";
+                  } else {
+                    wordClass += "hover:bg-cleoBlue-light active:scale-95";
+                  }
+
+                  return `<span onclick="selectBlueWord(${sIdx}, ${wIdx})" class="${wordClass}">${w}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+
+        <div id="blue-step1-hint" class="text-xs font-bold text-slate-500 flex items-center gap-1.5 pt-1">
+          <span>💡</span> <span>${ex.trapNote}</span>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 : ÉCRIRE L'INFINITIF DANS L'ENCADRÉ -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 ${allThreeFound ? 'border-cleoBlue shadow-md' : 'border-slate-200 opacity-75'} space-y-3 transition-all">
+        <div class="flex items-center justify-between">
+          <p class="font-extrabold text-slate-800 text-base sm:text-lg">
+            ▸ Étape 2 : Écris ce <span class="text-rose-600">verbe</span> à l'infinitif.
+          </p>
+          ${!allThreeFound ? '<span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-lg">🔒 Souligne d\'abord les 3 verbes</span>' : ''}
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="cleo-input-box flex-1 px-4 py-2.5 flex items-center gap-2">
+            <input 
+              type="text" 
+              id="blue-infinitive-input"
+              value="${appState.blueInputValue}"
+              oninput="appState.blueInputValue = this.value"
+              onkeydown="if(event.key==='Enter') checkBlueExercise()"
+              placeholder="Écris l'infinitif ici..."
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              ${!allThreeFound || appState.blueChecked ? 'disabled' : ''}
+              class="w-full text-xl sm:text-2xl font-display font-bold text-blue-800 placeholder-slate-300 focus:outline-none bg-transparent"
+            />
+            <button onclick="speakFrench('${ex.infinitive}')" class="text-cleoBlue hover:text-cleoBlue-dark text-xl p-1" title="Écouter l'indice">🔊</button>
+          </div>
+
+          ${!appState.blueChecked ? `
+            <button onclick="checkBlueExercise()" ${!allThreeFound ? 'disabled' : ''} class="py-3.5 px-6 rounded-2xl font-display font-bold text-base shadow transition ${allThreeFound ? 'bg-cleoBlue hover:bg-cleoBlue-dark text-white cursor-pointer' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+              Valider ✨
+            </button>
+          ` : ''}
+        </div>
+
+        <!-- Bouton d'aide "Astuce Il faut..." -->
+        ${allThreeFound && !appState.blueChecked ? `
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="document.getElementById('blue-magic-hint').classList.toggle('hidden')" class="text-xs font-extrabold text-cleoBlue hover:underline">
+              🪄 Besoin d'un coup de pouce ?
+            </button>
+            <span id="blue-magic-hint" class="hidden text-xs font-bold text-cleoBlue-dark bg-cleoBlue-light px-3 py-1 rounded-lg">
+              ${ex.hint}
+            </span>
+          </div>
+        ` : ''}
+
+        <!-- Résultat de la vérification -->
+        ${appState.blueChecked ? renderBlueFeedback(ex) : ''}
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex items-center justify-between pt-1">
+        <button onclick="initBlueExercise(appState.blueIndex - 1); render()" class="py-2.5 px-4 rounded-xl bg-white text-slate-600 font-bold text-sm border border-slate-300 hover:bg-slate-100">
+          ⬅️ Précédent
+        </button>
+        ${appState.blueChecked ? `
+          <button onclick="initBlueExercise(appState.blueIndex + 1); render()" class="py-3 px-7 rounded-2xl bg-cleoBlue hover:bg-cleoBlue-dark text-white font-display font-bold text-base shadow-md transition animate-pop">
+            Série suivante ➡️
+          </button>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderBlueFeedback(ex) {
+  const cleaned = appState.blueInputValue.trim().toLowerCase();
+  const isCorrect = cleaned === ex.infinitive.toLowerCase();
+
+  if (isCorrect) {
+    return `
+      <div class="p-3.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-sm sm:text-base animate-pop">
+        ✅ Bravo ! L'infinitif est bien <strong class="underline">${ex.infinitive}</strong> ! (${ex.hint})
+      </div>
+    `;
+  } else {
+    return `
+      <div class="p-3.5 rounded-xl bg-rose-100 text-rose-900 border border-rose-300 font-bold text-sm sm:text-base animate-shake">
+        ❌ Tu as écrit « ${appState.blueInputValue || '...'} ». La bonne orthographe est <strong class="text-lg underline">${ex.infinitive}</strong>.<br>
+        <span class="text-xs font-semibold">${ex.hint}</span>
+      </div>
+    `;
+  }
+}
+
+function selectBlueWord(sentenceIdx, wordIdx) {
+  if (appState.blueChecked) return;
+  const ex = BLUE_EXERCISES[appState.blueIndex];
+  appState.blueSelectedWords[sentenceIdx] = wordIdx;
+
+  if (wordIdx === ex.sentences[sentenceIdx].targetIndex) {
+    speakFrench(ex.sentences[sentenceIdx].words[wordIdx]);
+  }
+  render();
+}
+
+function checkBlueExercise() {
+  const ex = BLUE_EXERCISES[appState.blueIndex];
+  const allThreeFound = appState.blueSelectedWords.every((sel, idx) => sel === ex.sentences[idx].targetIndex);
+  if (!allThreeFound) return;
+
+  const cleaned = appState.blueInputValue.trim().toLowerCase();
+  if (!cleaned) return;
+
+  appState.blueChecked = true;
+  const isCorrect = cleaned === ex.infinitive.toLowerCase();
+
+  if (isCorrect) {
+    appState.streak += 1;
+    if (!appState.completedBlue.includes(ex.id)) {
+      appState.completedBlue.push(ex.id);
+      appState.stars += 2; // 2 étoiles car exercice en 2 étapes !
+    }
+    speakFrench("Bravo ! " + ex.infinitive);
+    launchConfetti();
+  } else {
+    appState.streak = 0;
+  }
+  saveState();
+  render();
+}
+
+/**
+ * ============================================================================
+ * VUE 4 : DÉFI ÉVALUATION CLÉO (MIX VERT & BLEU — 10 QUESTIONS)
+ * ============================================================================
+ */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startExam(useTimer = false) {
+  if (examTimerInterval) clearInterval(examTimerInterval);
+
+  // Sélectionner 5 questions Vertes + 5 questions Bleues mélangées
+  const greenSample = shuffleArray(GREEN_EXERCISES).slice(0, 5).map(q => ({ type: 'green', data: q }));
+  const blueSample = shuffleArray(BLUE_EXERCISES).slice(0, 5).map(q => ({ type: 'blue', data: q }));
+  
+  appState.examQuestions = shuffleArray([...greenSample, ...blueSample]);
+  appState.examCurrentIdx = 0;
+  appState.examScore = 0;
+  appState.examResults = [];
+  appState.examFinished = false;
+  appState.examUseTimer = useTimer;
+  appState.examSeconds = 0;
+
+  initCurrentExamQuestion();
+  switchTab('exam');
+
+  if (useTimer) {
+    examTimerInterval = setInterval(() => {
+      appState.examSeconds++;
+      const timerEl = document.getElementById('exam-timer-display');
+      if (timerEl) timerEl.textContent = formatTime(appState.examSeconds);
+    }, 1000);
+  }
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function initCurrentExamQuestion() {
+  const q = appState.examQuestions[appState.examCurrentIdx];
+  if (!q) return;
+  if (q.type === 'green') {
+    appState.greenUserAnswers = new Array(q.data.blanks.length).fill(null);
+    appState.greenChecked = false;
+  } else {
+    appState.blueSelectedWords = [null, null, null];
+    appState.blueInputValue = '';
+    appState.blueChecked = false;
+  }
+}
+
+function renderExamView() {
+  if (!appState.examQuestions || appState.examQuestions.length === 0) {
+    return `
+      <div class="bg-white rounded-3xl p-6 border-2 border-cleoAmber shadow-md text-center space-y-5 animate-pop">
+        <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-100 text-4xl flex items-center justify-center shadow-inner">🏆</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Défi Évaluation CLÉO</h2>
+        <p class="text-slate-600 max-w-md mx-auto">
+          10 questions mélangées : <strong>5 missions Vertes</strong> (g, ge, gu) et <strong>5 missions Bleues</strong> (infinitif des verbes).
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+          <button onclick="startExam(false)" class="py-3.5 px-6 rounded-2xl bg-cleoAmber hover:bg-cleoAmber-dark text-white font-display font-bold text-base shadow-md">
+            🧘 Mode Tranquille (sans chrono)
+          </button>
+          <button onclick="startExam(true)" class="py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-display font-bold text-base shadow-md">
+            ⏱️ Mode Chrono (Défi rapide)
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (appState.examFinished) {
+    return renderExamSummary();
+  }
+
+  const currentQ = appState.examQuestions[appState.examCurrentIdx];
+  const progressPct = ((appState.examCurrentIdx) / appState.examQuestions.length) * 100;
+
+  return `
+    <div class="space-y-4 animate-pop">
+      <!-- Barre de progression du Défi -->
+      <div class="bg-white rounded-2xl p-3.5 border-2 border-cleoAmber/40 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
+          <span class="text-amber-800">🏆 Question ${appState.examCurrentIdx + 1} sur ${appState.examQuestions.length}</span>
+          <div class="flex items-center gap-3">
+            ${appState.examUseTimer ? `<span class="bg-slate-100 px-2.5 py-0.5 rounded-lg text-slate-700">⏱️ <span id="exam-timer-display">${formatTime(appState.examSeconds)}</span></span>` : ''}
+            <span class="text-emerald-700">Score : ${appState.examScore}</span>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div class="h-full bg-cleoAmber transition-all duration-300" style="width: ${progressPct}%"></div>
+        </div>
+      </div>
+
+      ${currentQ.type === 'green' ? renderExamGreenCard(currentQ.data) : renderExamBlueCard(currentQ.data)}
+    </div>
+  `;
+}
+
+function renderExamGreenCard(ex) {
+  const allFilled = appState.greenUserAnswers.every(a => a !== null);
+
+  let sentenceHtml = '';
+  for (let i = 0; i < ex.parts.length; i++) {
+    sentenceHtml += `<span>${ex.parts[i]}</span>`;
+    if (i < ex.blanks.length) {
+      const userVal = appState.greenUserAnswers[i];
+      const blank = ex.blanks[i];
+      let slotClass = "inline-flex items-center justify-center min-w-[44px] px-2 py-0.5 mx-0.5 rounded-lg border-b-4 font-extrabold ";
+      if (!appState.greenChecked) {
+        slotClass += userVal ? "bg-cleoGreen text-white border-cleoGreen-dark" : "bg-white text-slate-400 border-cleoGreen/50 border-dashed";
+      } else {
+        const isCorrect = userVal && userVal.toLowerCase() === blank.answer.toLowerCase();
+        slotClass += isCorrect ? "bg-emerald-500 text-white border-emerald-700" : "bg-rose-500 text-white border-rose-700";
+      }
+      sentenceHtml += `<span class="${slotClass}">${userVal || "___"}</span>`;
+    }
+  }
+
+  return `
+    <div class="bg-cleoGreen-light rounded-3xl p-4 sm:p-6 border-2 border-cleoGreen space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="bg-cleoGreen text-white font-display font-bold px-3 py-1 rounded-xl text-xs sm:text-sm">Mission Verte • g, ge ou gu</span>
+        <span class="text-xs font-bold text-cleoGreen-dark">${ex.page}</span>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cleoGreen/30 text-xl sm:text-2xl font-bold text-slate-800 leading-relaxed">
+        • ${sentenceHtml}
+      </div>
+
+      <div class="space-y-2.5">
+        ${ex.blanks.map((blank, bIdx) => {
+          const currentChoice = appState.greenUserAnswers[bIdx];
+          const options = blank.answer === "G" ? ["G", "Ge", "Gu"] : ["g", "ge", "gu"];
+          const isCorrect = appState.greenChecked && currentChoice && currentChoice.toLowerCase() === blank.answer.toLowerCase();
+
+          return `
+            <div class="bg-white rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 border border-cleoGreen/20">
+              <span class="font-bold text-sm text-slate-700">Mot ${bIdx + 1} (suivi de « ${blank.nextLetter} »)</span>
+              <div class="flex gap-2">
+                ${options.map(opt => `
+                  <button onclick="appState.greenUserAnswers[${bIdx}]='${opt}'; render()" ${appState.greenChecked ? 'disabled' : ''} class="min-w-[50px] py-1.5 px-3.5 rounded-xl font-display font-bold text-base border-2 ${currentChoice === opt ? 'bg-cleoGreen text-white border-cleoGreen-dark' : 'bg-slate-50 border-slate-300'}">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              ${appState.greenChecked ? `<span class="w-full text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${isCorrect ? '✅' : `❌ (${blank.answer})`} ${blank.rule}</span>` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="text-right pt-2">
+        ${!appState.greenChecked ? `
+          <button onclick="validateExamGreen()" ${!allFilled ? 'disabled' : ''} class="w-full sm:w-auto py-3 px-7 rounded-2xl font-display font-bold text-base shadow ${allFilled ? 'bg-cleoGreen text-white' : 'bg-slate-300 text-slate-500'}">
+            Valider cette mission ✨
+          </button>
+        ` : `
+          <button onclick="nextExamQuestion()" class="w-full sm:w-auto py-3 px-7 rounded-2xl bg-slate-800 text-white font-display font-bold text-base shadow animate-pop">
+            Question suivante ➡️
+          </button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function validateExamGreen() {
+  const ex = appState.examQuestions[appState.examCurrentIdx].data;
+  appState.greenChecked = true;
+  const ok = ex.blanks.every((b, idx) => appState.greenUserAnswers[idx] && appState.greenUserAnswers[idx].toLowerCase() === b.answer.toLowerCase());
+  if (ok) {
+    appState.examScore++;
+    appState.stars++;
+  }
+  appState.examResults.push({
+    type: 'green',
+    label: `Orthographe (${ex.blanks.map(b => b.word).join(', ')})`,
+    ok
+  });
+  saveState();
+  render();
+}
+
+function renderExamBlueCard(ex) {
+  const allThreeFound = appState.blueSelectedWords.every((sel, idx) => sel === ex.sentences[idx].targetIndex);
+
+  return `
+    <div class="bg-cleoBlue-light rounded-3xl p-4 sm:p-6 border-2 border-cleoBlue space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="bg-cleoBlue text-white font-display font-bold px-3 py-1 rounded-xl text-xs sm:text-sm">Mission Bleue • Infinitif du verbe</span>
+        <span class="text-xs font-bold text-cleoBlue-dark">${ex.page}</span>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-cleoBlue/30 space-y-3">
+        <p class="text-xs font-extrabold text-cleoBlue-dark">1. Clique sur le même verbe dans les 3 phrases :</p>
+        ${ex.sentences.map((sent, sIdx) => {
+          const selectedIdx = appState.blueSelectedWords[sIdx];
+          return `
+            <div class="flex flex-wrap items-center gap-1.5 text-base sm:text-lg font-bold text-slate-800">
+              <span>•</span>
+              ${sent.words.map((w, wIdx) => {
+                const isTarget = wIdx === sent.targetIndex;
+                const isSelected = selectedIdx === wIdx;
+                let cls = "px-1.5 py-0.5 rounded-lg cursor-pointer ";
+                if (isSelected && isTarget) cls += "hand-underline bg-blue-100";
+                else if (isSelected) cls += "bg-rose-100 text-rose-700 line-through";
+                else cls += "hover:bg-cleoBlue-light";
+                return `<span onclick="appState.blueSelectedWords[${sIdx}]=${wIdx}; render()" class="${cls}">${w}</span>`;
+              }).join('')}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-cleoBlue/30 space-y-3 ${!allThreeFound ? 'opacity-60' : ''}">
+        <p class="text-xs font-extrabold text-cleoBlue-dark">2. Écris son infinitif dans l'encadré :</p>
+        <div class="cleo-input-box px-4 py-2">
+          <input 
+            type="text"
+            value="${appState.blueInputValue}"
+            oninput="appState.blueInputValue = this.value"
+            onkeydown="if(event.key==='Enter') validateExamBlue()"
+            placeholder="Infinitif..."
+            ${!allThreeFound || appState.blueChecked ? 'disabled' : ''}
+            class="w-full text-xl font-display font-bold text-blue-800 focus:outline-none bg-transparent"
+          />
+        </div>
+        ${appState.blueChecked ? renderBlueFeedback(ex) : ''}
+      </div>
+
+      <div class="text-right pt-1">
+        ${!appState.blueChecked ? `
+          <button onclick="validateExamBlue()" ${!allThreeFound ? 'disabled' : ''} class="w-full sm:w-auto py-3 px-7 rounded-2xl font-display font-bold text-base shadow ${allThreeFound ? 'bg-cleoBlue text-white' : 'bg-slate-300 text-slate-500'}">
+            Valider cette mission ✨
+          </button>
+        ` : `
+          <button onclick="nextExamQuestion()" class="w-full sm:w-auto py-3 px-7 rounded-2xl bg-slate-800 text-white font-display font-bold text-base shadow animate-pop">
+            Question suivante ➡️
+          </button>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function validateExamBlue() {
+  const ex = appState.examQuestions[appState.examCurrentIdx].data;
+  const allThreeFound = appState.blueSelectedWords.every((sel, idx) => sel === ex.sentences[idx].targetIndex);
+  if (!allThreeFound || !appState.blueInputValue.trim()) return;
+
+  appState.blueChecked = true;
+  const ok = appState.blueInputValue.trim().toLowerCase() === ex.infinitive.toLowerCase();
+  if (ok) {
+    appState.examScore++;
+    appState.stars += 2;
+  }
+  appState.examResults.push({
+    type: 'blue',
+    label: `Infinitif du verbe « ${ex.infinitive} »`,
+    ok
+  });
+  saveState();
+  render();
+}
+
+function nextExamQuestion() {
+  if (appState.examCurrentIdx + 1 < appState.examQuestions.length) {
+    appState.examCurrentIdx++;
+    initCurrentExamQuestion();
+    render();
+  } else {
+    appState.examFinished = true;
+    if (examTimerInterval) {
+      clearInterval(examTimerInterval);
+      examTimerInterval = null;
+    }
+    if (appState.examScore > appState.examBestScore) {
+      appState.examBestScore = appState.examScore;
+    }
+    saveState();
+    if (appState.examScore >= 7) launchConfetti();
+    render();
+  }
+}
+
+function renderExamSummary() {
+  const greenScore = appState.examResults.filter(r => r.type === 'green' && r.ok).length;
+  const blueScore = appState.examResults.filter(r => r.type === 'blue' && r.ok).length;
+
+  let badgeTitle = "Super Détective CLÉO !";
+  let badgeEmoji = "🥇";
+  if (appState.examScore < 5) {
+    badgeTitle = "Apprenti Détective en progrès !";
+    badgeEmoji = "💪";
+  } else if (appState.examScore < 8) {
+    badgeTitle = "Très bon travail d'enquête !";
+    badgeEmoji = "🥈";
+  }
+
+  return `
+    <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-cleoAmber shadow-lg space-y-6 animate-pop">
+      <div class="text-center space-y-2">
+        <div class="text-5xl sm:text-6xl">${badgeEmoji}</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">${badgeTitle}</h2>
+        <div class="inline-block bg-amber-100 text-amber-900 font-display font-extrabold text-2xl px-5 py-2 rounded-2xl border border-amber-300">
+          Score : ${appState.examScore} / 10 ⭐
+        </div>
+        ${appState.examUseTimer ? `<p class="text-xs font-bold text-slate-500">Temps réalisé : ${formatTime(appState.examSeconds)}</p>` : ''}
+      </div>
+
+      <!-- Bilan par domaine de couleur -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-cleoGreen-light p-4 rounded-2xl border border-cleoGreen/40">
+          <p class="font-display font-bold text-cleoGreen-accent">🟢 Orthographe (g, ge, gu)</p>
+          <p class="text-2xl font-extrabold text-cleoGreen-dark mt-1">${greenScore} / 5</p>
+          <p class="text-xs text-slate-600 mt-1">
+            ${greenScore >= 4 ? 'Maîtrisé ! Tu connais bien les voyelles.' : 'À revoir dans la Mini-Leçon Verte.'}
+          </p>
+        </div>
+
+        <div class="bg-cleoBlue-light p-4 rounded-2xl border border-cleoBlue/40">
+          <p class="font-display font-bold text-cleoBlue-accent">🔵 Infinitif des verbes</p>
+          <p class="text-2xl font-extrabold text-cleoBlue-dark mt-1">${blueScore} / 5</p>
+          <p class="text-xs text-slate-600 mt-1">
+            ${blueScore >= 4 ? 'Maîtrisé ! Tu sais retrouver les verbes.' : 'À revoir avec l\'astuce « Il faut... ».'}
+          </p>
+        </div>
+      </div>
+
+      <!-- Détail des 10 missions -->
+      <div class="space-y-2">
+        <h3 class="font-bold text-sm text-slate-600">Détail de tes 10 missions :</h3>
+        <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+          ${appState.examResults.map((res, idx) => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl text-xs sm:text-sm font-bold ${res.ok ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'}">
+              <span>${idx + 1}. ${res.label}</span>
+              <span>${res.ok ? '✅ Réussi' : '❌ À revoir'}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+        <button onclick="startExam(appState.examUseTimer)" class="py-3 px-6 rounded-2xl bg-cleoAmber hover:bg-cleoAmber-dark text-white font-display font-bold text-base shadow">
+          🔄 Rejouer un nouveau défi
+        </button>
+        <button onclick="switchTab('home')" class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-base">
+          🗺️ Retour au QG
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// Initialisation au chargement
+window.onload = function() {
+  loadState();
+  updateHeaderBadges();
+  render();
+};
+</script>
+</body>
+</html>

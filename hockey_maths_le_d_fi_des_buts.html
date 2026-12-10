@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hockey Maths : Le Défi des Buts !</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Nunito pour une lecture facile et ronde adaptée au CE1 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #e0f2fe;
+            background-image: 
+                radial-gradient(circle at 50% 0%, #ffffff 0%, #e0f2fe 70%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 10px, transparent 10px, transparent 20px);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Effet patinoire */
+        .rink-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 4px solid #0284c7;
+            box-shadow: 0 12px 28px -5px rgba(2, 132, 199, 0.25), inset 0 0 20px rgba(224, 242, 254, 0.8);
+        }
+
+        /* Accolade SVG personnalisée au-dessus du schéma en barres */
+        .bracket-container {
+            position: relative;
+            width: 100%;
+            height: 36px;
+        }
+
+        /* Animation du palet qui file dans le but */
+        @keyframes shootPuck {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translate(0, -115px) scale(0.65) rotate(360deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translate(0, -125px) scale(0.6) rotate(420deg);
+            }
+            100% {
+                transform: translate(0, -120px) scale(0.6) rotate(450deg);
+                opacity: 1;
+            }
+        }
+
+        .puck-goal-anim {
+            animation: shootPuck 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animation poteau (secousse) */
+        @keyframes postHit {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-12px) rotate(-5deg); }
+            40% { transform: translateX(12px) rotate(5deg); }
+            60% { transform: translateX(-8px) rotate(-3deg); }
+            80% { transform: translateX(8px) rotate(3deg); }
+        }
+
+        .shake-anim {
+            animation: postHit 0.5s ease-in-out;
+        }
+
+        /* Boutons tactiles 3D */
+        .btn-3d {
+            transition: all 0.1s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+            box-shadow: 0 5px 0 #0369a1;
+        }
+        .btn-blue:active {
+            box-shadow: 0 1px 0 #0369a1;
+        }
+
+        .btn-red {
+            background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 5px 0 #991b1b;
+        }
+        .btn-red:active {
+            box-shadow: 0 1px 0 #991b1b;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            box-shadow: 0 5px 0 #15803d;
+        }
+        .btn-green:active {
+            box-shadow: 0 1px 0 #15803d;
+        }
+
+        .btn-num {
+            background: #ffffff;
+            border: 2px solid #bae6fd;
+            box-shadow: 0 4px 0 #7dd3fc;
+            color: #0f172a;
+        }
+        .btn-num:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #7dd3fc;
+            background: #f0f9ff;
+        }
+
+        /* Pulse doux sur l'emplacement actif de la barre */
+        @keyframes pulseBorder {
+            0%, 100% { border-color: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25); }
+            50% { border-color: #ef4444; box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.35); }
+        }
+        .active-slot {
+            animation: pulseBorder 1.5s infinite;
+        }
+
+        /* Filet de hockey motif */
+        .goal-net {
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.35) 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- Barre supérieure (En-tête du match) -->
+    <header class="w-full bg-slate-900 text-white px-4 py-2.5 shadow-md border-b-4 border-red-600 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl sm:text-3xl" aria-hidden="true">🏒</span>
+            <div>
+                <h1 class="font-black text-base sm:text-xl tracking-wide leading-tight text-sky-300">HOCKEY MATHS</h1>
+                <p class="text-[11px] sm:text-xs text-slate-300 font-bold hidden sm:block">Leçon CE1 : Le schéma en barres</p>
+            </div>
+        </div>
+
+        <!-- Score et progression en jeu -->
+        <div id="hud-panel" class="hidden flex items-center gap-3 sm:gap-6">
+            <div class="bg-slate-800 border-2 border-slate-700 rounded-xl px-3 py-1 flex items-center gap-2">
+                <span class="text-xs sm:text-sm font-bold text-slate-400 uppercase">Tir</span>
+                <span id="question-counter" class="font-black text-base sm:text-lg text-white">1 / 8</span>
+            </div>
+            <div class="bg-slate-800 border-2 border-amber-500/60 rounded-xl px-3 py-1 flex items-center gap-1.5">
+                <span class="text-lg">🚨</span>
+                <span class="text-xs sm:text-sm font-bold text-amber-300 uppercase hidden sm:inline">Buts :</span>
+                <span id="score-counter" class="font-black text-base sm:text-lg text-amber-400">0</span>
+            </div>
+        </div>
+
+        <!-- Contrôles son et accueil -->
+        <div class="flex items-center gap-2">
+            <button id="btn-sound" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-lg transition" title="Activer/Couper le son" aria-label="Son">
+                🔊
+            </button>
+            <button id="btn-home" onclick="confirmReturnHome()" class="hidden p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm font-bold text-sky-300 transition">
+                🏠 <span class="hidden sm:inline">Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENEUR PRINCIPAL -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-5 w-full max-w-4xl mx-auto">
+
+        <!-- ========================================== -->
+        <!-- 1. ÉCRAN D'ACCUEIL                          -->
+        <!-- ========================================== -->
+        <section id="screen-home" class="rink-card rounded-3xl p-6 sm:p-8 w-full text-center relative overflow-hidden">
+            <!-- Lignes décoratives de patinoire -->
+            <div class="w-full h-2 bg-red-500 rounded-full mb-5 opacity-80"></div>
+
+            <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 bg-sky-100 rounded-full border-4 border-sky-500 mb-3 shadow-inner text-5xl sm:text-6xl">
+                🥅
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">
+                Hockey Maths : <span class="text-sky-600">Le Défi des Buts !</span>
+            </h2>
+            <p class="text-slate-600 font-bold text-base sm:text-lg max-w-xl mx-auto mb-6">
+                Place les nombres dans le <span class="text-red-600 underline decoration-2">schéma en barres</span> et calcule le total pour marquer un but !
+            </p>
+
+            <!-- Rappel visuel de la leçon (Trace écrite) -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 max-w-md mx-auto mb-6 text-left shadow-sm">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-2 flex items-center gap-1.5">
+                    <span>📘</span> Mémo de la leçon (Chercher le tout) :
+                </p>
+                <div class="flex flex-col items-center">
+                    <span class="font-black text-xl text-red-600">?</span>
+                    <!-- Accolade SVG -->
+                    <svg class="w-56 h-5 text-slate-700" viewBox="0 0 200 20" fill="none">
+                        <path d="M5 18 V10 H95 L100 3 L105 10 H195 V18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="flex w-56 h-10 rounded-lg overflow-hidden border-2 border-slate-800 font-black text-white text-lg">
+                        <div class="w-1/2 bg-slate-800 flex items-center justify-center border-r-2 border-white">10</div>
+                        <div class="w-1/2 bg-amber-500 flex items-center justify-center text-slate-900">14</div>
+                    </div>
+                    <p class="text-sm font-extrabold text-slate-700 mt-2">10 + 14 = 24</p>
+                </div>
+            </div>
+
+            <!-- Choix du niveau -->
+            <div class="mb-6">
+                <p class="font-extrabold text-slate-700 mb-3 text-base sm:text-lg">Choisis ton niveau de match :</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+                    <button id="level-easy" onclick="selectLevel('easy')" class="level-btn p-4 rounded-2xl border-4 border-sky-500 bg-sky-50 text-left transition transform scale-[1.02] shadow-md">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-black text-lg text-sky-900">🥉 Échauffement</span>
+                            <span class="check-badge bg-sky-600 text-white text-xs font-black px-2 py-0.5 rounded-full">Choisi</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600">Nombres jusqu'à 30 (sans retenue au début)</p>
+                    </button>
+
+                    <button id="level-pro" onclick="selectLevel('pro')" class="level-btn p-4 rounded-2xl border-4 border-slate-200 bg-white hover:border-sky-300 text-left transition">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-black text-lg text-slate-800">🏆 Match Pro</span>
+                            <span class="check-badge hidden bg-sky-600 text-white text-xs font-black px-2 py-0.5 rounded-full">Choisi</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600">Grands nombres jusqu'à 99 (avec retenues !)</p>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="btn-3d btn-red text-white font-black text-xl sm:text-2xl px-8 py-4 rounded-2xl inline-flex items-center gap-3 cursor-pointer">
+                <span>Entrer sur la glace</span>
+                <span>🏒</span>
+            </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2. ÉCRAN DE JEU (LE PROBLÈME)              -->
+        <!-- ========================================== -->
+        <section id="screen-game" class="hidden rink-card rounded-3xl p-4 sm:p-6 w-full flex flex-col gap-4">
+            
+            <!-- Barre de progression visuelle des 8 tirs -->
+            <div id="shots-tracker" class="flex justify-center gap-1.5 sm:gap-2">
+                <!-- Généré dynamiquement (8 pastilles) -->
+            </div>
+
+            <!-- ENCADRÉ DE L'ÉNONCÉ -->
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5 sm:p-5 relative shadow-sm">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <div id="problem-icon" class="text-4xl sm:text-5xl bg-white p-2.5 rounded-2xl border-2 border-sky-200 shadow-sm shrink-0">
+                        🏒
+                    </div>
+                    <div class="flex-grow">
+                        <p id="problem-text" class="text-base sm:text-xl font-extrabold text-slate-800 leading-snug">
+                            Dans le sac de l'équipe, il y a 12 palets noirs et 15 palets orange.
+                        </p>
+                        <p id="problem-question" class="text-base sm:text-xl font-black text-red-600 mt-1">
+                            Combien y a-t-il de palets en tout ?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ZONE CENTRALE : SCHÉMA EN BARRES + CAGE DE BUT -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                
+                <!-- Colonne Gauche (7 cols) : Le Schéma en Barres -->
+                <div class="lg:col-span-7 bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-inner flex flex-col items-center">
+                    
+                    <!-- Instruction d'étape -->
+                    <div id="step-badge" class="bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full text-xs sm:text-sm font-black mb-3 text-center">
+                        Étape 1 : Clique sur les deux nombres pour remplir la barre !
+                    </div>
+
+                    <!-- Le Tout (?) et l'accolade -->
+                    <div class="w-full max-w-sm flex flex-col items-center">
+                        <div id="whole-display" class="text-3xl sm:text-4xl font-black text-red-600 h-10 flex items-center justify-center transition-all">
+                            ?
+                        </div>
+                        
+                        <!-- Accolade SVG fidèle à la fiche -->
+                        <svg class="w-full h-6 text-slate-800" viewBox="0 0 300 24" fill="none" preserveAspectRatio="none">
+                            <path d="M4 22 V12 H144 L150 3 L156 12 H296 V22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+
+                        <!-- Les deux parties de la barre -->
+                        <div class="w-full flex h-14 sm:h-16 rounded-xl overflow-hidden border-4 border-slate-800 shadow-md bg-slate-100">
+                            <!-- Partie 1 (Gauche) -->
+                            <button id="bar-slot-1" onclick="clearSlot(1)" class="w-1/2 h-full flex flex-col items-center justify-center border-r-4 border-slate-800 transition-colors relative active-slot bg-slate-200 hover:bg-slate-300">
+                                <span id="slot-1-value" class="text-2xl sm:text-3xl font-black text-slate-400">...</span>
+                                <span id="slot-1-label" class="text-[10px] sm:text-xs font-bold uppercase tracking-tight truncate max-w-[90%] text-slate-500">Partie 1</span>
+                            </button>
+                            <!-- Partie 2 (Droite) -->
+                            <button id="bar-slot-2" onclick="clearSlot(2)" class="w-1/2 h-full flex flex-col items-center justify-center transition-colors relative bg-slate-100 hover:bg-slate-200">
+                                <span id="slot-2-value" class="text-2xl sm:text-3xl font-black text-slate-400">...</span>
+                                <span id="slot-2-label" class="text-[10px] sm:text-xs font-bold uppercase tracking-tight truncate max-w-[90%] text-slate-500">Partie 2</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Jetons-nombres à cliquer pour remplir le schéma (Étape 1) -->
+                    <div id="number-tokens-area" class="mt-4 flex flex-wrap justify-center gap-3">
+                        <button id="token-1" onclick="placeNumber(1)" class="btn-3d bg-slate-800 text-white font-black text-xl sm:text-2xl px-5 py-2.5 rounded-xl border-2 border-slate-900 flex items-center gap-2 cursor-pointer">
+                            <span id="token-1-val">12</span>
+                            <span id="token-1-tag" class="text-xs font-bold bg-slate-700 px-2 py-0.5 rounded-md text-sky-200">noirs</span>
+                        </button>
+                        <button id="token-2" onclick="placeNumber(2)" class="btn-3d bg-amber-500 text-slate-950 font-black text-xl sm:text-2xl px-5 py-2.5 rounded-xl border-2 border-amber-700 flex items-center gap-2 cursor-pointer">
+                            <span id="token-2-val">15</span>
+                            <span id="token-2-tag" class="text-xs font-bold bg-amber-400 px-2 py-0.5 rounded-md text-slate-900">orange</span>
+                        </button>
+                    </div>
+
+                    <!-- Égalité mathématique (Apparaît à l'étape 2) -->
+                    <div id="equation-area" class="hidden mt-4 flex items-center justify-center gap-2 sm:gap-3 bg-sky-50 px-4 py-2.5 rounded-2xl border-2 border-sky-300">
+                        <span id="eq-part1" class="text-2xl sm:text-3xl font-black text-slate-800">12</span>
+                        <span class="text-2xl sm:text-3xl font-black text-sky-600">+</span>
+                        <span id="eq-part2" class="text-2xl sm:text-3xl font-black text-amber-600">15</span>
+                        <span class="text-2xl sm:text-3xl font-black text-slate-700">=</span>
+                        <div id="answer-box" class="min-w-[68px] h-12 bg-white border-4 border-red-500 rounded-xl flex items-center justify-center text-2xl sm:text-3xl font-black text-red-600 px-2 shadow-inner">
+                            ?
+                        </div>
+                    </div>
+
+                    <!-- Aide visuelle dizaines/unités si l'enfant se trompe -->
+                    <div id="hint-box" class="hidden mt-3 bg-amber-50 border-2 border-amber-400 rounded-xl p-2.5 text-center w-full">
+                        <p class="text-xs sm:text-sm font-extrabold text-amber-900" id="hint-text"></p>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite (5 cols) : Cage de Hockey & Pavé Numérique -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-between gap-3">
+                    
+                    <!-- Mini Patinoire / Cage de but animée -->
+                    <div id="rink-visual" class="w-full h-36 sm:h-40 bg-gradient-to-b from-sky-100 to-white rounded-2xl border-2 border-sky-300 relative overflow-hidden flex flex-col items-center justify-between p-2 shadow-inner">
+                        <!-- La cage de but -->
+                        <div class="w-36 sm:w-44 h-14 border-t-8 border-x-8 border-red-600 rounded-t-xl goal-net bg-white/70 relative flex items-center justify-center shadow-sm">
+                            <span id="goal-banner" class="hidden font-black text-red-600 text-xl sm:text-2xl tracking-wider animate-bounce">🚨 BUUUUT ! 🚨</span>
+                        </div>
+                        
+                        <!-- Ligne bleue -->
+                        <div class="w-full h-1.5 bg-blue-500/40"></div>
+
+                        <!-- Le Palet -->
+                        <div id="hockey-puck" class="w-11 h-7 bg-slate-900 rounded-full border-b-4 border-slate-700 shadow-md flex items-center justify-center z-10 transition-transform">
+                            <div class="w-7 h-3 rounded-full border border-slate-600/60"></div>
+                        </div>
+                    </div>
+
+                    <!-- Pavé Numérique Géant (Actif à l'étape 2) -->
+                    <div id="numpad-container" class="w-full opacity-40 pointer-events-none transition-opacity duration-200">
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="pressDigit(1)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">1</button>
+                            <button onclick="pressDigit(2)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">2</button>
+                            <button onclick="pressDigit(3)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">3</button>
+                            <button onclick="pressDigit(4)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">4</button>
+                            <button onclick="pressDigit(5)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">5</button>
+                            <button onclick="pressDigit(6)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">6</button>
+                            <button onclick="pressDigit(7)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">7</button>
+                            <button onclick="pressDigit(8)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">8</button>
+                            <button onclick="pressDigit(9)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">9</button>
+                            <button onclick="clearAnswer()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-base sm:text-lg py-2.5 rounded-xl border border-slate-300">⌫</button>
+                            <button onclick="pressDigit(0)" class="btn-num font-black text-xl sm:text-2xl py-2.5 rounded-xl">0</button>
+                            <button onclick="shootAnswer()" class="btn-3d btn-green text-white font-black text-base sm:text-lg py-2.5 rounded-xl flex items-center justify-center gap-1">
+                                <span>Tirer</span><span>🏒</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ZONE DE FEEDBACK / PHRASE RÉPONSE (Comme sur la fiche CE1) -->
+            <div id="feedback-banner" class="hidden rounded-2xl p-4 border-2 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all">
+                <div class="text-center sm:text-left">
+                    <p id="feedback-title" class="font-black text-lg sm:text-xl"></p>
+                    <p id="feedback-sentence" class="font-extrabold text-base sm:text-lg text-slate-800 mt-0.5"></p>
+                </div>
+                <button id="btn-next" onclick="nextQuestion()" class="btn-3d btn-blue text-white font-black text-lg px-6 py-3 rounded-xl shrink-0 cursor-pointer">
+                    Tir suivant ➡️
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. ÉCRAN DE FIN DE MATCH                   -->
+        <!-- ========================================== -->
+        <section id="screen-end" class="hidden rink-card rounded-3xl p-6 sm:p-8 w-full text-center">
+            <div class="text-6xl sm:text-7xl mb-3 animate-bounce">🏆</div>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">Fin du match !</h2>
+            <p id="end-message" class="text-lg sm:text-xl font-extrabold text-sky-700 mb-6">
+                Bravo champion de la patinoire !
+            </p>
+
+            <!-- Tableau d'affichage du score -->
+            <div class="bg-slate-900 text-white rounded-2xl p-5 max-w-md mx-auto mb-6 border-4 border-amber-400 shadow-lg">
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Score final</p>
+                <div class="text-4xl sm:text-5xl font-black text-amber-400 mb-3">
+                    <span id="final-score">8</span> <span class="text-2xl text-white">/ 8 buts</span>
+                </div>
+                <!-- Étoiles gagnées -->
+                <div id="stars-container" class="flex justify-center gap-2 text-3xl sm:text-4xl my-2">
+                    ⭐⭐⭐
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="startGame()" class="btn-3d btn-red text-white font-black text-xl px-7 py-4 rounded-2xl inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Rejouer un match</span>
+                    <span>🔄</span>
+                </button>
+                <button onclick="returnHome()" class="btn-3d btn-blue text-white font-black text-xl px-7 py-4 rounded-2xl inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Changer de niveau</span>
+                    <span>🏠</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modale de confirmation douce pour quitter le match -->
+    <div id="modal-quit" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full border-4 border-sky-500 text-center shadow-2xl">
+            <div class="text-4xl mb-2">🏒</div>
+            <h3 class="text-xl font-black text-slate-900 mb-2">Quitter le match ?</h3>
+            <p class="text-slate-600 font-bold mb-5">Ton score actuel sera perdu si tu retournes au menu.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeModal()" class="btn-3d bg-slate-200 text-slate-800 font-black px-5 py-2.5 rounded-xl">Continuer</button>
+                <button onclick="returnHome()" class="btn-3d btn-red text-white font-black px-5 py-2.5 rounded-xl">Quitter</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. SYNTHÉTISEUR AUDIO (Web Audio API - Aucun fichier externe requis)
+           ========================================================================== */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                initAudio();
+                playTone(523.25, 'sine', 0.1, 0.1);
+            }
+        }
+
+        function playTone(freq, type, duration, volume = 0.15, delay = 0) {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+            
+            gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        // Son de clic doux (placement de barre ou touche)
+        function soundPop() {
+            playTone(440, 'triangle', 0.08, 0.12);
+        }
+
+        // Son de sirène de but + fanfare joyeuse
+        function soundGoal() {
+            if (!soundEnabled) return;
+            // Petite sirène grave + notes de victoire
+            playTone(220, 'sawtooth', 0.35, 0.08, 0);
+            playTone(523.25, 'triangle', 0.15, 0.18, 0.1); // Do
+            playTone(659.25, 'triangle', 0.15, 0.18, 0.22); // Mi
+            playTone(783.99, 'triangle', 0.15, 0.18, 0.34); // Sol
+            playTone(1046.50, 'triangle', 0.4, 0.22, 0.46); // Do aigu
+        }
+
+        // Son de poteau ("clong" métallique doux)
+        function soundPost() {
+            playTone(310, 'sine', 0.25, 0.15, 0);
+            playTone(295, 'triangle', 0.3, 0.12, 0.05);
+        }
+
+        /* ==========================================================================
+           2. BANQUE DE SCÉNARIOS DE HOCKEY SUR GLACE (Niveau CE1)
+           ========================================================================== */
+        const HOCKEY_SCENARIOS = [
+            {
+                icon: "⚫🟠",
+                template: (a, b) => `Dans le sac de l'équipe, il y a ${a} palets noirs et ${b} palets orange.`,
+                question: "Combien y a-t-il de palets en tout ?",
+                tag1: "noirs",
+                tag2: "orange",
+                answerSentence: (total) => `Il y a ${total} palets en tout.`
+            },
+            {
+                icon: "🚨",
+                template: (a, b) => `Les Ours Polaires ont marqué ${a} buts en 1ère période et ${b} buts en 2ème période.`,
+                question: "Combien de buts ont-ils marqués en tout ?",
+                tag1: "1ère période",
+                tag2: "2ème période",
+                answerSentence: (total) => `Ils ont marqué ${total} buts en tout.`
+            },
+            {
+                icon: "🏒",
+                template: (a, b) => `Dans le vestiaire, il y a ${a} crosses en bois et ${b} crosses en carbone.`,
+                question: "Combien de crosses y a-t-il en tout ?",
+                tag1: "en bois",
+                tag2: "en carbone",
+                answerSentence: (total) => `Il y a ${total} crosses en tout.`
+            },
+            {
+                icon: "⛸️",
+                template: (a, b) => `Sur la patinoire, on compte ${a} joueurs sur la glace et ${b} joueurs sur le banc.`,
+                question: "Combien y a-t-il de joueurs en tout ?",
+                tag1: "sur la glace",
+                tag2: "sur le banc",
+                answerSentence: (total) => `Il y a ${total} joueurs en tout.`
+            },
+            {
+                icon: "⛑️",
+                template: (a, b) => `L'entraîneur range ${a} casques bleus et ${b} casques rouges.`,
+                question: "Combien de casques range-t-il en tout ?",
+                tag1: "bleus",
+                tag2: "rouges",
+                answerSentence: (total) => `Il range ${total} casques en tout.`
+            },
+            {
+                icon: "🧤",
+                template: (a, b) => `Le gardien a arrêté ${a} tirs à gauche et ${b} tirs à droite.`,
+                question: "Combien de tirs a-t-il arrêtés en tout ?",
+                tag1: "à gauche",
+                tag2: "à droite",
+                answerSentence: (total) => `Il a arrêté ${total} tirs en tout.`
+            },
+            {
+                icon: "🎟️",
+                template: (a, b) => `Dans les tribunes, il y a ${a} supporters adultes et ${b} enfants.`,
+                question: "Combien de supporters y a-t-il en tout ?",
+                tag1: "adultes",
+                tag2: "enfants",
+                answerSentence: (total) => `Il y a ${total} supporters en tout.`
+            },
+            {
+                icon: "🥤",
+                template: (a, b) => `Pour l'équipe, il y a ${a} gourdes d'eau et ${b} gourdes de jus d'orange.`,
+                question: "Combien y a-t-il de gourdes en tout ?",
+                tag1: "eau",
+                tag2: "jus",
+                answerSentence: (total) => `Il y a ${total} gourdes en tout.`
+            }
+        ];
+
+        /* ==========================================================================
+           3. ÉTAT DU JEU & GÉNÉRATION DES NOMBRES (Progression CE1)
+           ========================================================================== */
+        let currentLevel = 'easy'; // 'easy' (< 30) ou 'pro' (< 100)
+        const TOTAL_QUESTIONS = 8;
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let shotsHistory = []; // 'pending', 'goal', 'miss'
+        
+        // État de la question courante
+        let slot1Val = null;
+        let slot2Val = null;
+        let usedToken1 = false;
+        let usedToken2 = false;
+        let userAnswer = "";
+        let attemptsOnCurrent = 0;
+        let isQuestionSolved = false;
+
+        function selectLevel(lvl) {
+            currentLevel = lvl;
+            soundPop();
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('border-sky-500', 'bg-sky-50', 'scale-[1.02]', 'shadow-md');
+                btn.classList.add('border-slate-200', 'bg-white');
+                btn.querySelector('.check-badge').classList.add('hidden');
+            });
+            const selected = document.getElementById(`level-${lvl}`);
+            selected.classList.remove('border-slate-200', 'bg-white');
+            selected.classList.add('border-sky-500', 'bg-sky-50', 'scale-[1.02]', 'shadow-md');
+            selected.querySelector('.check-badge').classList.remove('hidden');
+        }
+
+        // Génère des paires de nombres adaptées au CE1 (progressives)
+        function generateNumbers(index, level) {
+            let a, b;
+            if (level === 'easy') {
+                // Questions 0-3 : sans retenue (unités < 10), somme <= 29
+                if (index < 4) {
+                    const u1 = Math.floor(Math.random() * 5) + 1; // 1..5
+                    const u2 = Math.floor(Math.random() * 4) + 1; // 1..4 (u1+u2 <= 9)
+                    const d1 = Math.random() > 0.4 ? 10 : 0;
+                    const d2 = 10;
+                    a = d1 + u1;
+                    b = d2 + u2;
+                } else {
+                    // Questions 4-7 : petites retenues possibles, somme <= 30
+                    a = Math.floor(Math.random() * 12) + 6; // 6..17
+                    b = Math.floor(Math.random() * 11) + 5; // 5..15
+                }
+            } else {
+                // Niveau Match Pro : nombres jusqu'à 99
+                if (index < 3) {
+                    // Sans retenue (ex: 23 + 34)
+                    const d1 = (Math.floor(Math.random() * 4) + 1) * 10; // 10..40
+                    const d2 = (Math.floor(Math.random() * 4) + 1) * 10; // 10..40
+                    const u1 = Math.floor(Math.random() * 5) + 1;
+                    const u2 = Math.floor(Math.random() * 4) + 1;
+                    a = d1 + u1;
+                    b = d2 + u2;
+                } else {
+                    // Avec retenue (ex: 27 + 16), somme <= 98
+                    const d1 = (Math.floor(Math.random() * 4) + 1) * 10; // 10..40
+                    const d2 = (Math.floor(Math.random() * 3) + 1) * 10; // 10..30
+                    const u1 = Math.floor(Math.random() * 4) + 6; // 6..9
+                    const u2 = Math.floor(Math.random() * 5) + 5; // 5..9
+                    a = d1 + u1;
+                    b = d2 + u2;
+                }
+            }
+            return { a, b, total: a + b };
+        }
+
+        function startGame() {
+            initAudio();
+            soundPop();
+            score = 0;
+            currentIndex = 0;
+            shotsHistory = Array(TOTAL_QUESTIONS).fill('pending');
+
+            // Mélanger les 8 scénarios
+            const shuffled = [...HOCKEY_SCENARIOS].sort(() => Math.random() - 0.5);
+            questions = shuffled.slice(0, TOTAL_QUESTIONS).map((scen, idx) => {
+                const nums = generateNumbers(idx, currentLevel);
+                return {
+                    ...scen,
+                    a: nums.a,
+                    b: nums.b,
+                    total: nums.total
+                };
+            });
+
+            // Afficher l'écran de jeu
+            document.getElementById('screen-home').classList.add('hidden');
+            document.getElementById('screen-end').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            document.getElementById('hud-panel').classList.remove('hidden');
+            document.getElementById('btn-home').classList.remove('hidden');
+
+            updateHUD();
+            loadQuestion(0);
+        }
+
+        function updateHUD() {
+            document.getElementById('question-counter').textContent = `${currentIndex + 1} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('score-counter').textContent = score;
+
+            // Pastilles des 8 tirs
+            const tracker = document.getElementById('shots-tracker');
+            tracker.innerHTML = '';
+            shotsHistory.forEach((status, i) => {
+                const dot = document.createElement('div');
+                let classes = 'w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-black border-2 transition-all ';
+                if (status === 'goal') {
+                    classes += 'bg-green-500 border-green-700 text-white shadow-xs';
+                    dot.textContent = '🚨';
+                } else if (status === 'miss') {
+                    classes += 'bg-amber-400 border-amber-600 text-slate-900';
+                    dot.textContent = '✓';
+                } else if (i === currentIndex) {
+                    classes += 'bg-sky-500 border-sky-700 text-white scale-110 ring-2 ring-sky-300';
+                    dot.textContent = i + 1;
+                } else {
+                    classes += 'bg-slate-200 border-slate-300 text-slate-500';
+                    dot.textContent = i + 1;
+                }
+                dot.className = classes;
+                tracker.appendChild(dot);
+            });
+        }
+
+        /* ==========================================================================
+           4. GESTION D'UNE QUESTION (Modélisation en barres -> Calcul)
+           ========================================================================== */
+        function loadQuestion(idx) {
+            const q = questions[idx];
+            slot1Val = null;
+            slot2Val = null;
+            usedToken1 = false;
+            usedToken2 = false;
+            userAnswer = "";
+            attemptsOnCurrent = 0;
+            isQuestionSolved = false;
+
+            // Énoncé
+            document.getElementById('problem-icon').textContent = q.icon;
+            document.getElementById('problem-text').textContent = q.template(q.a, q.b);
+            document.getElementById('problem-question').textContent = q.question;
+
+            // Schéma en barres réinitialisé
+            document.getElementById('whole-display').textContent = '?';
+            document.getElementById('whole-display').className = 'text-3xl sm:text-4xl font-black text-red-600 h-10 flex items-center justify-center';
+            
+            const s1 = document.getElementById('bar-slot-1');
+            const s2 = document.getElementById('bar-slot-2');
+            s1.className = 'w-1/2 h-full flex flex-col items-center justify-center border-r-4 border-slate-800 transition-colors relative active-slot bg-slate-200 hover:bg-slate-300 cursor-pointer';
+            s2.className = 'w-1/2 h-full flex flex-col items-center justify-center transition-colors relative bg-slate-100 hover:bg-slate-200 cursor-pointer';
+
+            document.getElementById('slot-1-value').textContent = '...';
+            document.getElementById('slot-1-value').className = 'text-2xl sm:text-3xl font-black text-slate-400';
+            document.getElementById('slot-1-label').textContent = 'Partie 1';
+            document.getElementById('slot-1-label').className = 'text-[10px] sm:text-xs font-bold uppercase tracking-tight truncate max-w-[90%] text-slate-500';
+
+            document.getElementById('slot-2-value').textContent = '...';
+            document.getElementById('slot-2-value').className = 'text-2xl sm:text-3xl font-black text-slate-400';
+            document.getElementById('slot-2-label').textContent = 'Partie 2';
+            document.getElementById('slot-2-label').className = 'text-[10px] sm:text-xs font-bold uppercase tracking-tight truncate max-w-[90%] text-slate-500';
+
+            // Jetons de nombres
+            const t1 = document.getElementById('token-1');
+            const t2 = document.getElementById('token-2');
+            t1.classList.remove('opacity-30', 'pointer-events-none');
+            t2.classList.remove('opacity-30', 'pointer-events-none');
+            document.getElementById('token-1-val').textContent = q.a;
+            document.getElementById('token-1-tag').textContent = q.tag1;
+            document.getElementById('token-2-val').textContent = q.b;
+            document.getElementById('token-2-tag').textContent = q.tag2;
+
+            document.getElementById('number-tokens-area').classList.remove('hidden');
+            document.getElementById('equation-area').classList.add('hidden');
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('feedback-banner').classList.add('hidden');
+
+            // Étape 1 active
+            const stepBadge = document.getElementById('step-badge');
+            stepBadge.textContent = "Étape 1 : Clique sur les deux nombres pour remplir la barre !";
+            stepBadge.className = "bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full text-xs sm:text-sm font-black mb-3 text-center";
+
+            // Désactiver le pavé numérique tant que la barre n'est pas remplie
+            const numpad = document.getElementById('numpad-container');
+            numpad.classList.add('opacity-40', 'pointer-events-none');
+
+            // Réinitialiser le palet et la cage
+            const puck = document.getElementById('hockey-puck');
+            puck.classList.remove('puck-goal-anim');
+            document.getElementById('goal-banner').classList.add('hidden');
+        }
+
+        // Étape 1 : Placer un nombre dans le schéma en barres
+        function placeNumber(tokenIndex) {
+            if (isQuestionSolved) return;
+            const q = questions[currentIndex];
+            const val = tokenIndex === 1 ? q.a : q.b;
+            const tag = tokenIndex === 1 ? q.tag1 : q.tag2;
+            const isDark = tokenIndex === 1;
+
+            // Vérifier si le jeton est déjà utilisé
+            if ((tokenIndex === 1 && usedToken1) || (tokenIndex === 2 && usedToken2)) return;
+
+            soundPop();
+
+            // Remplir le premier emplacement libre (1 puis 2)
+            if (slot1Val === null) {
+                slot1Val = { val, tag, isDark, tokenIndex };
+                renderSlot(1, slot1Val);
+            } else if (slot2Val === null) {
+                slot2Val = { val, tag, isDark, tokenIndex };
+                renderSlot(2, slot2Val);
+            }
+
+            if (tokenIndex === 1) {
+                usedToken1 = true;
+                document.getElementById('token-1').classList.add('opacity-30', 'pointer-events-none');
+            } else {
+                usedToken2 = true;
+                document.getElementById('token-2').classList.add('opacity-30', 'pointer-events-none');
+            }
+
+            updateSlotHighlights();
+
+            // Si les deux parties sont remplies -> Passer à l'étape 2 !
+            if (slot1Val !== null && slot2Val !== null) {
+                activateStep2();
+            }
+        }
+
+        function renderSlot(slotNum, data) {
+            const slotEl = document.getElementById(`bar-slot-${slotNum}`);
+            const valEl = document.getElementById(`slot-${slotNum}-value`);
+            const lblEl = document.getElementById(`slot-${slotNum}-label`);
+
+            slotEl.classList.remove('bg-slate-200', 'bg-slate-100', 'hover:bg-slate-300', 'hover:bg-slate-200');
+            if (data.isDark) {
+                slotEl.classList.add('bg-slate-800');
+                valEl.className = 'text-2xl sm:text-3xl font-black text-white';
+                lblEl.className = 'text-[10px] sm:text-xs font-bold uppercase tracking-tight truncate max-w-[90%] text-sky-300';
+            } else {
+                slotEl.classList.add('bg-amber-400');
+                valEl.className = 'text-2xl sm:text-3xl font-black text-slate-900';
+                lblEl.className = 'text-[10px] sm:text-xs font-bold uppercase tracking-tight truncate max-w-[90%] text-slate-800';
+            }
+            valEl.textContent = data.val;
+            lblEl.textContent = data.tag;
+        }
+
+        function clearSlot(slotNum) {
+            if (isQuestionSolved) return;
+            const data = slotNum === 1 ? slot1Val : slot2Val;
+            if (!data) return;
+
+            soundPop();
+
+            // Rendre le jeton disponible
+            if (data.tokenIndex === 1) {
+                usedToken1 = false;
+                document.getElementById('token-1').classList.remove('opacity-30', 'pointer-events-none');
+            } else {
+                usedToken2 = false;
+                document.getElementById('token-2').classList.remove('opacity-30', 'pointer-events-none');
+            }
+
+            if (slotNum === 1) slot1Val = null;
+            else slot2Val = null;
+
+            // Réinitialiser l'apparence de la case
+            const slotEl = document.getElementById(`bar-slot-${slotNum}`);
+            slotEl.className = `w-1/2 h-full flex flex-col items-center justify-center ${slotNum === 1 ? 'border-r-4 border-slate-800' : ''} transition-colors relative bg-slate-100 hover:bg-slate-200 cursor-pointer`;
+            document.getElementById(`slot-${slotNum}-value`).textContent = '...';
+            document.getElementById(`slot-${slotNum}-value`).className = 'text-2xl sm:text-3xl font-black text-slate-400';
+            document.getElementById(`slot-${slotNum}-label`).textContent = `Partie ${slotNum}`;
+            document.getElementById(`slot-${slotNum}-label`).className = 'text-[10px] sm:text-xs font-bold uppercase tracking-tight truncate max-w-[90%] text-slate-500';
+
+            // Revenir à l'étape 1
+            document.getElementById('number-tokens-area').classList.remove('hidden');
+            document.getElementById('equation-area').classList.add('hidden');
+            document.getElementById('numpad-container').classList.add('opacity-40', 'pointer-events-none');
+            
+            const stepBadge = document.getElementById('step-badge');
+            stepBadge.textContent = "Étape 1 : Clique sur les deux nombres pour remplir la barre !";
+            stepBadge.className = "bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full text-xs sm:text-sm font-black mb-3 text-center";
+
+            updateSlotHighlights();
+        }
+
+        function updateSlotHighlights() {
+            const s1 = document.getElementById('bar-slot-1');
+            const s2 = document.getElementById('bar-slot-2');
+            s1.classList.remove('active-slot');
+            s2.classList.remove('active-slot');
+
+            if (slot1Val === null) s1.classList.add('active-slot');
+            else if (slot2Val === null) s2.classList.add('active-slot');
+        }
+
+        // Étape 2 : Calculer le tout
+        function activateStep2() {
+            document.getElementById('number-tokens-area').classList.add('hidden');
+            
+            const stepBadge = document.getElementById('step-badge');
+            stepBadge.textContent = "Étape 2 : Calcule le tout et tire au but !";
+            stepBadge.className = "bg-sky-100 text-sky-900 border border-sky-300 px-3 py-1 rounded-full text-xs sm:text-sm font-black mb-3 text-center";
+
+            // Afficher l'addition correspondante
+            document.getElementById('eq-part1').textContent = slot1Val.val;
+            document.getElementById('eq-part2').textContent = slot2Val.val;
+            userAnswer = "";
+            document.getElementById('answer-box').textContent = "?";
+            document.getElementById('equation-area').classList.remove('hidden');
+
+            // Activer le pavé numérique
+            const numpad = document.getElementById('numpad-container');
+            numpad.classList.remove('opacity-40', 'pointer-events-none');
+        }
+
+        /* ==========================================================================
+           5. PAVÉ NUMÉRIQUE & VÉRIFICATION DU TIR
+           ========================================================================== */
+        function pressDigit(digit) {
+            if (isQuestionSolved) return;
+            if (userAnswer.length >= 3) return; // Max 3 chiffres
+            soundPop();
+            userAnswer += digit.toString();
+            document.getElementById('answer-box').textContent = userAnswer;
+        }
+
+        function clearAnswer() {
+            if (isQuestionSolved) return;
+            soundPop();
+            userAnswer = "";
+            document.getElementById('answer-box').textContent = "?";
+        }
+
+        // Support du clavier physique sur ordinateur
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('screen-game').classList.contains('hidden')) return;
+            if (slot1Val === null || slot2Val === null) return;
+
+            if (!isQuestionSolved) {
+                if (e.key >= '0' && e.key <= '9') {
+                    pressDigit(parseInt(e.key, 10));
+                } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                    clearAnswer();
+                } else if (e.key === 'Enter') {
+                    shootAnswer();
+                }
+            } else if (e.key === 'Enter') {
+                nextQuestion();
+            }
+        });
+
+        function shootAnswer() {
+            if (isQuestionSolved || userAnswer === "") return;
+
+            const q = questions[currentIndex];
+            const numericAnswer = parseInt(userAnswer, 10);
+            const puck = document.getElementById('hockey-puck');
+
+            if (numericAnswer === q.total) {
+                // === BONNE RÉPONSE : BUUUUT ! ===
+                isQuestionSolved = true;
+                soundGoal();
+
+                // Animation du palet au fond des filets
+                puck.classList.remove('shake-anim');
+                void puck.offsetWidth; // reset reflow
+                puck.classList.add('puck-goal-anim');
+                document.getElementById('goal-banner').classList.remove('hidden');
+
+                // Remplacer le "?" au-dessus de l'accolade par la réponse
+                const wholeDisplay = document.getElementById('whole-display');
+                wholeDisplay.textContent = q.total;
+                wholeDisplay.className = 'text-3xl sm:text-4xl font-black text-green-600 h-10 flex items-center justify-center scale-110 transition-transform';
+
+                // Désactiver le pavé numérique
+                document.getElementById('numpad-container').classList.add('opacity-40', 'pointer-events-none');
+                document.getElementById('hint-box').classList.add('hidden');
+
+                // Mise à jour du score (1er essai = but direct)
+                if (attemptsOnCurrent === 0) {
+                    score++;
+                    shotsHistory[currentIndex] = 'goal';
+                } else {
+                    shotsHistory[currentIndex] = 'miss';
+                }
+                updateHUD();
+
+                // Afficher la phrase réponse exacte de la trace écrite
+                const fb = document.getElementById('feedback-banner');
+                fb.className = 'rounded-2xl p-4 border-2 border-green-500 bg-green-50 flex flex-col sm:flex-row items-center justify-between gap-3';
+                document.getElementById('feedback-title').textContent = `🚨 BUUUUT ! ${slot1Val.val} + ${slot2Val.val} = ${q.total}`;
+                document.getElementById('feedback-title').className = 'font-black text-lg sm:text-xl text-green-700';
+                document.getElementById('feedback-sentence').textContent = q.answerSentence(q.total);
+                
+                const btnNext = document.getElementById('btn-next');
+                btnNext.textContent = currentIndex === TOTAL_QUESTIONS - 1 ? "Voir le trophée 🏆" : "Tir suivant ➡️";
+                fb.classList.remove('hidden');
+
+            } else {
+                // === MAUVAISE RÉPONSE : POTEAU ! ===
+                attemptsOnCurrent++;
+                soundPost();
+
+                // Animation secousse
+                puck.classList.remove('shake-anim');
+                void puck.offsetWidth;
+                puck.classList.add('shake-anim');
+
+                const ansBox = document.getElementById('answer-box');
+                ansBox.classList.add('bg-red-100');
+                setTimeout(() => ansBox.classList.remove('bg-red-100'), 400);
+
+                // Afficher une aide pédagogique adaptée au CE1 (décomposition dizaines/unités)
+                const hintBox = document.getElementById('hint-box');
+                const hintText = document.getElementById('hint-text');
+                
+                const d1 = Math.floor(slot1Val.val / 10) * 10;
+                const u1 = slot1Val.val % 10;
+                const d2 = Math.floor(slot2Val.val / 10) * 10;
+                const u2 = slot2Val.val % 10;
+
+                if (d1 > 0 || d2 > 0) {
+                    hintText.textContent = `🥅 Poteau ! Aide : ${slot1Val.val} + ${slot2Val.val} = (${d1} + ${d2}) + (${u1} + ${u2}) = ${d1 + d2} + ${u1 + u2}. Essaie encore !`;
+                } else {
+                    hintText.textContent = `🥅 Poteau ! Compte bien : ${slot1Val.val} + ${slot2Val.val}. Tu peux utiliser tes doigts ou ta tête !`;
+                }
+                hintBox.classList.remove('hidden');
+
+                // Effacer la saisie pour que l'enfant retente tout de suite
+                userAnswer = "";
+                document.getElementById('answer-box').textContent = "?";
+            }
+        }
+
+        function nextQuestion() {
+            soundPop();
+            if (currentIndex < TOTAL_QUESTIONS - 1) {
+                currentIndex++;
+                updateHUD();
+                loadQuestion(currentIndex);
+            } else {
+                showEndScreen();
+            }
+        }
+
+        /* ==========================================================================
+           6. FIN DE MATCH & NAVIGATION
+           ========================================================================== */
+        function showEndScreen() {
+            soundGoal();
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('hud-panel').classList.add('hidden');
+            document.getElementById('screen-end').classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+
+            const starsEl = document.getElementById('stars-container');
+            const msgEl = document.getElementById('end-message');
+
+            if (score >= 7) {
+                starsEl.textContent = "⭐⭐⭐";
+                msgEl.textContent = "Incroyable ! Tu es le champion du schéma en barres !";
+            } else if (score >= 4) {
+                starsEl.textContent = "⭐⭐";
+                msgEl.textContent = "Très beau match ! Tu maîtrises bien les additions !";
+            } else {
+                starsEl.textContent = "⭐";
+                msgEl.textContent = "Bravo d'avoir terminé le match ! Entraîne-toi encore pour marquer plus de buts.";
+            }
+        }
+
+        function confirmReturnHome() {
+            soundPop();
+            document.getElementById('modal-quit').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            soundPop();
+            document.getElementById('modal-quit').classList.add('hidden');
+        }
+
+        function returnHome() {
+            soundPop();
+            document.getElementById('modal-quit').classList.add('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-end').classList.add('hidden');
+            document.getElementById('hud-panel').classList.add('hidden');
+            document.getElementById('btn-home').classList.add('hidden');
+            document.getElementById('screen-home').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
