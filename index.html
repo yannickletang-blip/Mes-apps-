@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mes Jeux CE2" />
+  <title>Mes Jeux de Révision CE2</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 18px env(safe-area-inset-bottom, 24px);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 20px 18px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .card:active {
+      transform: scale(0.97);
+      filter: brightness(0.92);
+    }
+
+    .icon {
+      font-size: 2.3rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .tag {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .foot {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+
+    .hockey {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+    }
+
+    .cleo {
+      background: linear-gradient(135deg, #d97706, #b45309);
+    }
+
+    .onepiece {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mes Jeux CE2</h1>
+    <p class="subtitle">Choisis ta mission d'entraînement</p>
+  </header>
+
+  <main class="grid">
+    <a class="card foot" href="footconjugaison_ce2_le_champions_league_de_la_conjugaison.html">
+      <div class="icon">⚽</div>
+      <div class="info">
+        <span class="title">Foot Conjugaison</span>
+        <span class="tag">Champions League — Présent de l'indicatif</span>
+      </div>
+    </a>
+
+    <a class="card hockey" href="hockey_maths_le_d_fi_des_buts.html">
+      <div class="icon">🏒</div>
+      <div class="info">
+        <span class="title">Hockey Maths</span>
+        <span class="tag">Le défi des buts</span>
+      </div>
+    </a>
+
+    <a class="card cleo" href="mission_r_visions_cleo.html">
+      <div class="icon">🕵️</div>
+      <div class="info">
+        <span class="title">Mission Révisions Cléo</span>
+        <span class="tag">Français &amp; exercices Cléo</span>
+      </div>
+    </a>
+
+    <a class="card onepiece" href="one_piece_d_fi_des_tables_de_multiplication_ce2.html">
+      <div class="icon">🏴‍☠️</div>
+      <div class="info">
+        <span class="title">One Piece Multiplications</span>
+        <span class="tag">Le défi des tables CE2</span>
+      </div>
+    </a>
+  </main>
+</body>
+</html>
