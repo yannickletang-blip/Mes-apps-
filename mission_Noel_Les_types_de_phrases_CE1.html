@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Noël CE1 : Les types de phrases et la ponctuation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police ronde et très lisible pour enfants (Fredoka & Nunito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top, #1e3a5f 0%, #0f1f38 55%, #091324 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Animation de chute de neige */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Guirlande lumineuse animée en haut */
+    .garland-bulb {
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+    .garland-bulb:nth-child(2n) {
+      animation-delay: 0.6s;
+    }
+    .garland-bulb:nth-child(3n) {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); filter: brightness(0.9); }
+      100% { opacity: 1; transform: scale(1.12); filter: brightness(1.3) drop-shadow(0 0 8px currentColor); }
+    }
+
+    /* Effet de rebond doux pour les cadeaux et étoiles */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Boutons tactiles effet 3D ludique */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    /* Bordure sucre d'orge */
+    .candy-border {
+      background: repeating-linear-gradient(
+        45deg,
+        #dc2626,
+        #dc2626 12px,
+        #ffffff 12px,
+        #ffffff 24px
+      );
+      padding: 5px;
+    }
+
+    /* Décoration sapin SVG transitions */
+    .ornament {
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center;
+    }
+    .ornament-hidden {
+      opacity: 0.18;
+      transform: scale(0.6);
+    }
+    .ornament-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-red-200 selection:text-red-900">
+
+  <!-- Arrière-plan Neige Animée -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Guirlande de Noël décorative en haut de l'écran -->
+  <div class="relative z-10 w-full overflow-hidden py-2 bg-slate-950/60 border-b border-amber-400/30 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto flex justify-around items-center px-2">
+      <span class="garland-bulb text-red-500 text-lg sm:text-xl">●</span>
+      <span class="garland-bulb text-amber-400 text-lg sm:text-xl">★</span>
+      <span class="garland-bulb text-emerald-400 text-lg sm:text-xl">●</span>
+      <span class="garland-bulb text-sky-400 text-lg sm:text-xl">●</span>
+      <span class="garland-bulb text-red-500 text-lg sm:text-xl">★</span>
+      <span class="garland-bulb text-amber-400 text-lg sm:text-xl">●</span>
+      <span class="garland-bulb text-emerald-400 text-lg sm:text-xl">●</span>
+      <span class="garland-bulb text-pink-400 text-lg sm:text-xl">★</span>
+      <span class="garland-bulb text-amber-400 text-lg sm:text-xl">●</span>
+      <span class="garland-bulb text-red-500 text-lg sm:text-xl">●</span>
+    </div>
+  </div>
+
+  <!-- Conteneur Principal -->
+  <div class="relative z-10 max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16">
+
+    <!-- En-tête de l'application -->
+    <header class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5 bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-xl border-2 border-amber-300">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-red-600 to-red-700 flex items-center justify-center text-3xl sm:text-4xl shadow-md border-2 border-amber-300 shrink-0 animate-float">
+          🎅
+        </div>
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider mb-1">
+            <span>🎄 Grammaire CE1 • Fiche G2</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-red-700 leading-tight">
+            Les types de phrases &amp; la ponctuation
+          </h1>
+        </div>
+      </div>
+
+      <!-- Boutons Audio & Navigation rapide -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-sound" onclick="toggleSound()" title="Activer ou couper les clochettes"
+          class="btn-3d flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border-2 border-amber-300 shadow-sm">
+          <span id="sound-icon" class="text-lg">🔔</span>
+          <span class="hidden sm:inline" id="sound-label">Sons : ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Barre de Navigation Principale (Onglets) -->
+    <nav class="grid grid-cols-2 gap-3 mb-6">
+      <button id="tab-lesson" onclick="switchTab('lesson')"
+        class="btn-3d flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-display font-bold text-base sm:text-lg shadow-lg border-2 transition-all bg-emerald-600 text-white border-emerald-300">
+        <span class="text-2xl">📜</span>
+        <span>La Leçon &amp; Astuces</span>
+      </button>
+
+      <button id="tab-game" onclick="switchTab('game')"
+        class="btn-3d flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-display font-bold text-base sm:text-lg shadow-lg border-2 transition-all bg-white/95 text-red-700 border-red-200 hover:bg-red-50">
+        <span class="text-2xl">🎁</span>
+        <span>Jouer &amp; S'entraîner</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- VUE 1 : LA LEÇON G2 & LES ASTUCES DES LUTINS              -->
+    <!-- ========================================================= -->
+    <main id="view-lesson" class="space-y-6 animate-pop">
+
+      <!-- Encadré Règle d'Or (Fidèle à la fiche G2) -->
+      <section class="candy-border rounded-3xl shadow-xl">
+        <div class="bg-white rounded-[20px] p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-3xl">✨</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-red-700">La Règle d'Or de l'Atelier (Fiche G2)</h2>
+          </div>
+          <p class="text-base sm:text-lg text-slate-700 font-bold bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-2xl leading-relaxed">
+            À l'écrit, une phrase commence par une <span class="text-red-600 underline decoration-2">majuscule</span> et se termine <span class="text-red-600 underline decoration-2">obligatoirement par un point</span>.
+          </p>
+
+          <!-- Les 3 sortes de points -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-sky-600 text-white font-display font-bold text-3xl flex items-center justify-center shrink-0 shadow">
+                .
+              </div>
+              <div>
+                <div class="font-bold text-sky-950 text-base">Le point</div>
+                <div class="text-xs sm:text-sm text-sky-800">Termine une phrase calme ou un ordre doux.</div>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-amber-500 text-white font-display font-bold text-3xl flex items-center justify-center shrink-0 shadow">
+                !
+              </div>
+              <div>
+                <div class="font-bold text-amber-950 text-base">Le point d'exclamation</div>
+                <div class="text-xs sm:text-sm text-amber-800">Pour une émotion forte ou un ordre ferme.</div>
+              </div>
+            </div>
+
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3.5 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white font-display font-bold text-3xl flex items-center justify-center shrink-0 shadow">
+                ?
+              </div>
+              <div>
+                <div class="font-bold text-emerald-950 text-base">Le point d'interrogation</div>
+                <div class="text-xs sm:text-sm text-emerald-800">Termine <strong>toujours</strong> une question !</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Les 3 types de phrases (Schéma de la fiche G2 adapté en cartes claires) -->
+      <section class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-emerald-200">
+        <div class="text-center mb-5">
+          <span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 font-bold text-xs uppercase tracking-wider mb-1">
+            À retenir par cœur
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Les 3 types de phrases</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Type 1 : Question -->
+          <div class="rounded-2xl border-2 border-emerald-400 bg-gradient-to-b from-emerald-50 to-white p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-display font-bold text-lg">1. La Question</span>
+                <span class="text-2xl">❓</span>
+              </div>
+              <p class="text-sm font-bold text-emerald-900 mb-3">
+                Elle sert à <strong>poser une question</strong>, demander un renseignement.
+              </p>
+              <div class="bg-white rounded-xl p-3 border border-emerald-200 space-y-1.5 text-sm sm:text-base font-bold text-slate-800">
+                <p>« Quel âge a ta sœur <span class="text-emerald-600 text-lg">?</span> »</p>
+                <p>« Tu as faim <span class="text-emerald-600 text-lg">?</span> »</p>
+                <p>« Où sont les rennes <span class="text-emerald-600 text-lg">?</span> »</p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-emerald-200 flex items-center gap-2 text-xs sm:text-sm font-extrabold text-emerald-800">
+              <span class="px-2 py-0.5 bg-emerald-200 rounded text-emerald-950">?</span>
+              <span>Toujours un point d'interrogation</span>
+            </div>
+          </div>
+
+          <!-- Type 2 : Ordre -->
+          <div class="rounded-2xl border-2 border-red-400 bg-gradient-to-b from-red-50 to-white p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-3 py-1 rounded-xl bg-red-600 text-white font-display font-bold text-lg">2. L'Ordre</span>
+                <span class="text-2xl">👉</span>
+              </div>
+              <p class="text-sm font-bold text-red-900 mb-3">
+                Elle sert à <strong>donner un ordre</strong> ou un conseil (dire de faire quelque chose).
+              </p>
+              <div class="bg-white rounded-xl p-3 border border-red-200 space-y-1.5 text-sm sm:text-base font-bold text-slate-800">
+                <p>« Taisez-vous <span class="text-red-600 text-lg">!</span> »</p>
+                <p>« Ouvre la porte<span class="text-red-600 text-lg">.</span> »</p>
+                <p>« Prépare les cadeaux <span class="text-red-600 text-lg">!</span> »</p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-red-200 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-extrabold text-red-800">
+              <span class="px-2 py-0.5 bg-red-200 rounded text-red-950">!</span> ou
+              <span class="px-2 py-0.5 bg-red-200 rounded text-red-950">.</span>
+              <span>Exclamation ou point</span>
+            </div>
+          </div>
+
+          <!-- Type 3 : Déclaration -->
+          <div class="rounded-2xl border-2 border-sky-400 bg-gradient-to-b from-sky-50 to-white p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-3 py-1 rounded-xl bg-sky-600 text-white font-display font-bold text-lg">3. La Déclaration</span>
+                <span class="text-2xl">💬</span>
+              </div>
+              <p class="text-sm font-bold text-sky-900 mb-3">
+                Elle sert à <strong>raconter</strong>, dire ou déclarer quelque chose.
+              </p>
+              <div class="bg-white rounded-xl p-3 border border-sky-200 space-y-1.5 text-sm sm:text-base font-bold text-slate-800">
+                <p>« Ma sœur a 5 ans<span class="text-sky-600 text-lg">.</span> »</p>
+                <p>« Elle sait déjà lire <span class="text-sky-600 text-lg">!</span> »</p>
+                <p>« Il neige sur le toit<span class="text-sky-600 text-lg">.</span> »</p>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-sky-200 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-extrabold text-sky-800">
+              <span class="px-2 py-0.5 bg-sky-200 rounded text-sky-950">.</span> ou
+              <span class="px-2 py-0.5 bg-sky-200 rounded text-sky-950">!</span>
+              <span>Point ou exclamation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section : Astuces et Conseils des Lutins -->
+      <section class="bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-amber-300">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400 text-2xl flex items-center justify-center shadow-sm shrink-0">
+            🧝‍♂️
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-amber-950">Les Astuces &amp; Secrets des Lutins</h2>
+            <p class="text-xs sm:text-sm font-bold text-amber-800">4 trucs magiques pour ne jamais te tromper en classe !</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Astuce 1 -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-amber-200 shadow-sm">
+            <div class="flex items-center gap-2 font-display font-bold text-base sm:text-lg text-emerald-700 mb-1.5">
+              <span>🎶 1. L'astuce de la voix</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Lis la phrase à voix haute dans ta tête ! Si ta voix <strong>monte</strong> à la fin (<em>« Tu as faim ↗ ? »</em>), c'est une <strong>question</strong>. Si ta voix est ferme comme un chef, c'est un <strong>ordre</strong> !
+            </p>
+          </div>
+
+          <!-- Astuce 2 -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-red-200 shadow-sm">
+            <div class="flex items-center gap-2 font-display font-bold text-base sm:text-lg text-red-700 mb-1.5">
+              <span>⚠️ 2. Attention au piège du « ! »</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Le point d'exclamation <strong>!</strong> ne veut pas toujours dire « Ordre » ! Dans <em>« Elle sait déjà lire ! »</em>, on <strong>raconte</strong> quelque chose avec joie : c'est une <strong>déclaration</strong>.
+            </p>
+          </div>
+
+          <!-- Astuce 3 -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-sky-200 shadow-sm">
+            <div class="flex items-center gap-2 font-display font-bold text-base sm:text-lg text-sky-700 mb-1.5">
+              <span>🔍 3. Les mots-indices de la question</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Repère les petits mots curieux au début : <strong>Qui, Que, Quoi, Où, Quand, Comment, Pourquoi, Quel, Est-ce que...</strong> Dès que tu les vois, mets un <strong>?</strong> !
+            </p>
+          </div>
+
+          <!-- Astuce 4 -->
+          <div class="bg-white rounded-2xl p-4 border-2 border-purple-200 shadow-sm">
+            <div class="flex items-center gap-2 font-display font-bold text-base sm:text-lg text-purple-700 mb-1.5">
+              <span>🎬 4. Le secret du verbe au début</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Une phrase d'<strong>ordre</strong> commence souvent directement par une action (un verbe) sans dire <em>je, tu, il</em> : <em>« <strong>Ouvre</strong> la porte. »</em>, <em>« <strong>Range</strong> ta chambre ! »</em>
+            </p>
+          </div>
+        </div>
+
+        <!-- Bouton d'appel à l'action vers le jeu -->
+        <div class="mt-6 text-center">
+          <button onclick="switchTab('game')"
+            class="btn-3d inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-display font-bold text-lg sm:text-xl shadow-lg border-2 border-amber-300">
+            <span>🎮 C'est parti pour l'entraînement !</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VUE 2 : L'ESPACE DE JEU & NIVEAUX DE DIFFICULTÉ           -->
+    <!-- ========================================================= -->
+    <main id="view-game" class="hidden space-y-5">
+
+      <!-- Écran de sélection du niveau -->
+      <section id="level-selector" class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-xl border-2 border-amber-300 animate-pop">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider mb-1">
+            Atelier du Père Noël
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Choisis ta mission de Noël</h2>
+          <p class="text-sm sm:text-base text-slate-600 font-semibold mt-1">
+            Réussis les défis pour décorer le grand sapin de Noël !
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Niveau 1 -->
+          <button onclick="startGame(1)"
+            class="btn-3d group text-left rounded-3xl p-5 bg-gradient-to-b from-emerald-50 to-emerald-100/70 hover:from-emerald-100 hover:to-emerald-200/70 border-2 border-emerald-400 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-4xl group-hover:scale-110 transition-transform">🧝</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Niveau 1 • Facile</span>
+              </div>
+              <h3 class="text-xl font-bold text-emerald-950 mb-1">Lutin Apprenti</h3>
+              <p class="text-sm text-emerald-900 font-semibold leading-snug">
+                Choisis le bon signe de ponctuation (<strong>.</strong>, <strong>?</strong> ou <strong>!</strong>) à la fin des phrases de Noël.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-300/70 flex items-center justify-between text-emerald-800 font-bold text-sm">
+              <span>⭐ 8 phrases</span>
+              <span>Indices inclus 💡</span>
+            </div>
+          </button>
+
+          <!-- Niveau 2 -->
+          <button onclick="startGame(2)"
+            class="btn-3d group text-left rounded-3xl p-5 bg-gradient-to-b from-amber-50 to-amber-100/70 hover:from-amber-100 hover:to-amber-200/70 border-2 border-amber-400 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-4xl group-hover:scale-110 transition-transform">🦌</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-600 text-white text-xs font-extrabold">Niveau 2 • Moyen</span>
+              </div>
+              <h3 class="text-xl font-bold text-amber-950 mb-1">Renne Explorateur</h3>
+              <p class="text-sm text-amber-900 font-semibold leading-snug">
+                Trouve le type de phrase : <strong>Déclaration</strong>, <strong>Question</strong> ou <strong>Ordre</strong>. Attention aux pièges du « ! » !
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-amber-300/70 flex items-center justify-between text-amber-800 font-bold text-sm">
+              <span>⭐⭐ 8 phrases</span>
+              <span>Défi malice 🔍</span>
+            </div>
+          </button>
+
+          <!-- Niveau 3 -->
+          <button onclick="startGame(3)"
+            class="btn-3d group text-left rounded-3xl p-5 bg-gradient-to-b from-red-50 to-red-100/70 hover:from-red-100 hover:to-red-200/70 border-2 border-red-400 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-4xl group-hover:scale-110 transition-transform">🎅</span>
+                <span class="px-2.5 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold">Niveau 3 • Expert</span>
+              </div>
+              <h3 class="text-xl font-bold text-red-950 mb-1">Père Noël Expert</h3>
+              <p class="text-sm text-red-900 font-semibold leading-snug">
+                Défis mélangés : corrige les erreurs des lutins étourdis, transforme les phrases et décroche le diplôme d'or !
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-red-300/70 flex items-center justify-between text-red-800 font-bold text-sm">
+              <span>⭐⭐⭐ 8 défis</span>
+              <span>Super Champion 🏆</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Zone Active de Quiz -->
+      <section id="quiz-arena" class="hidden space-y-4">
+
+        <!-- Barre supérieure du quiz : Retour, Progression & Sapin à décorer -->
+        <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 shadow-lg border-2 border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+            <button onclick="backToLevels()"
+              class="btn-3d px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm border border-slate-300">
+              ← Niveaux
+            </button>
+            <div>
+              <span id="badge-level" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                Niveau 1
+              </span>
+              <div class="text-sm font-extrabold text-slate-700 mt-0.5">
+                Question <span id="q-current">1</span> / <span id="q-total">8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barre de progression visuelle (Hotte / Cadeaux) -->
+          <div class="flex-1 w-full sm:max-w-xs">
+            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+              <span>Décoration du sapin</span>
+              <span id="score-display" class="text-red-600 font-extrabold">0 boule ⭐</span>
+            </div>
+            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden p-0.5 border border-slate-300">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-red-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Mini Sapin SVG qui s'illumine à chaque bonne réponse -->
+          <div class="flex items-center gap-2 shrink-0 bg-slate-900 px-3 py-1.5 rounded-2xl border border-amber-400/50" title="Chaque bonne réponse ajoute une décoration sur le sapin !">
+            <svg width="46" height="52" viewBox="0 0 60 70" class="overflow-visible">
+              <!-- Tronc -->
+              <rect x="25" y="56" width="10" height="10" rx="2" fill="#78350f" />
+              <!-- Feuillage -->
+              <polygon points="30,8 10,32 50,32" fill="#15803d" />
+              <polygon points="30,20 7,44 53,44" fill="#16a34a" />
+              <polygon points="30,32 4,58 56,58" fill="#22c55e" />
+              <!-- Étoile sommet (boule 8) -->
+              <polygon id="tree-orn-7" class="ornament ornament-hidden" points="30,1 32,6 38,6 33,10 35,15 30,12 25,15 27,10 22,6 28,6" fill="#facc15" />
+              <!-- Boules 1 à 7 -->
+              <circle id="tree-orn-0" class="ornament ornament-hidden" cx="24" cy="26" r="3.5" fill="#ef4444" />
+              <circle id="tree-orn-1" class="ornament ornament-hidden" cx="36" cy="28" r="3.5" fill="#38bdf8" />
+              <circle id="tree-orn-2" class="ornament ornament-hidden" cx="20" cy="39" r="3.5" fill="#facc15" />
+              <circle id="tree-orn-3" class="ornament ornament-hidden" cx="31" cy="37" r="3.5" fill="#f472b6" />
+              <circle id="tree-orn-4" class="ornament ornament-hidden" cx="41" cy="40" r="3.5" fill="#ef4444" />
+              <circle id="tree-orn-5" class="ornament ornament-hidden" cx="17" cy="52" r="3.5" fill="#38bdf8" />
+              <circle id="tree-orn-6" class="ornament ornament-hidden" cx="42" cy="51" r="3.5" fill="#facc15" />
+            </svg>
+            <span class="text-xs font-bold text-amber-200 hidden md:inline">Ton Sapin</span>
+          </div>
+        </div>
+
+        <!-- Carte de la Question -->
+        <div id="question-card" class="bg-white rounded-3xl p-5 sm:p-8 shadow-2xl border-2 border-amber-300 animate-pop">
+          <!-- Consigne -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span id="question-instruction" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-red-100 text-red-800 font-bold text-sm sm:text-base">
+              🎄 Complète la fin de la phrase :
+            </span>
+
+            <!-- Bouton Indice du Lutin -->
+            <button id="btn-hint" onclick="showHint()"
+              class="btn-3d inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border border-amber-300">
+              <span>💡</span>
+              <span>Indice du Lutin</span>
+            </button>
+          </div>
+
+          <!-- Zone d'affichage de l'indice (masquée par défaut) -->
+          <div id="hint-box" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-sm sm:text-base font-bold flex items-start gap-2.5 animate-pop">
+            <span class="text-xl shrink-0">🧝‍♂️</span>
+            <p id="hint-text"></p>
+          </div>
+
+          <!-- Phrase à étudier -->
+          <div class="my-5 p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-slate-50 to-sky-50 border-2 border-sky-200 text-center shadow-inner">
+            <p id="sentence-display" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-800 leading-relaxed tracking-wide">
+              Le traîneau du Père Noël est prêt <span class="inline-block px-3 py-0.5 bg-amber-200 text-red-700 rounded-xl border-2 border-dashed border-red-400">?</span>
+            </p>
+            <p id="sentence-subcontext" class="mt-2 text-xs sm:text-sm font-bold text-slate-500"></p>
+          </div>
+
+          <!-- Choix de réponses (Boutons larges et tactiles) -->
+          <div id="choices-container" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-6">
+            <!-- Généré dynamiquement par JS -->
+          </div>
+
+          <!-- Zone de Feedback immédiat (explication pédagogique) -->
+          <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 animate-pop">
+            <div class="flex items-start gap-3">
+              <div id="feedback-emoji" class="text-3xl sm:text-4xl shrink-0">🎉</div>
+              <div class="flex-1">
+                <h4 id="feedback-title" class="font-display font-bold text-lg sm:text-xl">Bravo !</h4>
+                <p id="feedback-explanation" class="text-sm sm:text-base font-semibold mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="mt-4 flex justify-end">
+              <button id="btn-next" onclick="nextQuestion()"
+                class="btn-3d w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-lg shadow-md border-2 border-emerald-300">
+                Question suivante →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Écran de Félicitations & Diplôme Final -->
+      <section id="result-screen" class="hidden candy-border rounded-3xl shadow-2xl animate-pop">
+        <div class="bg-white rounded-[20px] p-6 sm:p-8 text-center">
+          <div class="text-6xl sm:text-7xl mb-3 animate-float" id="result-trophy">🏆</div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider mb-2">
+            Diplôme Officiel du Pôle Nord
+          </span>
+          <h2 id="result-title" class="text-2xl sm:text-4xl font-bold text-red-700 mb-2">
+            Félicitations Champion de Noël !
+          </h2>
+          <p id="result-subtitle" class="text-base sm:text-lg font-bold text-slate-600 max-w-xl mx-auto">
+            Tu maîtrises les types de phrases et la ponctuation comme un grand lutin de CE1 !
+          </p>
+
+          <!-- Score & Étoiles -->
+          <div class="my-6 inline-flex flex-col items-center bg-gradient-to-b from-amber-50 to-amber-100 px-8 py-5 rounded-3xl border-2 border-amber-300 shadow-inner">
+            <div id="result-stars" class="text-4xl sm:text-5xl tracking-widest mb-2">⭐⭐⭐</div>
+            <div class="text-2xl sm:text-3xl font-display font-bold text-slate-800">
+              Score : <span id="final-score" class="text-emerald-600">8</span> / <span id="final-total">8</span>
+            </div>
+            <p id="result-advice" class="text-xs sm:text-sm font-bold text-amber-900 mt-2 max-w-md"></p>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-2">
+            <button onclick="restartCurrentLevel()"
+              class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-lg shadow-md border-2 border-emerald-300">
+              🔄 Rejouer ce niveau
+            </button>
+            <button onclick="backToLevels()"
+              class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-display font-bold text-lg shadow-md border-2 border-amber-300">
+              🎄 Choisir un autre niveau
+            </button>
+            <button onclick="switchTab('lesson')"
+              class="btn-3d w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-display font-bold text-lg border-2 border-slate-300">
+              📜 Relire la leçon
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LOGIQUE JAVASCRIPT (BANQUE DE QUESTIONS, AUDIO, NEIGE)    -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. BANQUE PÉDAGOGIQUE DE QUESTIONS (BASÉE SUR LA FICHE G2)
+    // ---------------------------------------------------------
+    const QUESTIONS_DB = {
+      // NIVEAU 1 : Lutin Apprenti (Trouver le bon signe de ponctuation : ., ?, !)
+      1: [
+        {
+          instruction: "Quel point termine cette question du lutin ?",
+          sentence: "Où le Père Noël a-t-il rangé son bonnet rouge ___",
+          context: "Indice : Le lutin cherche son bonnet.",
+          hint: "La phrase commence par « Où » et demande un renseignement. Ta voix monte à la fin !",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: "?",
+          explanation: "C'est une question (elle commence par « Où »). À la fin d'une question, on met toujours un point d'interrogation ( ? )."
+        },
+        {
+          instruction: "Complète cette phrase qui raconte tranquillement :",
+          sentence: "Les rennes dorment paisiblement dans l'étable ___",
+          context: "Indice : On raconte ce que font les rennes.",
+          hint: "C'est une phrase calme qui raconte quelque chose (une déclaration), sans poser de question ni crier.",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: ".",
+          explanation: "Cette phrase sert à raconter quelque chose calmement : c'est une déclaration, elle se termine par un simple point ( . )."
+        },
+        {
+          instruction: "Le chef des lutins donne un ordre fort ! Quel point mets-tu ?",
+          sentence: "Dépêchez-vous de charger le traîneau ___",
+          context: "Indice : Le chef parle d'une voix ferme.",
+          hint: "Le verbe « Dépêchez-vous » est au début pour donner un ordre énergique !",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: "!",
+          explanation: "Le chef donne un ordre énergique (« Dépêchez-vous »). On utilise donc un point d'exclamation ( ! )."
+        },
+        {
+          instruction: "Complète la question de la petite fille :",
+          sentence: "Est-ce que tu as écrit ta lettre au Père Noël ___",
+          context: "Indice : Elle attend une réponse (oui ou non).",
+          hint: "Repère le mot-indice « Est-ce que » au début de la phrase !",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: "?",
+          explanation: "« Est-ce que... » sert à poser une question ! Il faut obligatoirement un point d'interrogation ( ? )."
+        },
+        {
+          instruction: "Quel signe termine cette phrase remplie d'émerveillement ?",
+          sentence: "Comme ce sapin de Noël est magnifique ___",
+          context: "Indice : L'enfant est très admiratif devant le sapin.",
+          hint: "L'enfant exprime une grande émotion (la joie et l'admiration) !",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: "!",
+          explanation: "Cette phrase raconte avec une forte émotion (« Comme... est magnifique »). On met un point d'exclamation ( ! )."
+        },
+        {
+          instruction: "Choisis le bon point pour finir cette phrase :",
+          sentence: "La neige tombe doucement sur le village ___",
+          context: "Indice : On décrit le paysage d'hiver.",
+          hint: "On déclare simplement ce qu'il se passe dehors, d'une voix calme.",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: ".",
+          explanation: "C'est une phrase déclarative qui raconte un fait calme : on met un point ( . )."
+        },
+        {
+          instruction: "Complète cette question posée à Rudolphe le renne :",
+          sentence: "Pourquoi ton nez brille-t-il dans la nuit ___",
+          context: "Indice : On demande la raison.",
+          hint: "Regarde le premier mot : « Pourquoi ». C'est un mot-indice de la question !",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: "?",
+          explanation: "Le mot « Pourquoi » introduit une question. Une question se termine toujours par ( ? )."
+        },
+        {
+          instruction: "Trouve le point manquant à la fin de cette phrase :",
+          sentence: "Pose les sabots près de la cheminée.",
+          sentence: "Pose tes chaussons près de la cheminée ___",
+          context: "Indice : Maman donne une consigne calme avant d'aller dormir.",
+          hint: "C'est un ordre doux (une consigne calme) qui commence par le verbe « Pose ».",
+          choices: [
+            { label: ". (Le point)", value: "." },
+            { label: "? (Interrogation)", value: "?" },
+            { label: "! (Exclamation)", value: "!" }
+          ],
+          correct: ".",
+          explanation: "Comme dans la fiche G2 (« Ouvre la porte. »), un ordre calme se termine par un simple point ( . ) !"
+        }
+      ],
+
+      // NIVEAU 2 : Renne Explorateur (Identifier le type de phrase : Déclaration, Question, Ordre)
+      2: [
+        {
+          instruction: "Quel est le type de cette phrase ? Attention au piège !",
+          sentence: "« Le Père Noël sait déjà tout lire ! »",
+          context: "Regarde bien : donne-t-on un ordre ou raconte-t-on quelque chose ?",
+          hint: "Même s'il y a un « ! », personne ne donne d'ordre ici : on raconte avec admiration !",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "declaration",
+          explanation: "Bravo, tu as évité le piège ! Comme « Elle sait déjà lire ! » sur ta fiche, cette phrase raconte quelque chose avec émotion : c'est une Déclaration."
+        },
+        {
+          instruction: "À quel type appartient cette phrase ?",
+          sentence: "« Rangez tous les jouets dans la hotte ! »",
+          context: "Le chef lutin s'adresse à son équipe.",
+          hint: "La phrase commence directement par le verbe « Rangez » pour dire ce qu'il faut faire.",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "ordre",
+          explanation: "« Rangez... » donne une consigne directe aux lutins : c'est une phrase qui sert à donner un Ordre !"
+        },
+        {
+          instruction: "Identifie le type de cette phrase :",
+          sentence: "« Quel cadeau aimerais-tu recevoir ? »",
+          context: "Observe le signe à la fin et le mot au début.",
+          hint: "Elle se termine par un point d'interrogation ( ? ).",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "question",
+          explanation: "Elle pose une question et se termine par un point d'interrogation ( ? ) : c'est une Question."
+        },
+        {
+          instruction: "Quel est le type de cette phrase ? Observe bien le point !",
+          sentence: "« Ferme la fenêtre de l'atelier. »",
+          context: "Attention : il n'y a pas de point d'exclamation, mais que fait-on ?",
+          hint: "Le verbe « Ferme » est au début : on demande à quelqu'un de faire une action.",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "ordre",
+          explanation: "Comme « Ouvre la porte. » dans ta leçon G2, c'est un Ordre donné calmement (avec un simple point)."
+        },
+        {
+          instruction: "De quel type de phrase s'agit-il ?",
+          sentence: "« Ma petite sœur a décoré le sapin avec des étoiles. »",
+          context: "Cette phrase nous donne une information.",
+          hint: "Elle raconte simplement ce que la petite sœur a fait.",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "declaration",
+          explanation: "Elle raconte ou déclare un fait : c'est une Déclaration."
+        },
+        {
+          instruction: "Quel est le type de cette phrase ?",
+          sentence: "« Tu as préparé un verre de lait pour le Père Noël ? »",
+          context: "Lis-la à voix haute : ta voix monte à la fin !",
+          hint: "Même sans mot-question au début, le « ? » montre qu'on demande confirmation.",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "question",
+          explanation: "Comme « Tu as faim ? » sur ta fiche, cette phrase pose une Question (terminée par ?)."
+        },
+        {
+          instruction: "Attention au piège ! Quel est le type de cette phrase ?",
+          sentence: "« Oh, il y a déjà plein de cadeaux sous le sapin ! »",
+          context: "L'enfant pousse un cri de surprise le matin de Noël.",
+          hint: "L'enfant ne donne aucun ordre : il raconte sa surprise avec un « ! ».",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "declaration",
+          explanation: "Exact ! L'enfant déclare ce qu'il voit avec joie. Le « ! » exprime la surprise dans une Déclaration."
+        },
+        {
+          instruction: "Identifie le type de cette phrase :",
+          sentence: "« Ne touchez pas aux paquets avant minuit ! »",
+          context: "C'est une interdiction donnée aux enfants.",
+          hint: "Interdire de faire quelque chose, c'est aussi donner un ordre !",
+          choices: [
+            { label: "💬 Déclaration", value: "declaration" },
+            { label: "❓ Question", value: "question" },
+            { label: "👉 Ordre", value: "ordre" }
+          ],
+          correct: "ordre",
+          explanation: "Donner une consigne ou une interdiction (« Ne touchez pas... »), c'est donner un Ordre !"
+        }
+      ],
+
+      // NIVEAU 3 : Père Noël Expert (Défis variés, correction d'erreurs, transformations)
+      3: [
+        {
+          instruction: "Un lutin étourdi a oublié le point ! Que faut-il corriger ?",
+          sentence: "« Les lutins fabriquent des trains en bois »",
+          context: "Rappel de la règle d'or de la fiche G2.",
+          hint: "À l'écrit, une phrase se termine toujours par un signe de ponctuation.",
+          choices: [
+            { label: "Ajouter un point ( . ) à la fin", value: "add_dot" },
+            { label: "Ajouter un ( ? ) à la fin", value: "add_q" },
+            { label: "La phrase est déjà correcte", value: "ok" }
+          ],
+          correct: "add_dot",
+          explanation: "Règle d'or de la fiche G2 : « À l'écrit, il y a obligatoirement un point à la fin d'une phrase. » Ici, on raconte un fait, donc on met un point ( . )."
+        },
+        {
+          instruction: "Quelle phrase est une QUESTION bien écrite ?",
+          sentence: "Choisis la seule phrase correctement ponctuée :",
+          context: "Observe le sens et le point final de chaque proposition.",
+          hint: "Une question doit obligatoirement se terminer par un point d'interrogation ( ? ).",
+          choices: [
+            { label: "Quand arrivera le traîneau.", value: "p1" },
+            { label: "Quand arrivera le traîneau ?", value: "p2" },
+            { label: "Le traîneau arrive ce soir ?", value: "p3" }
+          ],
+          correct: "p2",
+          explanation: "« Quand arrivera le traîneau ? » commence par le mot-question « Quand » et finit bien par un point d'interrogation ( ? )."
+        },
+        {
+          instruction: "Transforme cette déclaration en QUESTION :",
+          sentence: "Déclaration : « Le renne mange une carotte. »",
+          context: "Comment transformer cette phrase pour poser la question ?",
+          hint: "Garde les mêmes mots en montant la voix et remplace le « . » par un « ? ».",
+          choices: [
+            { label: "Le renne mange une carotte ?", value: "q1" },
+            { label: "Mange ta carotte !", value: "q2" },
+            { label: "Le renne mange une carotte !", value: "q3" }
+          ],
+          correct: "q1",
+          explanation: "Parfait ! En mettant un point d'interrogation ( ? ) à la fin (« Le renne mange une carotte ? »), on transforme la déclaration en question."
+        },
+        {
+          instruction: "Repère l'intrus ! Quelle phrase donne un ORDRE ?",
+          sentence: "Parmi ces 3 phrases terminées par « ! », laquelle est un ORDRE ?",
+          context: "Rappelle-toi : le « ! » peut servir pour une déclaration OU un ordre.",
+          hint: "Cherche la phrase qui commence par un verbe pour dire de faire une action.",
+          choices: [
+            { label: "Quel beau bonhomme de neige !", value: "o1" },
+            { label: "Mets ton écharpe bien chaude !", value: "o2" },
+            { label: "Il fait vraiment très froid !", value: "o3" }
+          ],
+          correct: "o2",
+          explanation: "« Mets ton écharpe... » commence par le verbe « Mets » pour donner une consigne : c'est l'Ordre ! Les deux autres sont des déclarations avec émotion."
+        },
+        {
+          instruction: "Corrige l'erreur du lutin sur cette phrase :",
+          sentence: "« Comment s'appelle le neuvième renne ! »",
+          context: "Le lutin s'est trompé de point à la fin.",
+          hint: "La phrase commence par « Comment » : le lutin cherche un renseignement.",
+          choices: [
+            { label: "Remplacer « ! » par « ? »", value: "fix_q" },
+            { label: "Remplacer « ! » par « . »", value: "fix_dot" },
+            { label: "Ne rien changer", value: "keep" }
+          ],
+          correct: "fix_q",
+          explanation: "« Comment s'appelle... » est une question ! Le point d'interrogation ( ? ) termine toujours les phrases qui posent une question."
+        },
+        {
+          instruction: "Transforme cette phrase en ORDRE :",
+          sentence: "Déclaration : « Tu ranges ta chambre avant Noël. »",
+          context: "Comment le dire sous forme d'ordre ?",
+          hint: "Enlève « Tu » et mets le verbe « Range » directement au début !",
+          choices: [
+            { label: "Tu ranges ta chambre ?", value: "t1" },
+            { label: "Range ta chambre avant Noël !", value: "t2" },
+            { label: "Comme ta chambre est rangée !", value: "t3" }
+          ],
+          correct: "t2",
+          explanation: "« Range ta chambre avant Noël ! » commence directement par le verbe d'action : c'est un ordre clair et bien ponctué."
+        },
+        {
+          instruction: "Analyse cette phrase tirée de la fiche G2 :",
+          sentence: "« Taisez-vous ! »",
+          context: "Quel est son type et quel est le nom de son point ?",
+          hint: "Le point « ! » s'appelle le point d'exclamation.",
+          choices: [
+            { label: "Ordre + point d'exclamation", value: "g1" },
+            { label: "Question + point d'exclamation", value: "g2" },
+            { label: "Déclaration + point d'interrogation", value: "g3" }
+          ],
+          correct: "g1",
+          explanation: "Exactement comme dans le tableau de ta fiche G2 : « Taisez-vous ! » est un Ordre terminé par un point d'exclamation ( ! )."
+        },
+        {
+          instruction: "Dernier défi du Père Noël !",
+          sentence: "« Qui a mangé tous les sablés à la cannelle ___ »",
+          context: "Quel est le type de cette phrase et son point obligatoire ?",
+          hint: "Le mot « Qui » au début sert à chercher le coupable gourmand !",
+          choices: [
+            { label: "Déclaration avec un point ( . )", value: "f1" },
+            { label: "Ordre avec un point ( ! )", value: "f2" },
+            { label: "Question avec un point ( ? )", value: "f3" }
+          ],
+          correct: "f3",
+          explanation: "« Qui a mangé... ? » est une Question (mot-indice « Qui »), elle prend donc obligatoirement un point d'interrogation ( ? ). Bravo, tu es un vrai Expert !"
+        }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // 2. GESTION DES EFFETS SONORES (WEB AUDIO API SANS URL)
+    // ---------------------------------------------------------
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔔';
+        label.textContent = 'Sons : ON';
+        playBellSound(880, 0.15);
+      } else {
+        icon.textContent = '🔕';
+        label.textContent = 'Sons : OFF';
+      }
+    }
+
+    // Petit tintement de clochette de Noël
+    function playBellSound(freq = 880, duration = 0.25) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignorer silencieusement si bloqué par navigateur
+      }
+    }
+
+    function playSuccessJingle() {
+      playBellSound(659.25, 0.18); // Mi
+      setTimeout(() => playBellSound(880, 0.22), 110); // La
+      setTimeout(() => playBellSound(1046.5, 0.35), 220); // Do aigu
+    }
+
+    function playGentleError() {
+      playBellSound(330, 0.2);
+      setTimeout(() => playBellSound(277.18, 0.3), 140);
+    }
+
+    // ---------------------------------------------------------
+    // 3. ÉTAT DU JEU & LOGIQUE D'INTERACTION
+    // ---------------------------------------------------------
+    let currentLevel = 1;
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+
+    function switchTab(tabName) {
+      const viewLesson = document.getElementById('view-lesson');
+      const viewGame = document.getElementById('view-game');
+      const tabLesson = document.getElementById('tab-lesson');
+      const tabGame = document.getElementById('tab-game');
+
+      if (tabName === 'lesson') {
+        viewLesson.classList.remove('hidden');
+        viewGame.classList.add('hidden');
+
+        tabLesson.className = "btn-3d flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-display font-bold text-base sm:text-lg shadow-lg border-2 transition-all bg-emerald-600 text-white border-emerald-300";
+        tabGame.className = "btn-3d flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-display font-bold text-base sm:text-lg shadow-lg border-2 transition-all bg-white/95 text-red-700 border-red-200 hover:bg-red-50";
+      } else {
+        viewLesson.classList.add('hidden');
+        viewGame.classList.remove('hidden');
+
+        tabGame.className = "btn-3d flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-display font-bold text-base sm:text-lg shadow-lg border-2 transition-all bg-red-600 text-white border-amber-300";
+        tabLesson.className = "btn-3d flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl font-display font-bold text-base sm:text-lg shadow-lg border-2 transition-all bg-white/95 text-emerald-800 border-emerald-200 hover:bg-emerald-50";
+      }
+      playBellSound(784, 0.12);
+    }
+
+    function startGame(level) {
+      currentLevel = level;
+      // Copier et mélanger légèrement les questions du niveau
+      currentQuestions = [...QUESTIONS_DB[level]].sort(() => Math.random() - 0.5);
+      currentIndex = 0;
+      score = 0;
+      answeredCurrent = false;
+
+      // Réinitialiser les décorations du sapin
+      for (let i = 0; i < 8; i++) {
+        const orn = document.getElementById(`tree-orn-${i}`);
+        if (orn) {
+          orn.classList.remove('ornament-visible');
+          orn.classList.add('ornament-hidden');
+        }
+      }
+
+      // Mettre à jour le badge de niveau
+      const badge = document.getElementById('badge-level');
+      if (level === 1) {
+        badge.textContent = "🧝 Niveau 1 : Lutin Apprenti";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold";
+      } else if (level === 2) {
+        badge.textContent = "🦌 Niveau 2 : Renne Explorateur";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold";
+      } else {
+        badge.textContent = "🎅 Niveau 3 : Père Noël Expert";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-xs font-extrabold";
+      }
+
+      document.getElementById('level-selector').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('quiz-arena').classList.remove('hidden');
+
+      updateProgressUI();
+      renderQuestion();
+      playBellSound(880, 0.2);
+    }
+
+    function backToLevels() {
+      document.getElementById('quiz-arena').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('level-selector').classList.remove('hidden');
+    }
+
+    function restartCurrentLevel() {
+      startGame(currentLevel);
+    }
+
+    function updateProgressUI() {
+      const total = currentQuestions.length;
+      document.getElementById('q-current').textContent = Math.min(currentIndex + 1, total);
+      document.getElementById('q-total').textContent = total;
+      document.getElementById('score-display').textContent = `${score} boule${score > 1 ? 's' : ''} ⭐`;
+
+      const percent = (currentIndex / total) * 100;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = currentQuestions[currentIndex];
+
+      // Réinitialiser l'animation de carte
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth; // trigger reflow
+      card.classList.add('animate-pop');
+
+      // Masquer indice et feedback
+      document.getElementById('hint-box').classList.add('hidden');
+      document.getElementById('feedback-box').classList.add('hidden');
+      document.getElementById('btn-hint').disabled = false;
+      document.getElementById('btn-hint').classList.remove('opacity-50');
+
+      // Remplir textes
+      document.getElementById('question-instruction').textContent = `🎄 ${q.instruction}`;
+      document.getElementById('hint-text').textContent = q.hint;
+      document.getElementById('sentence-subcontext').textContent = q.context || '';
+
+      // Formater la phrase (mettre en valeur le trou ___ si présent)
+      const sentenceEl = document.getElementById('sentence-display');
+      if (q.sentence.includes('___')) {
+        sentenceEl.innerHTML = q.sentence.replace(
+          '___',
+          '<span id="blank-slot" class="inline-block min-w-[44px] px-3 py-0.5 mx-1 bg-amber-200 text-red-700 rounded-xl border-2 border-dashed border-red-500">?</span>'
+        );
+      } else {
+        sentenceEl.textContent = q.sentence;
+      }
+
+      // Générer les boutons de choix
+      const choicesContainer = document.getElementById('choices-container');
+      choicesContainer.innerHTML = '';
+
+      q.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = "btn-3d w-full py-4 px-4 rounded-2xl bg-white hover:bg-sky-50 text-slate-800 font-display font-bold text-lg sm:text-xl border-2 border-slate-300 hover:border-sky-400 shadow-md transition-all flex items-center justify-center text-center";
+        btn.textContent = choice.label;
+        btn.onclick = () => handleAnswer(choice.value, btn);
+        choicesContainer.appendChild(btn);
+      });
+    }
+
+    function showHint() {
+      const hintBox = document.getElementById('hint-box');
+      hintBox.classList.remove('hidden');
+      playBellSound(1046.5, 0.15);
+    }
+
+    function handleAnswer(selectedValue, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = currentQuestions[currentIndex];
+      const isCorrect = selectedValue === q.correct;
+      const choicesContainer = document.getElementById('choices-container');
+      const allButtons = choicesContainer.querySelectorAll('button');
+
+      // Désactiver tous les boutons et colorer
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const val = q.choices[idx].value;
+        if (val === q.correct) {
+          btn.className = "w-full py-4 px-4 rounded-2xl bg-emerald-600 text-white font-display font-bold text-lg sm:text-xl border-2 border-emerald-300 shadow-md flex items-center justify-center text-center";
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.className = "w-full py-4 px-4 rounded-2xl bg-red-100 text-red-800 font-display font-bold text-lg sm:text-xl border-2 border-red-400 flex items-center justify-center text-center animate-shake";
+        } else {
+          btn.className = "w-full py-4 px-4 rounded-2xl bg-slate-100 text-slate-400 font-display font-bold text-lg sm:text-xl border-2 border-slate-200 flex items-center justify-center text-center opacity-70";
+        }
+      });
+
+      // Si niveau 1 avec trou ___, afficher le bon signe dans le trou
+      const blankSlot = document.getElementById('blank-slot');
+      if (blankSlot) {
+        blankSlot.textContent = q.correct;
+        blankSlot.className = "inline-block px-3 py-0.5 mx-1 bg-emerald-600 text-white rounded-xl border-2 border-emerald-300 font-bold";
+      }
+
+      // Afficher le feedback pédagogique
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackEmoji = document.getElementById('feedback-emoji');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackExplanation = document.getElementById('feedback-explanation');
+
+      feedbackBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        // Illuminer une boule sur le sapin correspondant au score actuel
+        const orn = document.getElementById(`tree-orn-${score}`);
+        if (orn) {
+          orn.classList.remove('ornament-hidden');
+          orn.classList.add('ornament-visible');
+        }
+        score++;
+        document.getElementById('score-display').textContent = `${score} boule${score > 1 ? 's' : ''} ⭐`;
+
+        feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 animate-pop";
+        feedbackEmoji.textContent = "🎄";
+        feedbackTitle.textContent = "Bravo ! Bonne réponse !";
+        feedbackTitle.className = "font-display font-bold text-lg sm:text-xl text-emerald-800";
+        feedbackExplanation.textContent = q.explanation;
+        playSuccessJingle();
+      } else {
+        feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 animate-pop";
+        feedbackEmoji.textContent = "🧝‍♂️";
+        feedbackTitle.textContent = "Presque ! Voici l'astuce du lutin :";
+        feedbackTitle.className = "font-display font-bold text-lg sm:text-xl text-red-700";
+        feedbackExplanation.textContent = q.explanation;
+        playGentleError();
+      }
+
+      // Modifier texte bouton suivant si dernière question
+      const btnNext = document.getElementById('btn-next');
+      if (currentIndex === currentQuestions.length - 1) {
+        btnNext.textContent = "Voir mon diplôme 🏆";
+      } else {
+        btnNext.textContent = "Question suivante →";
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        updateProgressUI();
+        renderQuestion();
+      } else {
+        document.getElementById('progress-bar').style.width = '100%';
+        showFinalResult();
+      }
+    }
+
+    function showFinalResult() {
+      document.getElementById('quiz-arena').classList.add('hidden');
+      const resultScreen = document.getElementById('result-screen');
+      resultScreen.classList.remove('hidden');
+
+      const total = currentQuestions.length;
+      document.getElementById('final-score').textContent = score;
+      document.getElementById('final-total').textContent = total;
+
+      const starsEl = document.getElementById('result-stars');
+      const titleEl = document.getElementById('result-title');
+      const adviceEl = document.getElementById('result-advice');
+      const trophyEl = document.getElementById('result-trophy');
+
+      if (score === total) {
+        trophyEl.textContent = "🏆";
+        starsEl.textContent = "⭐⭐⭐";
+        titleEl.textContent = "Incroyable ! Sans faute !";
+        adviceEl.textContent = "Ton sapin de Noël est entièrement illuminé ! Tu peux passer au niveau suivant si tu veux un nouveau défi.";
+      } else if (score >= Math.ceil(total * 0.6)) {
+        trophyEl.textContent = "🎁";
+        starsEl.textContent = "⭐⭐☆";
+        titleEl.textContent = "Très beau travail de lutin !";
+        adviceEl.textContent = "Tu as bien compris la fiche G2. Relis les petites astuces des lutins pour décrocher les 3 étoiles !";
+      } else {
+        trophyEl.textContent = "🎄";
+        starsEl.textContent = "⭐☆☆";
+        titleEl.textContent = "Beau début d'entraînement !";
+        adviceEl.textContent = "Conseil du Père Noël : va faire un tour dans « La Leçon & Astuces » pour revoir les 3 types de phrases avant de rejouer !";
+      }
+
+      playSuccessJingle();
+    }
+
+    // ---------------------------------------------------------
+    // 4. ANIMATION DE CHUTE DE NEIGE DOUCE (CANVAS RESPONSIVE)
+    // ---------------------------------------------------------
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowflakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createSnowflakes() {
+      const count = Math.min(75, Math.floor(window.innerWidth / 16));
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 3 + 1.2,
+          speedY: Math.random() * 0.9 + 0.35,
+          speedX: (Math.random() - 0.5) * 0.5,
+          opacity: Math.random() * 0.65 + 0.25
+        });
+      }
+    }
+
+    function animateSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let flake of snowflakes) {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        ctx.fill();
+
+        flake.y += flake.speedY;
+        flake.x += flake.speedX;
+
+        if (flake.y > canvas.height) {
+          flake.y = -5;
+          flake.x = Math.random() * canvas.width;
+        }
+        if (flake.x > canvas.width) flake.x = 0;
+        if (flake.x < 0) flake.x = canvas.width;
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createSnowflakes();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      createSnowflakes();
+      animateSnow();
+    };
+  </script>
+</body>
+</html>
