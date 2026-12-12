@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoMath CE2 : Calcul, Arcade & Encyclopédie</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Polices ludiques adaptées aux enfants -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+        }
+        .font-dino {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Animations personnalisées */
+        @keyframes walk {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-6px) rotate(4deg); }
+        }
+        .animate-walk {
+            animation: walk 0.55s ease-in-out infinite;
+        }
+
+        @keyframes pulse-success {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .animate-success {
+            animation: pulse-success 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes smoke {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+            100% { transform: translateY(-45px) scale(1.9); opacity: 0; }
+        }
+        .volcano-smoke {
+            animation: smoke 3.2s ease-out infinite;
+        }
+
+        /* Touches clavier virtuel */
+        .btn-key {
+            background-color: #ffffff;
+            color: #451a03;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.45rem;
+            padding: 0.6rem;
+            border-radius: 1rem;
+            border-bottom: 4px solid #fbbf24;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.1s ease;
+        }
+        .btn-key:hover {
+            background-color: #fef3c7;
+        }
+        .btn-key:active {
+            transform: translateY(4px);
+            border-bottom-width: 0px;
+        }
+
+        /* Canvas Pong responsive */
+        #pong-canvas {
+            touch-action: none;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Scrollbar soignée */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(251, 191, 36, 0.2);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 text-slate-800 relative bg-sky-200">
+
+    <!-- FOND PRÉHISTORIQUE ILLUSTRÉ EN SVG (Jungle, Volcan & Dinosaures) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="55%" stop-color="#bae6fd" />
+                    <stop offset="100%" stop-color="#fef08a" />
+                </linearGradient>
+                <linearGradient id="volcanoGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#57534e" />
+                    <stop offset="100%" stop-color="#292524" />
+                </linearGradient>
+                <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4d7c0f" />
+                    <stop offset="100%" stop-color="#365314" />
+                </linearGradient>
+                <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#65a30d" />
+                    <stop offset="100%" stop-color="#3f6212" />
+                </linearGradient>
+            </defs>
+
+            <rect width="1440" height="900" fill="url(#skyGrad)" />
+            <circle cx="1220" cy="140" r="70" fill="#fde047" opacity="0.9" />
+            <circle cx="1220" cy="140" r="95" fill="#fef08a" opacity="0.4" />
+
+            <!-- Nuages -->
+            <g fill="#ffffff" opacity="0.75">
+                <circle cx="220" cy="130" r="35" /><circle cx="260" cy="120" r="45" /><circle cx="305" cy="130" r="35" />
+                <circle cx="820" cy="180" r="30" /><circle cx="855" cy="170" r="40" /><circle cx="890" cy="180" r="30" />
+            </g>
+
+            <!-- Volcan -->
+            <polygon points="150,650 340,260 420,260 610,650" fill="url(#volcanoGrad)" />
+            <path d="M 340,260 Q 360,285 380,265 Q 400,290 420,260 L 405,310 L 385,285 L 365,320 L 348,285 Z" fill="#ef4444" />
+            <circle cx="380" cy="235" r="22" fill="#a8a29e" class="volcano-smoke" />
+            <circle cx="395" cy="210" r="28" fill="#d6d3d1" class="volcano-smoke" style="animation-delay: 1.1s;" />
+
+            <!-- Collines arrière-plan -->
+            <path d="M -50,650 Q 350,480 780,630 T 1500,580 L 1500,900 L -50,900 Z" fill="url(#hillBack)" />
+
+            <!-- Silhouette Diplodocus -->
+            <g transform="translate(960, 480) scale(0.85)" fill="#365314" opacity="0.85">
+                <ellipse cx="100" cy="90" rx="65" ry="38" />
+                <path d="M 150,80 Q 210,10 235,-30 Q 248,-40 258,-28 Q 252,-15 238,-18 Q 215,35 165,95 Z" />
+                <path d="M 40,85 Q -30,75 -75,95 Q -25,95 45,105 Z" />
+                <rect x="65" y="115" width="18" height="45" rx="6" />
+                <rect x="120" y="115" width="18" height="45" rx="6" />
+            </g>
+
+            <!-- Collines premier-plan -->
+            <path d="M -50,740 Q 480,620 980,730 T 1500,690 L 1500,900 L -50,900 Z" fill="url(#hillFront)" />
+
+            <!-- Fougères et Palmiers -->
+            <g transform="translate(80, 620)">
+                <path d="M 20,250 Q 10,120 35,30" stroke="#78350f" stroke-width="18" fill="none" stroke-linecap="round" />
+                <path d="M 35,30 Q -30,10 -60,60 Q -10,40 35,30" fill="#15803d" />
+                <path d="M 35,30 Q 100,10 130,60 Q 80,40 35,30" fill="#16a34a" />
+                <path d="M 35,30 Q -10,-30 -45,10 Q 0,0 35,30" fill="#22c55e" />
+                <path d="M 35,30 Q 80,-30 115,10 Q 70,0 35,30" fill="#15803d" />
+            </g>
+            <g transform="translate(1310, 640)">
+                <path d="M 20,250 Q 30,120 5,30" stroke="#78350f" stroke-width="18" fill="none" stroke-linecap="round" />
+                <path d="M 5,30 Q -60,10 -90,60 Q -40,40 5,30" fill="#15803d" />
+                <path d="M 5,30 Q 70,10 100,60 Q 50,40 5,30" fill="#16a34a" />
+                <path d="M 5,30 Q -40,-30 -75,10 Q -30,0 5,30" fill="#22c55e" />
+                <path d="M 5,30 Q 50,-30 85,10 Q 40,0 5,30" fill="#15803d" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CONTENEUR PRINCIPAL                                      -->
+    <!-- ========================================================= -->
+    <div class="w-full max-w-3xl bg-amber-50/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-emerald-700 p-3 sm:p-5 relative z-10 overflow-hidden">
+        
+        <!-- EN-TÊTE ET NAVIGATION PAR ONGLETS -->
+        <header class="flex flex-col space-y-3 mb-4">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl sm:text-4xl">🦖</span>
+                    <div>
+                        <h1 class="font-dino text-xl sm:text-2xl text-emerald-900 leading-none">DINOMATH CE2</h1>
+                        <span class="text-[11px] sm:text-xs font-bold text-amber-800">Calcul Mental • Arcade • Encyclopédie</span>
+                    </div>
+                </div>
+
+                <!-- Bouton Son -->
+                <button id="btn-mute" onclick="toggleMute()" title="Activer / Couper le son" class="bg-amber-200 hover:bg-amber-300 text-amber-950 w-10 h-10 rounded-2xl flex items-center justify-center shadow border-2 border-amber-400 transition">
+                    <i id="mute-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+
+            <!-- Barre des 3 Grands Onglets -->
+            <nav class="grid grid-cols-3 gap-2 bg-amber-200/70 p-1.5 rounded-2xl border-2 border-amber-300">
+                <button id="tab-btn-math" onclick="switchMainTab('math')" class="tab-btn bg-emerald-600 text-white font-dino py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition">
+                    <span>🧮</span> <span>Calcul Mental</span>
+                </button>
+                <button id="tab-btn-pong" onclick="switchMainTab('pong')" class="tab-btn bg-white/80 hover:bg-white text-amber-950 font-dino py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                    <span>🏓</span> <span>Dino-Pong</span>
+                </button>
+                <button id="tab-btn-encyclo" onclick="switchMainTab('encyclo')" class="tab-btn bg-white/80 hover:bg-white text-amber-950 font-dino py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                    <span>📖</span> <span>Encyclopédie</span>
+                </button>
+            </nav>
+        </header>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 1 : CALCUL MENTAL (5 NIVEAUX CE2)                  -->
+        <!-- ========================================================= -->
+        <section id="section-math" class="block">
+            
+            <!-- 1A. MENU DE SÉLECTION DES 5 NIVEAUX -->
+            <div id="math-welcome" class="flex flex-col items-center text-center space-y-3.5">
+                <div class="bg-emerald-100 border-2 border-emerald-300 px-4 py-2 rounded-2xl w-full flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <span class="font-bold text-emerald-950 text-xs sm:text-sm">
+                        Choisis ton dinosaure et ton défi de calcul (0 à 999) :
+                    </span>
+                    <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-emerald-300 text-xs font-bold text-amber-950">
+                        <i class="fa-solid fa-stopwatch text-rose-600"></i>
+                        <span>Chrono 3 min :</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="toggle-timer" class="sr-only peer" checked>
+                            <div class="w-9 h-5 bg-gray-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Grille des 5 Niveaux -->
+                <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
+                    
+                    <!-- Niveau 1 -->
+                    <button onclick="startMathGame(1)" class="bg-gradient-to-br from-emerald-500 to-emerald-700 hover:from-emerald-400 hover:to-emerald-600 text-white p-3 rounded-2xl shadow-md border-b-4 border-emerald-900 transition transform hover:-translate-y-0.5">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="bg-emerald-950/40 text-emerald-100 text-[11px] font-bold px-2 py-0.5 rounded-full">Niveau 1 • Additions</span>
+                            <span class="text-2xl">🦖</span>
+                        </div>
+                        <div class="font-dino text-base sm:text-lg">Petit Vélociraptor (+)</div>
+                        <div class="text-xs text-emerald-100 font-semibold mt-0.5">
+                            Additions <strong>+9, +19, +29, +39</strong> (0 à 999)
+                        </div>
+                    </button>
+
+                    <!-- Niveau 2 -->
+                    <button onclick="startMathGame(2)" class="bg-gradient-to-br from-teal-600 to-cyan-800 hover:from-teal-500 hover:to-cyan-700 text-white p-3 rounded-2xl shadow-md border-b-4 border-cyan-950 transition transform hover:-translate-y-0.5">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="bg-cyan-950/40 text-cyan-100 text-[11px] font-bold px-2 py-0.5 rounded-full">Niveau 2 • Additions Expert</span>
+                            <span class="text-2xl">🦕</span>
+                        </div>
+                        <div class="font-dino text-base sm:text-lg">Grand Diplodocus (+)</div>
+                        <div class="text-xs text-cyan-100 font-semibold mt-0.5">
+                            Additions <strong>+9, +19 ... jusqu'à +99</strong> (0 à 999)
+                        </div>
+                    </button>
+
+                    <!-- Niveau 3 (NOUVEAU : +8, +18, +28, +38) -->
+                    <button onclick="startMathGame(3)" class="bg-gradient-to-br from-indigo-500 to-purple-700 hover:from-indigo-400 hover:to-purple-600 text-white p-3 rounded-2xl shadow-md border-b-4 border-purple-950 transition transform hover:-translate-y-0.5 sm:col-span-2 relative overflow-hidden">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="bg-amber-400 text-slate-950 text-[11px] font-dino px-2.5 py-0.5 rounded-full shadow-sm">
+                                ✨ NOUVEAU • Niveau 3 • Additions (-2)
+                            </span>
+                            <span class="text-2xl">🐊</span>
+                        </div>
+                        <div class="font-dino text-base sm:text-lg">Allosaure Malin (+8, +18, +28, +38)</div>
+                        <div class="text-xs text-indigo-100 font-semibold mt-0.5">
+                            Additions <strong>+8, +18, +28, +38</strong> (0 à 999) • Astuce : <em>+10/+20/+30/+40 puis -2</em>
+                        </div>
+                    </button>
+
+                    <!-- Niveau 4 -->
+                    <button onclick="startMathGame(4)" class="bg-gradient-to-br from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white p-3 rounded-2xl shadow-md border-b-4 border-orange-800 transition transform hover:-translate-y-0.5">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="bg-orange-950/40 text-amber-100 text-[11px] font-bold px-2 py-0.5 rounded-full">Niveau 4 • Soustractions</span>
+                            <span class="text-2xl">🦏</span>
+                        </div>
+                        <div class="font-dino text-base sm:text-lg">Tricératops Agile (-)</div>
+                        <div class="text-xs text-amber-100 font-semibold mt-0.5">
+                            Soustractions <strong>-9, -19, -29, -39</strong> (0 à 999)
+                        </div>
+                    </button>
+
+                    <!-- Niveau 5 -->
+                    <button onclick="startMathGame(5)" class="bg-gradient-to-br from-rose-500 to-red-700 hover:from-rose-400 hover:to-red-600 text-white p-3 rounded-2xl shadow-md border-b-4 border-red-950 transition transform hover:-translate-y-0.5">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="bg-red-950/50 text-rose-100 text-[11px] font-bold px-2 py-0.5 rounded-full">Niveau 5 • Soustractions Expert</span>
+                            <span class="text-2xl">🦖</span>
+                        </div>
+                        <div class="font-dino text-base sm:text-lg">T-Rex Expert (-)</div>
+                        <div class="text-xs text-rose-100 font-semibold mt-0.5">
+                            Soustractions <strong>-9, -19 ... jusqu'à -99</strong> (0 à 999)
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1B. ÉCRAN DE PARTIE CALCUL MENTAL -->
+            <div id="math-play" class="hidden flex-col space-y-3">
+                <!-- Barre supérieure -->
+                <div class="flex justify-between items-center bg-amber-100 p-2 rounded-2xl border-2 border-amber-300">
+                    <button onclick="openQuitMathModal()" class="text-amber-900 hover:text-rose-600 font-bold text-xs flex items-center gap-1 bg-white px-2.5 py-1.5 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-arrow-left"></i> Niveaux
+                    </button>
+                    
+                    <div id="timer-container" class="flex items-center gap-1.5 bg-rose-100 text-rose-700 px-3 py-1 rounded-xl font-bold border border-rose-300 text-sm">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <span id="timer-display">03:00</span>
+                    </div>
+
+                    <div class="text-emerald-900 font-dino text-sm">
+                        Calcul <span id="current-question-num" class="text-emerald-600 text-base">1</span>/15
+                    </div>
+                </div>
+
+                <!-- Piste de course du Dinosaure -->
+                <div class="relative w-full bg-amber-200/80 h-8 rounded-full border-2 border-amber-400 flex items-center px-2">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="dino-runner" class="absolute top-0.5 transition-all duration-500 text-2xl animate-walk" style="left: 2%">🦖</div>
+                    <div class="absolute right-2 text-xl" title="Objectif : 15 calculs !">🥚</div>
+                </div>
+
+                <!-- Carte du calcul -->
+                <div id="calc-card" class="bg-white rounded-3xl p-3.5 sm:p-4 shadow-inner border-4 border-amber-200 text-center">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="level-tag" class="text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
+                            Niveau 1
+                        </span>
+                        <button onclick="toggleHint()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                            <span>Astuce</span>
+                        </button>
+                    </div>
+
+                    <!-- Astuce pédagogique -->
+                    <div id="trick-box" class="bg-indigo-50 border-2 border-indigo-200 text-indigo-950 rounded-2xl p-2 mb-2.5 text-xs sm:text-sm font-semibold">
+                        <div id="trick-main" class="font-bold text-indigo-800">💡 Astuce</div>
+                        <div id="trick-detail" class="text-xs text-indigo-600 mt-0.5">Détail</div>
+                    </div>
+
+                    <!-- Opération -->
+                    <div class="flex items-center justify-center gap-3 my-1">
+                        <span id="num-base" class="text-4xl sm:text-5xl font-dino text-amber-950">245</span>
+                        <span id="num-op" class="text-4xl sm:text-5xl font-dino text-emerald-600">+ 28</span>
+                        <span class="text-4xl sm:text-5xl font-dino text-gray-400">=</span>
+                    </div>
+
+                    <!-- Zone de saisie -->
+                    <div class="flex justify-center items-center my-2">
+                        <div class="min-w-[160px] sm:min-w-[200px] h-13 sm:h-14 bg-amber-50 border-4 border-amber-400 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-dino text-amber-950 tracking-wider shadow-inner py-1">
+                            <span id="answer-text"></span>
+                            <span class="animate-pulse text-amber-400 ml-0.5">|</span>
+                        </div>
+                    </div>
+
+                    <div id="feedback-msg" class="min-h-[22px] text-xs sm:text-sm font-bold mt-1"></div>
+                </div>
+
+                <!-- Clavier Numérique Virtuel Tactile -->
+                <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto w-full">
+                    <button onclick="pressKey('1')" class="btn-key">1</button>
+                    <button onclick="pressKey('2')" class="btn-key">2</button>
+                    <button onclick="pressKey('3')" class="btn-key">3</button>
+                    <button onclick="pressKey('4')" class="btn-key">4</button>
+                    <button onclick="pressKey('5')" class="btn-key">5</button>
+                    <button onclick="pressKey('6')" class="btn-key">6</button>
+                    <button onclick="pressKey('7')" class="btn-key">7</button>
+                    <button onclick="pressKey('8')" class="btn-key">8</button>
+                    <button onclick="pressKey('9')" class="btn-key">9</button>
+                    <button onclick="pressKey('DEL')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-dino text-xl p-2 rounded-2xl border-b-4 border-rose-300 active:translate-y-1 transition">
+                        <i class="fa-solid fa-delete-left"></i>
+                    </button>
+                    <button onclick="pressKey('0')" class="btn-key">0</button>
+                    <button onclick="submitAnswer()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-dino text-xl p-2 rounded-2xl border-b-4 border-emerald-700 active:translate-y-1 shadow-md transition">
+                        OK !
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1C. BILAN DE FIN DE PARTIE CALCUL MENTAL -->
+            <div id="math-result" class="hidden flex-col items-center text-center space-y-3 py-1">
+                <div id="result-trophy" class="text-5xl sm:text-6xl animate-bounce">🏆</div>
+                <div>
+                    <h2 id="result-title" class="text-2xl font-dino text-emerald-900">MISSION ACCOMPLIE !</h2>
+                    <p id="result-subtitle" class="text-amber-900 font-bold text-xs sm:text-sm">Bravo jeune paléontologue !</p>
+                </div>
+
+                <div id="result-stars" class="flex justify-center gap-2 text-3xl">⭐⭐⭐</div>
+
+                <div class="bg-white p-3.5 rounded-2xl border-4 border-amber-300 w-full max-w-md shadow-sm space-y-1.5 text-sm">
+                    <div class="flex justify-between items-center border-b border-amber-100 pb-1">
+                        <span class="text-gray-600 font-bold">Bonnes réponses :</span>
+                        <span id="final-score" class="font-dino text-lg text-emerald-600">15 / 15</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-amber-100 pb-1">
+                        <span class="text-gray-600 font-bold">Temps réalisé :</span>
+                        <span id="final-time" class="font-dino text-base text-indigo-600">01m 45s</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600 font-bold">Titre obtenu :</span>
+                        <span id="final-rank" class="font-dino text-base text-amber-600">Roi des Dinosaures 👑</span>
+                    </div>
+                </div>
+
+                <!-- Récapitulatif des erreurs -->
+                <div id="mistakes-container" class="hidden w-full max-w-md bg-rose-50 border-2 border-rose-200 rounded-2xl p-3 text-left max-h-36 overflow-y-auto">
+                    <div class="font-dino text-rose-800 text-xs mb-1 flex items-center gap-1">
+                        <i class="fa-solid fa-magnifying-glass"></i> Calculs à revoir :
+                    </div>
+                    <ul id="mistakes-list" class="space-y-1 text-xs text-rose-950"></ul>
+                </div>
+
+                <div class="flex gap-3 w-full max-w-md pt-1">
+                    <button onclick="resetMathMenu()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-dino text-sm sm:text-base py-2.5 rounded-2xl shadow border-b-4 border-amber-700">
+                        <i class="fa-solid fa-list"></i> Niveaux
+                    </button>
+                    <button onclick="startMathGame(currentLevel)" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-dino text-sm sm:text-base py-2.5 rounded-2xl shadow border-b-4 border-emerald-700">
+                        <i class="fa-solid fa-rotate-right"></i> Rejouer !
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 2 : DINO-PONG (ARCADE 1 OU 2 JOUEURS - 1 MINUTE)   -->
+        <!-- ========================================================= -->
+        <section id="section-pong" class="hidden flex-col space-y-3">
+            
+            <!-- Barre de contrôle Pong -->
+            <div class="bg-emerald-900 text-white p-3 rounded-2xl border-2 border-emerald-600 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🏓</span>
+                    <div>
+                        <h2 class="font-dino text-base sm:text-lg text-amber-300 leading-tight">DINO-PONG ARCADE</h2>
+                        <p class="text-[11px] text-emerald-200">Match express de <strong>1 minute (60s)</strong> !</p>
+                    </div>
+                </div>
+
+                <!-- Choix 1J / 2J -->
+                <div class="flex items-center gap-1.5 bg-emerald-950 p-1 rounded-xl border border-emerald-700">
+                    <button id="btn-pong-1p" onclick="setPongPlayers(1)" class="bg-amber-400 text-slate-950 font-dino text-xs px-3 py-1.5 rounded-lg shadow transition">
+                        1 Joueur (vs Bot)
+                    </button>
+                    <button id="btn-pong-2p" onclick="setPongPlayers(2)" class="text-emerald-200 hover:text-white font-dino text-xs px-3 py-1.5 rounded-lg transition">
+                        2 Joueurs
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tableau d'affichage du score et chrono Pong -->
+            <div class="grid grid-cols-3 items-center bg-slate-900 text-white py-2 px-4 rounded-2xl border-2 border-amber-400 text-center">
+                <div class="flex items-center justify-start gap-2">
+                    <span class="text-2xl">🦖</span>
+                    <div class="text-left">
+                        <div class="text-[10px] text-emerald-400 font-bold uppercase">Vélociraptor (J1)</div>
+                        <div id="pong-score-1" class="font-dino text-2xl text-white leading-none">0</div>
+                    </div>
+                </div>
+
+                <!-- Chrono 60s -->
+                <div class="flex flex-col items-center">
+                    <span class="text-[10px] text-amber-300 font-bold uppercase tracking-wider">Temps restant</span>
+                    <div id="pong-timer" class="font-dino text-2xl sm:text-3xl text-amber-400 leading-none">01:00</div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2">
+                    <div class="text-right">
+                        <div id="pong-p2-label" class="text-[10px] text-sky-400 font-bold uppercase">Tricéra-Bot</div>
+                        <div id="pong-score-2" class="font-dino text-2xl text-white leading-none">0</div>
+                    </div>
+                    <span class="text-2xl">🦏</span>
+                </div>
+            </div>
+
+            <!-- Zone Canvas du jeu Pong -->
+            <div class="relative w-full aspect-[16/10] max-h-[380px] bg-emerald-950 rounded-2xl border-4 border-emerald-700 overflow-hidden shadow-inner">
+                <canvas id="pong-canvas"></canvas>
+
+                <!-- Écran d'accueil / fin par-dessus le canvas Pong -->
+                <div id="pong-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4 space-y-3">
+                    <div id="pong-overlay-emoji" class="text-5xl">🦖🏓🦏</div>
+                    <h3 id="pong-overlay-title" class="font-dino text-2xl sm:text-3xl text-amber-300">PRÊT POUR LE MATCH ?</h3>
+                    <p id="pong-overlay-desc" class="text-xs sm:text-sm text-emerald-100 max-w-md font-semibold">
+                        Renvoie l'œuf-météorite pendant <strong>60 secondes</strong> !<br>
+                        <span class="text-amber-300">Tactile / Souris :</span> Glisse ton doigt sur ta moitié de terrain.<br>
+                        <span class="text-sky-300">Clavier :</span> J1 (Z / S) • J2 (Flèches Haut / Bas)
+                    </p>
+                    <button onclick="startPongMatch()" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-dino text-lg px-6 py-2.5 rounded-2xl shadow-lg border-b-4 border-orange-700 transition transform hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-play mr-1"></i> LANCER LE MATCH (1 MIN)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Aide commandes tactiles/clavier -->
+            <div class="bg-amber-100 border border-amber-300 rounded-xl p-2 text-center text-[11px] sm:text-xs font-bold text-amber-950">
+                💡 Astuce : Sur tablette ou téléphone, pose ton doigt directement sur le terrain à gauche (ou à droite à 2 joueurs) pour déplacer ton dinosaure !
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 3 : ENCYCLOPÉDIE DES DINOSAURES (8 ESPÈCES)        -->
+        <!-- ========================================================= -->
+        <section id="section-encyclo" class="hidden flex-col space-y-3">
+            
+            <div class="bg-amber-100 border-2 border-amber-300 p-3 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="font-dino text-lg sm:text-xl text-emerald-950">📖 LE GRAND LIVRE DES DINOSAURES</h2>
+                    <p class="text-xs text-amber-900 font-semibold">Clique sur un dinosaure pour découvrir sa fiche secrète !</p>
+                </div>
+                <span class="bg-emerald-600 text-white font-dino text-xs px-3 py-1 rounded-full self-start sm:self-center">
+                    8 Dinosaures illustrés
+                </span>
+            </div>
+
+            <!-- Sélecteur horizontal / grille des 8 dinosaures -->
+            <div id="dino-cards-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <!-- Généré dynamiquement en JS -->
+            </div>
+
+            <!-- Fiche détaillée du dinosaure sélectionné -->
+            <div id="dino-detail-card" class="bg-white rounded-3xl border-4 border-emerald-600 p-4 shadow-md space-y-3">
+                <!-- Contenu injecté dynamiquement -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODALE CONFIRMATION QUITTER CALCUL -->
+    <div id="quit-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-amber-50 border-4 border-amber-400 rounded-3xl p-5 max-w-xs w-full text-center space-y-4 shadow-2xl">
+            <div class="text-5xl">🦕</div>
+            <h3 class="font-dino text-xl text-amber-950">Quitter cette série ?</h3>
+            <p class="text-xs sm:text-sm text-amber-800 font-semibold">Ton score actuel sera perdu si tu retournes au choix des niveaux.</p>
+            <div class="flex gap-2">
+                <button onclick="closeQuitModal()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-dino py-2 rounded-xl text-sm">Continuer</button>
+                <button onclick="confirmQuitMath()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-dino py-2 rounded-xl text-sm">Quitter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LOGIQUE JAVASCRIPT COMPLÈTE                               -->
+    <!-- ========================================================= -->
+    <script>
+        // =========================================================
+        // 1. SYNTHÉTISEUR AUDIO (Web Audio API sans dépendance)
+        // =========================================================
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('mute-icon');
+            icon.className = isMuted ? "fa-solid fa-volume-xmark text-rose-600" : "fa-solid fa-volume-high";
+        }
+
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'key') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(160, now + 0.25);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'pong-hit') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'pong-wall') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(280, now);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                } else if (type === 'pong-score') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(330, now);
+                    osc.frequency.setValueAtTime(494, now + 0.1);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'win') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        g.gain.setValueAtTime(0.2, now + idx * 0.12);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.3);
+                        o.start(now + idx * 0.12);
+                        o.stop(now + idx * 0.12 + 0.3);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // =========================================================
+        // 2. GESTION DES 3 GRANDS ONGLETS
+        // =========================================================
+        let activeMainTab = 'math';
+
+        function switchMainTab(tab) {
+            activeMainTab = tab;
+            playSound('key');
+
+            // Arrêter Pong si on quitte l'onglet Pong
+            if (tab !== 'pong' && pongRunning) {
+                stopPongMatch(false);
+            }
+
+            // Masquer toutes les sections
+            document.getElementById('section-math').classList.add('hidden');
+            document.getElementById('section-pong').classList.add('hidden');
+            document.getElementById('section-encyclo').classList.add('hidden');
+
+            // Réinitialiser style des boutons onglets
+            ['math', 'pong', 'encyclo'].forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    btn.className = "tab-btn bg-emerald-600 text-white font-dino py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition";
+                } else {
+                    btn.className = "tab-btn bg-white/80 hover:bg-white text-amber-950 font-dino py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition";
+                }
+            });
+
+            // Afficher la section demandée
+            const activeSection = document.getElementById(`section-${tab}`);
+            activeSection.classList.remove('hidden');
+            if (tab === 'pong' || tab === 'encyclo') {
+                activeSection.classList.add('flex');
+            }
+
+            if (tab === 'pong') {
+                resizePongCanvas();
+                drawPongFrame();
+            }
+        }
+
+        // =========================================================
+        // 3. ONGLET 1 : CALCUL MENTAL (5 NIVEAUX)
+        // =========================================================
+        const MATH_LEVELS = {
+            1: {
+                name: "Niveau 1 : Petit Vélociraptor (+9 à +39)",
+                dino: "🦖",
+                type: "add",
+                diff: 1, // on ajoute +10/+20/+30/+40 puis -1
+                operands: [9, 19, 29, 39],
+                tagColor: "bg-emerald-100 text-emerald-800"
+            },
+            2: {
+                name: "Niveau 2 : Grand Diplodocus (+9 à +99)",
+                dino: "🦕",
+                type: "add",
+                diff: 1,
+                operands: [9, 19, 29, 39, 49, 59, 69, 79, 89, 99],
+                tagColor: "bg-cyan-100 text-cyan-800"
+            },
+            3: {
+                name: "Niveau 3 : Allosaure Malin (+8 à +38)",
+                dino: "🐊",
+                type: "add",
+                diff: 2, // on ajoute +10/+20/+30/+40 puis -2
+                operands: [8, 18, 28, 38],
+                tagColor: "bg-indigo-100 text-indigo-800"
+            },
+            4: {
+                name: "Niveau 4 : Tricératops Agile (-9 à -39)",
+                dino: "🦏",
+                type: "sub",
+                diff: 1, // on enlève -10/-20/-30/-40 puis +1
+                operands: [9, 19, 29, 39],
+                tagColor: "bg-amber-100 text-amber-800"
+            },
+            5: {
+                name: "Niveau 5 : T-Rex Expert (-9 à -99)",
+                dino: "🦖",
+                type: "sub",
+                diff: 1,
+                operands: [9, 19, 29, 39, 49, 59, 69, 79, 89, 99],
+                tagColor: "bg-rose-100 text-rose-800"
+            }
+        };
+
+        const TOTAL_QUESTIONS = 15;
+        const GAME_DURATION = 180; // 3 minutes
+
+        let currentLevel = 1;
+        let questionIndex = 0;
+        let mathScore = 0;
+        let timerEnabled = true;
+        let mathTimerInterval = null;
+        let mathTimeLeft = GAME_DURATION;
+
+        let currentBaseNum = 0;
+        let currentOperand = 9;
+        let expectedAnswer = 0;
+        let currentInput = "";
+        let attemptsOnCurrent = 0;
+        let mistakesHistory = [];
+        let showHintBox = true;
+        let isMathTransitioning = false;
+
+        function resetMathMenu() {
+            clearInterval(mathTimerInterval);
+            document.getElementById('math-welcome').classList.remove('hidden');
+            document.getElementById('math-play').classList.add('hidden');
+            document.getElementById('math-result').classList.add('hidden');
+        }
+
+        function openQuitMathModal() {
+            document.getElementById('quit-modal').classList.remove('hidden');
+        }
+
+        function closeQuitModal() {
+            document.getElementById('quit-modal').classList.add('hidden');
+        }
+
+        function confirmQuitMath() {
+            closeQuitModal();
+            resetMathMenu();
+        }
+
+        function toggleHint() {
+            showHintBox = !showHintBox;
+            const box = document.getElementById('trick-box');
+            box.classList.toggle('hidden', !showHintBox);
+        }
+
+        function startMathGame(level) {
+            initAudio();
+            currentLevel = level;
+            questionIndex = 0;
+            mathScore = 0;
+            mistakesHistory = [];
+            isMathTransitioning = false;
+
+            const cfg = MATH_LEVELS[level];
+            const tag = document.getElementById('level-tag');
+            tag.innerText = cfg.name;
+            tag.className = `text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${cfg.tagColor}`;
+            document.getElementById('dino-runner').innerText = cfg.dino;
+
+            // Minuteur 3 minutes
+            timerEnabled = document.getElementById('toggle-timer').checked;
+            const timerCont = document.getElementById('timer-container');
+            clearInterval(mathTimerInterval);
+
+            if (timerEnabled) {
+                timerCont.classList.remove('hidden');
+                mathTimeLeft = GAME_DURATION;
+                updateMathTimerDisplay();
+                mathTimerInterval = setInterval(() => {
+                    mathTimeLeft--;
+                    updateMathTimerDisplay();
+                    if (mathTimeLeft <= 0) {
+                        endMathGame(true);
+                    }
+                }, 1000);
+            } else {
+                timerCont.classList.add('hidden');
+            }
+
+            document.getElementById('math-welcome').classList.add('hidden');
+            document.getElementById('math-result').classList.add('hidden');
+            const playDiv = document.getElementById('math-play');
+            playDiv.classList.remove('hidden');
+            playDiv.classList.add('flex');
+
+            nextMathQuestion();
+        }
+
+        function updateMathTimerDisplay() {
+            const mins = Math.floor(mathTimeLeft / 60);
+            const secs = mathTimeLeft % 60;
+            document.getElementById('timer-display').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            const cont = document.getElementById('timer-container');
+            if (mathTimeLeft <= 30) {
+                cont.classList.add('bg-rose-600', 'text-white', 'animate-pulse');
+                cont.classList.remove('bg-rose-100', 'text-rose-700');
+            } else {
+                cont.classList.remove('bg-rose-600', 'text-white', 'animate-pulse');
+                cont.classList.add('bg-rose-100', 'text-rose-700');
+            }
+        }
+
+        function generateMathCalculation() {
+            const cfg = MATH_LEVELS[currentLevel];
+            currentOperand = cfg.operands[Math.floor(Math.random() * cfg.operands.length)];
+
+            if (cfg.type === "add") {
+                const maxStart = 1000 - currentOperand;
+                currentBaseNum = Math.floor(Math.random() * (maxStart + 1));
+                expectedAnswer = currentBaseNum + currentOperand;
+            } else {
+                currentBaseNum = Math.floor(Math.random() * (999 - currentOperand + 1)) + currentOperand;
+                expectedAnswer = currentBaseNum - currentOperand;
+            }
+        }
+
+        function nextMathQuestion() {
+            if (questionIndex >= TOTAL_QUESTIONS) {
+                endMathGame(false);
+                return;
+            }
+
+            isMathTransitioning = false;
+            questionIndex++;
+            attemptsOnCurrent = 0;
+            currentInput = "";
+            updateAnswerDisplay();
+
+            generateMathCalculation();
+
+            const cfg = MATH_LEVELS[currentLevel];
+            document.getElementById('num-base').innerText = currentBaseNum;
+            const opEl = document.getElementById('num-op');
+            if (cfg.type === "add") {
+                opEl.innerText = `+ ${currentOperand}`;
+                opEl.className = "text-4xl sm:text-5xl font-dino text-emerald-600";
+            } else {
+                opEl.innerText = `- ${currentOperand}`;
+                opEl.className = "text-4xl sm:text-5xl font-dino text-rose-600";
+            }
+
+            document.getElementById('current-question-num').innerText = questionIndex;
+
+            // Astuce pédagogique dynamique (gère -1 pour +9/+19... et -2 pour +8/+18...)
+            const roundedTen = currentOperand + cfg.diff;
+            const trickMain = document.getElementById('trick-main');
+            const trickDetail = document.getElementById('trick-detail');
+
+            if (cfg.type === "add") {
+                const step1 = currentBaseNum + roundedTen;
+                trickMain.innerText = `💡 Astuce : Pour faire +${currentOperand}, on ajoute +${roundedTen} puis on enlève ${cfg.diff} !`;
+                trickDetail.innerText = `Étape 1 : ${currentBaseNum} + ${roundedTen} = ${step1} ➔ Étape 2 : ${step1} - ${cfg.diff} = ?`;
+            } else {
+                const step1 = currentBaseNum - roundedTen;
+                trickMain.innerText = `💡 Astuce : Pour faire -${currentOperand}, on enlève -${roundedTen} puis on ajoute ${cfg.diff} !`;
+                trickDetail.innerText = `Étape 1 : ${currentBaseNum} - ${roundedTen} = ${step1} ➔ Étape 2 : ${step1} + ${cfg.diff} = ?`;
+            }
+
+            // Barre de progression
+            const pct = ((questionIndex - 1) / TOTAL_QUESTIONS) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('dino-runner').style.left = `${Math.min(pct, 88)}%`;
+
+            const feedback = document.getElementById('feedback-msg');
+            feedback.innerText = "";
+            feedback.className = "min-h-[22px] text-xs sm:text-sm font-bold mt-1";
+        }
+
+        function pressKey(key) {
+            if (isMathTransitioning) return;
+            playSound('key');
+
+            if (key === 'DEL') {
+                currentInput = currentInput.slice(0, -1);
+            } else if (currentInput.length < 4) {
+                currentInput = (currentInput === "0") ? key : currentInput + key;
+            }
+            updateAnswerDisplay();
+        }
+
+        function updateAnswerDisplay() {
+            document.getElementById('answer-text').innerText = currentInput;
+        }
+
+        function submitAnswer() {
+            if (currentInput === "" || isMathTransitioning) return;
+
+            const userVal = parseInt(currentInput, 10);
+            const feedback = document.getElementById('feedback-msg');
+            const calcCard = document.getElementById('calc-card');
+            const cfg = MATH_LEVELS[currentLevel];
+            const roundedTen = currentOperand + cfg.diff;
+
+            if (userVal === expectedAnswer) {
+                isMathTransitioning = true;
+                playSound('correct');
+                if (attemptsOnCurrent === 0) mathScore++;
+
+                feedback.innerText = "🌟 Bravo ! Roarrr ! Réponse exacte ! 🦖";
+                feedback.className = "min-h-[22px] text-xs sm:text-sm font-bold text-emerald-600 animate-bounce mt-1";
+                calcCard.classList.add('animate-success');
+
+                setTimeout(() => {
+                    calcCard.classList.remove('animate-success');
+                    nextMathQuestion();
+                }, 800);
+            } else {
+                playSound('wrong');
+                attemptsOnCurrent++;
+                calcCard.classList.add('animate-shake');
+
+                if (attemptsOnCurrent === 1) {
+                    const opSymbol = cfg.type === "add" ? "+" : "-";
+                    const tipStr = cfg.type === "add"
+                        ? `${currentBaseNum} + ${roundedTen} - ${cfg.diff} = ${expectedAnswer}`
+                        : `${currentBaseNum} - ${roundedTen} + ${cfg.diff} = ${expectedAnswer}`;
+
+                    mistakesHistory.push({
+                        question: `${currentBaseNum} ${opSymbol} ${currentOperand}`,
+                        wrongAnswer: userVal,
+                        correctAnswer: expectedAnswer,
+                        explanation: tipStr
+                    });
+                }
+
+                if (attemptsOnCurrent >= 2) {
+                    isMathTransitioning = true;
+                    const opSymbol = cfg.type === "add" ? "+" : "-";
+                    feedback.innerText = `La réponse était ${expectedAnswer} (${currentBaseNum} ${opSymbol} ${currentOperand} = ${expectedAnswer}).`;
+                    feedback.className = "min-h-[22px] text-xs sm:text-sm font-bold text-rose-600 mt-1";
+
+                    setTimeout(() => {
+                        calcCard.classList.remove('animate-shake');
+                        nextMathQuestion();
+                    }, 1700);
+                } else {
+                    const hintHelp = cfg.type === "add"
+                        ? `Fais d'abord ${currentBaseNum} + ${roundedTen} (= ${currentBaseNum + roundedTen}), puis enlève ${cfg.diff} !`
+                        : `Fais d'abord ${currentBaseNum} - ${roundedTen} (= ${currentBaseNum - roundedTen}), puis ajoute ${cfg.diff} !`;
+
+                    feedback.innerText = `Oups ! ${hintHelp}`;
+                    feedback.className = "min-h-[22px] text-xs sm:text-sm font-bold text-rose-600 mt-1";
+
+                    setTimeout(() => {
+                        calcCard.classList.remove('animate-shake');
+                        currentInput = "";
+                        updateAnswerDisplay();
+                    }, 500);
+                }
+            }
+        }
+
+        function endMathGame(isTimeout) {
+            clearInterval(mathTimerInterval);
+            playSound('win');
+
+            document.getElementById('math-play').classList.add('hidden');
+            const resDiv = document.getElementById('math-result');
+            resDiv.classList.remove('hidden');
+            resDiv.classList.add('flex');
+
+            document.getElementById('final-score').innerText = `${mathScore} / ${TOTAL_QUESTIONS}`;
+
+            const finalTimeEl = document.getElementById('final-time');
+            if (!timerEnabled) {
+                finalTimeEl.innerText = "Mode libre (sans chrono)";
+            } else if (isTimeout) {
+                finalTimeEl.innerText = "Temps écoulé (03m 00s)";
+            } else {
+                const elapsed = GAME_DURATION - mathTimeLeft;
+                const mins = Math.floor(elapsed / 60);
+                const secs = elapsed % 60;
+                finalTimeEl.innerText = `${mins.toString().padStart(2, '0')}m ${secs.toString().padStart(2, '0')}s`;
+            }
+
+            const trophy = document.getElementById('result-trophy');
+            const title = document.getElementById('result-title');
+            const subtitle = document.getElementById('result-subtitle');
+            const rank = document.getElementById('final-rank');
+            const starsBox = document.getElementById('result-stars');
+
+            if (mathScore === 15) {
+                trophy.innerText = "👑🦖";
+                title.innerText = "SANS-FAUTE LÉGENDAIRE !";
+                subtitle.innerText = "Tu as trouvé tous les œufs d'or du premier coup !";
+                rank.innerText = "Empereur T-Rex 🏆";
+                starsBox.innerHTML = "⭐⭐⭐";
+            } else if (mathScore >= 11) {
+                trophy.innerText = "🦕🏆";
+                title.innerText = "SUPER CHAMPION !";
+                subtitle.innerText = "Tu maîtrises vraiment bien les calculs rapides !";
+                rank.innerText = "Diplodocus Savant 🌟";
+                starsBox.innerHTML = "⭐⭐⭐";
+            } else if (mathScore >= 7) {
+                trophy.innerText = "🥚✨";
+                title.innerText = "BIEN JOUÉ !";
+                subtitle.innerText = "Continue à utiliser l'astuce des dizaines pour aller encore plus vite !";
+                rank.innerText = "Tricératops Malin 🌿";
+                starsBox.innerHTML = "⭐⭐";
+            } else {
+                trophy.innerText = "🌴💪";
+                title.innerText = "BEL ENTRAÎNEMENT !";
+                subtitle.innerText = "Regarde bien les astuces et retente ta chance !";
+                rank.innerText = "Bébé Dino Explorateur 🐾";
+                starsBox.innerHTML = "⭐";
+            }
+
+            const mistakesContainer = document.getElementById('mistakes-container');
+            const mistakesList = document.getElementById('mistakes-list');
+            mistakesList.innerHTML = "";
+
+            if (mistakesHistory.length > 0) {
+                mistakesContainer.classList.remove('hidden');
+                mistakesHistory.forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = "bg-white p-2 rounded-xl border border-rose-200 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1";
+                    li.innerHTML = `
+                        <span><strong>${item.question} = ${item.correctAnswer}</strong> <span class="text-rose-500 line-through">(${item.wrongAnswer})</span></span>
+                        <span class="text-indigo-700 font-semibold">Astuce : ${item.explanation}</span>
+                    `;
+                    mistakesList.appendChild(li);
+                });
+            } else {
+                mistakesContainer.classList.add('hidden');
+            }
+        }
+
+        // =========================================================
+        // 4. ONGLET 2 : DINO-PONG (ARCADE 1 OU 2 JOUEURS - 60 SEC)
+        // =========================================================
+        const pongCanvas = document.getElementById('pong-canvas');
+        const pongCtx = pongCanvas.getContext('2d');
+
+        let pongPlayers = 1; // 1 = vs IA, 2 = 2 joueurs
+        let pongRunning = false;
+        let pongTimeLeft = 60;
+        let pongTimerInterval = null;
+        let pongAnimFrame = null;
+
+        let p1Score = 0;
+        let p2Score = 0;
+
+        // Dimensions logiques du terrain Pong
+        const PONG_W = 800;
+        const PONG_H = 500;
+        const PADDLE_W = 24;
+        const PADDLE_H = 92;
+
+        let p1Y = PONG_H / 2 - PADDLE_H / 2;
+        let p2Y = PONG_H / 2 - PADDLE_H / 2;
+
+        let ball = {
+            x: PONG_W / 2,
+            y: PONG_H / 2,
+            r: 13,
+            vx: 5.5,
+            vy: 3.5,
+            trail: []
+        };
+
+        const keysPressed = {};
+
+        function setPongPlayers(num) {
+            pongPlayers = num;
+            playSound('key');
+            const btn1 = document.getElementById('btn-pong-1p');
+            const btn2 = document.getElementById('btn-pong-2p');
+            const p2Label = document.getElementById('pong-p2-label');
+
+            if (num === 1) {
+                btn1.className = "bg-amber-400 text-slate-950 font-dino text-xs px-3 py-1.5 rounded-lg shadow transition";
+                btn2.className = "text-emerald-200 hover:text-white font-dino text-xs px-3 py-1.5 rounded-lg transition";
+                p2Label.innerText = "Tricéra-Bot";
+            } else {
+                btn2.className = "bg-amber-400 text-slate-950 font-dino text-xs px-3 py-1.5 rounded-lg shadow transition";
+                btn1.className = "text-emerald-200 hover:text-white font-dino text-xs px-3 py-1.5 rounded-lg transition";
+                p2Label.innerText = "Tricératops (J2)";
+            }
+
+            if (pongRunning) {
+                stopPongMatch(false);
+            }
+        }
+
+        function resizePongCanvas() {
+            pongCanvas.width = PONG_W;
+            pongCanvas.height = PONG_H;
+        }
+
+        function resetPongBall(direction = 1) {
+            ball.x = PONG_W / 2;
+            ball.y = PONG_H / 2;
+            const speed = 6.2;
+            const angle = (Math.random() * 0.8 - 0.4); // entre -0.4 et +0.4 rad
+            ball.vx = direction * speed * Math.cos(angle);
+            ball.vy = speed * Math.sin(angle);
+            ball.trail = [];
+        }
+
+        function startPongMatch() {
+            initAudio();
+            resizePongCanvas();
+
+            p1Score = 0;
+            p2Score = 0;
+            document.getElementById('pong-score-1').innerText = "0";
+            document.getElementById('pong-score-2').innerText = "0";
+
+            pongTimeLeft = 60;
+            updatePongTimerDisplay();
+
+            p1Y = PONG_H / 2 - PADDLE_H / 2;
+            p2Y = PONG_H / 2 - PADDLE_H / 2;
+            resetPongBall(Math.random() < 0.5 ? 1 : -1);
+
+            document.getElementById('pong-overlay').classList.add('hidden');
+            pongRunning = true;
+
+            clearInterval(pongTimerInterval);
+            pongTimerInterval = setInterval(() => {
+                pongTimeLeft--;
+                updatePongTimerDisplay();
+                if (pongTimeLeft <= 0) {
+                    stopPongMatch(true);
+                }
+            }, 1000);
+
+            cancelAnimationFrame(pongAnimFrame);
+            pongLoop();
+        }
+
+        function updatePongTimerDisplay() {
+            const mins = Math.floor(pongTimeLeft / 60);
+            const secs = pongTimeLeft % 60;
+            const el = document.getElementById('pong-timer');
+            el.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            if (pongTimeLeft <= 10) {
+                el.classList.add('text-rose-500', 'animate-pulse');
+                el.classList.remove('text-amber-400');
+            } else {
+                el.classList.remove('text-rose-500', 'animate-pulse');
+                el.classList.add('text-amber-400');
+            }
+        }
+
+        function stopPongMatch(finishedByTime) {
+            pongRunning = false;
+            clearInterval(pongTimerInterval);
+            cancelAnimationFrame(pongAnimFrame);
+
+            const overlay = document.getElementById('pong-overlay');
+            const emoji = document.getElementById('pong-overlay-emoji');
+            const title = document.getElementById('pong-overlay-title');
+            const desc = document.getElementById('pong-overlay-desc');
+
+            overlay.classList.remove('hidden');
+
+            if (finishedByTime) {
+                playSound('win');
+                if (p1Score > p2Score) {
+                    emoji.innerText = "🏆🦖";
+                    title.innerText = "VICTOIRE DU VÉLOCIRAPTOR !";
+                    desc.innerHTML = `Score final : <strong>${p1Score} - ${p2Score}</strong> en 1 minute ! Super réflexes !`;
+                } else if (p2Score > p1Score) {
+                    emoji.innerText = "🏆🦏";
+                    title.innerText = pongPlayers === 1 ? "LE TRICÉRA-BOT GAGNE !" : "VICTOIRE DU TRICÉRATOPS (J2) !";
+                    desc.innerHTML = `Score final : <strong>${p1Score} - ${p2Score}</strong> en 1 minute ! Belle bataille préhistorique !`;
+                } else {
+                    emoji.innerText = "🤝🦕";
+                    title.innerText = "ÉGALITÉ PARFAITE !";
+                    desc.innerHTML = `Score final : <strong>${p1Score} - ${p2Score}</strong> ! Vous êtes aussi forts l'un que l'autre !`;
+                }
+            } else {
+                emoji.innerText = "🦖🏓🦏";
+                title.innerText = "PRÊT POUR LE MATCH ?";
+                desc.innerHTML = `Renvoie l'œuf-météorite pendant <strong>60 secondes</strong> !<br><span class="text-amber-300">Tactile / Souris :</span> Glisse ton doigt sur ta moitié de terrain.`;
+            }
+        }
+
+        function updatePongPhysics() {
+            const paddleSpeed = 7.5;
+
+            // Déplacement Joueur 1 (Z/S ou Flèches si mode 1 joueur)
+            if (keysPressed['z'] || keysPressed['Z'] || (pongPlayers === 1 && keysPressed['ArrowUp'])) {
+                p1Y -= paddleSpeed;
+            }
+            if (keysPressed['s'] || keysPressed['S'] || (pongPlayers === 1 && keysPressed['ArrowDown'])) {
+                p1Y += paddleSpeed;
+            }
+
+            // Déplacement Joueur 2 ou IA
+            if (pongPlayers === 2) {
+                if (keysPressed['ArrowUp']) p2Y -= paddleSpeed;
+                if (keysPressed['ArrowDown']) p2Y += paddleSpeed;
+            } else {
+                // IA accessible et fun pour un enfant de CE2
+                const aiCenter = p2Y + PADDLE_H / 2;
+                const aiSpeed = 4.6;
+                if (ball.vx > 0) {
+                    if (aiCenter < ball.y - 12) p2Y += aiSpeed;
+                    else if (aiCenter > ball.y + 12) p2Y -= aiSpeed;
+                }
+            }
+
+            // Limites terrain raquettes
+            p1Y = Math.max(10, Math.min(PONG_H - PADDLE_H - 10, p1Y));
+            p2Y = Math.max(10, Math.min(PONG_H - PADDLE_H - 10, p2Y));
+
+            // Traînée de la balle
+            ball.trail.push({ x: ball.x, y: ball.y });
+            if (ball.trail.length > 8) ball.trail.shift();
+
+            // Mouvement balle
+            ball.x += ball.vx;
+            ball.y += ball.vy;
+
+            // Rebond murs haut/bas
+            if (ball.y - ball.r <= 8) {
+                ball.y = 8 + ball.r;
+                ball.vy = Math.abs(ball.vy);
+                playSound('pong-wall');
+            } else if (ball.y + ball.r >= PONG_H - 8) {
+                ball.y = PONG_H - 8 - ball.r;
+                ball.vy = -Math.abs(ball.vy);
+                playSound('pong-wall');
+            }
+
+            // Collision Raquette Gauche (J1)
+            const p1X = 28;
+            if (ball.vx < 0 && ball.x - ball.r <= p1X + PADDLE_W && ball.x + ball.r >= p1X) {
+                if (ball.y >= p1Y - 6 && ball.y <= p1Y + PADDLE_H + 6) {
+                    const hitPos = (ball.y - (p1Y + PADDLE_H / 2)) / (PADDLE_H / 2);
+                    const speed = Math.min(Math.hypot(ball.vx, ball.vy) * 1.05, 12);
+                    const angle = hitPos * (Math.PI / 4);
+                    ball.vx = speed * Math.cos(angle);
+                    ball.vy = speed * Math.sin(angle);
+                    ball.x = p1X + PADDLE_W + ball.r;
+                    playSound('pong-hit');
+                }
+            }
+
+            // Collision Raquette Droite (J2 / Bot)
+            const p2X = PONG_W - 28 - PADDLE_W;
+            if (ball.vx > 0 && ball.x + ball.r >= p2X && ball.x - ball.r <= p2X + PADDLE_W) {
+                if (ball.y >= p2Y - 6 && ball.y <= p2Y + PADDLE_H + 6) {
+                    const hitPos = (ball.y - (p2Y + PADDLE_H / 2)) / (PADDLE_H / 2);
+                    const speed = Math.min(Math.hypot(ball.vx, ball.vy) * 1.05, 12);
+                    const angle = hitPos * (Math.PI / 4);
+                    ball.vx = -speed * Math.cos(angle);
+                    ball.vy = speed * Math.sin(angle);
+                    ball.x = p2X - ball.r;
+                    playSound('pong-hit');
+                }
+            }
+
+            // Point marqué
+            if (ball.x < 0) {
+                p2Score++;
+                document.getElementById('pong-score-2').innerText = p2Score;
+                playSound('pong-score');
+                resetPongBall(-1);
+            } else if (ball.x > PONG_W) {
+                p1Score++;
+                document.getElementById('pong-score-1').innerText = p1Score;
+                playSound('pong-score');
+                resetPongBall(1);
+            }
+        }
+
+        function drawDinoPaddle(x, y, colorMain, colorBelly, facingRight) {
+            pongCtx.save();
+            // Corps de la raquette-dino arrondie
+            pongCtx.fillStyle = colorMain;
+            pongCtx.beginPath();
+            pongCtx.roundRect(x, y, PADDLE_W, PADDLE_H, 12);
+            pongCtx.fill();
+
+            // Ventre clair
+            pongCtx.fillStyle = colorBelly;
+            pongCtx.beginPath();
+            const bellyX = facingRight ? x + PADDLE_W - 9 : x + 2;
+            pongCtx.roundRect(bellyX, y + 14, 7, PADDLE_H - 28, 4);
+            pongCtx.fill();
+
+            // Crêtes dorsales
+            pongCtx.fillStyle = "#fbbf24";
+            for (let i = 18; i < PADDLE_H - 18; i += 18) {
+                pongCtx.beginPath();
+                if (facingRight) {
+                    pongCtx.moveTo(x, y + i);
+                    pongCtx.lineTo(x - 7, y + i + 6);
+                    pongCtx.lineTo(x, y + i + 12);
+                } else {
+                    pongCtx.moveTo(x + PADDLE_W, y + i);
+                    pongCtx.lineTo(x + PADDLE_W + 7, y + i + 6);
+                    pongCtx.lineTo(x + PADDLE_W, y + i + 12);
+                }
+                pongCtx.fill();
+            }
+
+            // Œil mignon en haut
+            const eyeX = facingRight ? x + PADDLE_W - 8 : x + 8;
+            pongCtx.fillStyle = "#ffffff";
+            pongCtx.beginPath();
+            pongCtx.arc(eyeX, y + 16, 4.5, 0, Math.PI * 2);
+            pongCtx.fill();
+
+            pongCtx.fillStyle = "#0f172a";
+            pongCtx.beginPath();
+            pongCtx.arc(eyeX + (facingRight ? 1.5 : -1.5), y + 16, 2.2, 0, Math.PI * 2);
+            pongCtx.fill();
+
+            pongCtx.restore();
+        }
+
+        function drawPongFrame() {
+            // Fond jungle sombre
+            pongCtx.fillStyle = "#064e3b";
+            pongCtx.fillRect(0, 0, PONG_W, PONG_H);
+
+            // Bandes d'herbe subtiles
+            pongCtx.fillStyle = "rgba(16, 185, 129, 0.08)";
+            for (let gx = 0; gx < PONG_W; gx += 80) {
+                pongCtx.fillRect(gx, 0, 40, PONG_H);
+            }
+
+            // Bordures haut et bas
+            pongCtx.fillStyle = "#fbbf24";
+            pongCtx.fillRect(0, 0, PONG_W, 8);
+            pongCtx.fillRect(0, PONG_H - 8, PONG_W, 8);
+
+            // Ligne centrale pointillée (lianes)
+            pongCtx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+            pongCtx.lineWidth = 5;
+            pongCtx.setLineDash([16, 14]);
+            pongCtx.beginPath();
+            pongCtx.moveTo(PONG_W / 2, 12);
+            pongCtx.lineTo(PONG_W / 2, PONG_H - 12);
+            pongCtx.stroke();
+            pongCtx.setLineDash([]);
+
+            // Cercle central
+            pongCtx.beginPath();
+            pongCtx.arc(PONG_W / 2, PONG_H / 2, 55, 0, Math.PI * 2);
+            pongCtx.stroke();
+
+            // Raquettes Dinosaures
+            drawDinoPaddle(28, p1Y, "#22c55e", "#bbf7d0", true); // Vélociraptor vert
+            drawDinoPaddle(PONG_W - 28 - PADDLE_W, p2Y, "#0ea5e9", "#bae6fd", false); // Tricératops bleu
+
+            // Traînée lumineuse de l'œuf-météorite
+            ball.trail.forEach((pt, index) => {
+                const alpha = (index + 1) / ball.trail.length * 0.4;
+                const radius = ball.r * ((index + 1) / ball.trail.length) * 0.85;
+                pongCtx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
+                pongCtx.beginPath();
+                pongCtx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+                pongCtx.fill();
+            });
+
+            // Balle (Œuf de dinosaure doré)
+            pongCtx.fillStyle = "#fef08a";
+            pongCtx.beginPath();
+            pongCtx.ellipse(ball.x, ball.y, ball.r + 2, ball.r - 1, 0, 0, Math.PI * 2);
+            pongCtx.fill();
+            pongCtx.strokeStyle = "#f59e0b";
+            pongCtx.lineWidth = 2.5;
+            pongCtx.stroke();
+
+            // Petites taches sur l'œuf
+            pongCtx.fillStyle = "#f59e0b";
+            pongCtx.beginPath();
+            pongCtx.arc(ball.x - 4, ball.y - 3, 2.5, 0, Math.PI * 2);
+            pongCtx.arc(ball.x + 5, ball.y + 2, 2, 0, Math.PI * 2);
+            pongCtx.fill();
+        }
+
+        function pongLoop() {
+            if (!pongRunning) return;
+            updatePongPhysics();
+            drawPongFrame();
+            pongAnimFrame = requestAnimationFrame(pongLoop);
+        }
+
+        // Contrôles Souris & Tactile sur le Canvas Pong
+        function handlePongPointer(clientX, clientY) {
+            if (!pongRunning) return;
+            const rect = pongCanvas.getBoundingClientRect();
+            const relX = ((clientX - rect.left) / rect.width) * PONG_W;
+            const relY = ((clientY - rect.top) / rect.height) * PONG_H;
+
+            if (pongPlayers === 1) {
+                p1Y = relY - PADDLE_H / 2;
+            } else {
+                if (relX < PONG_W / 2) {
+                    p1Y = relY - PADDLE_H / 2;
+                } else {
+                    p2Y = relY - PADDLE_H / 2;
+                }
+            }
+        }
+
+        pongCanvas.addEventListener('mousemove', (e) => {
+            handlePongPointer(e.clientX, e.clientY);
+        });
+
+        pongCanvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            for (let i = 0; i < e.touches.length; i++) {
+                handlePongPointer(e.touches[i].clientX, e.touches[i].clientY);
+            }
+        }, { passive: false });
+
+        pongCanvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            for (let i = 0; i < e.touches.length; i++) {
+                handlePongPointer(e.touches[i].clientX, e.touches[i].clientY);
+            }
+        }, { passive: false });
+
+        // =========================================================
+        // 5. ÉCOUTEUR CLAVIER GLOBAL (CALCUL MENTAL + PONG)
+        // =========================================================
+        document.addEventListener('keydown', (e) => {
+            keysPressed[e.key] = true;
+
+            if (activeMainTab === 'math') {
+                const playVisible = !document.getElementById('math-play').classList.contains('hidden');
+                const modalClosed = document.getElementById('quit-modal').classList.contains('hidden');
+                if (!playVisible || !modalClosed) return;
+
+                if (e.key >= '0' && e.key <= '9') {
+                    e.preventDefault();
+                    pressKey(e.key);
+                } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                    e.preventDefault();
+                    pressKey('DEL');
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitAnswer();
+                }
+            } else if (activeMainTab === 'pong' && pongRunning) {
+                if (['ArrowUp', 'ArrowDown', ' '].includes(e.key)) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keysPressed[e.key] = false;
+        });
+
+        // =========================================================
+        // 6. ONGLET 3 : ENCYCLOPÉDIE DES DINOSAURES (8 ESPÈCES)
+        // =========================================================
+        const DINOSAURS_ENCYCLO = [
+            {
+                id: "velociraptor",
+                name: "Vélociraptor",
+                emoji: "🦖",
+                dietType: "Carnivore",
+                dietColor: "bg-rose-100 text-rose-800 border-rose-300",
+                dietIcon: "🥩",
+                meaning: "Voleur rapide",
+                era: "Crétacé supérieur (il y a 75 millions d'années)",
+                size: "2 mètres de long • 0,50 m de haut (taille d'un gros chien !)",
+                weight: "Environ 15 kg",
+                location: "Mongolie (Désert de Gobi)",
+                dietDetail: "Il chassait de petits dinosaures, des lézards et des petits mammifères.",
+                anecdotes: [
+                    "Contrairement aux films, il était couvert de plumes comme un oiseau !",
+                    "Il possédait une griffe géante en forme de faucille sur chaque pied pour attraper ses proies.",
+                    "C'était l'un des dinosaures les plus rapides et les plus intelligents."
+                ]
+            },
+            {
+                id: "diplodocus",
+                name: "Diplodocus",
+                emoji: "🦕",
+                dietType: "Herbivore",
+                dietColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                dietIcon: "🌿",
+                meaning: "Double poutre",
+                era: "Jurassique supérieur (il y a 150 millions d'années)",
+                size: "27 mètres de long • 4 mètres au garrot",
+                weight: "12 à 15 tonnes",
+                location: "Amérique du Nord",
+                dietDetail: "Il mangeait des feuilles d'arbres, des fougères et des aiguilles de conifères sans même mâcher !",
+                anecdotes: [
+                    "Sa queue très longue et fine claquait dans l'air comme un fouet supersonique pour effrayer les prédateurs !",
+                    "Son cerveau était minuscule : pas plus gros qu'un œuf de poule.",
+                    "Il avalait des petits cailloux (gastrolithes) pour broyer les plantes dans son estomac."
+                ]
+            },
+            {
+                id: "allosaure",
+                name: "Allosaure",
+                emoji: "🐊",
+                dietType: "Carnivore",
+                dietColor: "bg-rose-100 text-rose-800 border-rose-300",
+                dietIcon: "🥩",
+                meaning: "Lézard différent",
+                era: "Jurassique supérieur (il y a 155 millions d'années)",
+                size: "8,5 à 10 mètres de long • 3 mètres de haut",
+                weight: "Environ 2 tonnes",
+                location: "Amérique du Nord et Portugal",
+                dietDetail: "Super-prédateur du Jurassique, il chassait les Stégosaures et les jeunes Diplodocus.",
+                anecdotes: [
+                    "Il avait deux petites crêtes osseuses juste au-dessus des yeux.",
+                    "Ses dents acérées tombaient souvent quand il mangeait, mais repoussaient très vite toute sa vie !",
+                    "On pense qu'il pouvait chasser en groupe pour attaquer des proies géantes."
+                ]
+            },
+            {
+                id: "triceratops",
+                name: "Tricératops",
+                emoji: "🦏",
+                dietType: "Herbivore",
+                dietColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                dietIcon: "🌿",
+                meaning: "Tête à trois cornes",
+                era: "Crétacé supérieur (il y a 68 millions d'années)",
+                size: "8 à 9 mètres de long • 3 mètres de haut",
+                weight: "6 à 10 tonnes",
+                location: "Amérique du Nord",
+                dietDetail: "Grâce à son bec puissant semblable à celui d'un perroquet, il coupait des palmiers et fougères très durs.",
+                anecdotes: [
+                    "Son crâne est l'un des plus grands de tous les animaux terrestres : il mesurait plus de 2 mètres de long !",
+                    "Ses deux grandes cornes frontales atteignaient 1 mètre de long pour se défendre contre le T-Rex.",
+                    "Sa collerette osseuse protégeait son cou des morsures."
+                ]
+            },
+            {
+                id: "trex",
+                name: "Tyrannosaure Rex",
+                emoji: "🦖",
+                dietType: "Carnivore",
+                dietColor: "bg-rose-100 text-rose-800 border-rose-300",
+                dietIcon: "🥩",
+                meaning: "Roi des lézards tyrans",
+                era: "Crétacé supérieur (il y a 67 millions d'années)",
+                size: "12 à 13 mètres de long • 4 mètres de haut",
+                weight: "7 à 8 tonnes",
+                location: "Amérique du Nord",
+                dietDetail: "Carnivore géant capable de broyer les os des Tricératops et des Hadrosaures.",
+                anecdotes: [
+                    "Record absolu : il possédait la morsure la plus puissante de tous les animaux terrestres ayant existé !",
+                    "Ses dents avaient la taille et la forme de grosses bananes.",
+                    "Ses petits bras ne mesuraient que 1 mètre mais étaient très musclés."
+                ]
+            },
+            {
+                id: "stegosaure",
+                name: "Stégosaure",
+                emoji: "🐉",
+                dietType: "Herbivore",
+                dietColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                dietIcon: "🌿",
+                meaning: "Lézard à toit",
+                era: "Jurassique supérieur (il y a 150 millions d'années)",
+                size: "9 mètres de long • 4 mètres de haut",
+                weight: "3 à 5 tonnes",
+                location: "Amérique du Nord et Europe",
+                dietDetail: "Il broutait les plantes basses près du sol (fougères, mousses, prêles).",
+                anecdotes: [
+                    "Il portait 17 grandes plaques osseuses sur son dos, probablement pour réguler sa température ou impressionner ses rivaux.",
+                    "Au bout de sa queue, 4 longues pointes acérées de 90 cm formaient une arme redoutable appelée le « thagomizer ».",
+                    "Son cerveau ne pesait que 80 grammes (la taille d'une noix) !"
+                ]
+            },
+            {
+                id: "pteranodon",
+                name: "Ptéranodon",
+                emoji: "🦅",
+                dietType: "Piscivore",
+                dietColor: "bg-sky-100 text-sky-800 border-sky-300",
+                dietIcon: "🐟",
+                meaning: "Ailé sans dents",
+                era: "Crétacé supérieur (il y a 85 millions d'années)",
+                size: "7 à 9 mètres d'envergure (ailes déployées)",
+                weight: "Seulement 20 à 25 kg !",
+                location: "Amérique du Nord (au-dessus d'anciennes mers)",
+                dietDetail: "Piscivore : il pêchait des poissons en plongeant son long bec à la surface des océans.",
+                anecdotes: [
+                    "Ce n'était pas un dinosaure terrestre mais un reptile volant (un ptérosaure) !",
+                    "Ses os étaient creux et remplis d'air pour être ultra-léger dans les airs.",
+                    "Sa grande crête à l'arrière de la tête lui servait de gouvernail en plein vol."
+                ]
+            },
+            {
+                id: "brachiosaure",
+                name: "Brachiosaure",
+                emoji: "🦒",
+                dietType: "Herbivore",
+                dietColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+                dietIcon: "🌿",
+                meaning: "Lézard à bras",
+                era: "Jurassique supérieur (il y a 153 millions d'années)",
+                size: "25 mètres de long • 12 à 13 mètres de haut (un immeuble de 4 étages !)",
+                weight: "35 à 50 tonnes",
+                location: "Amérique du Nord et Afrique",
+                dietDetail: "Grâce à son cou dressé vers le ciel comme une girafe géante, il mangeait les feuilles tout en haut des arbres.",
+                anecdotes: [
+                    "Contrairement aux autres dinosaures, ses pattes avant étaient plus longues que ses pattes arrière !",
+                    "Il devait manger environ 200 à 400 kg de végétaux chaque jour pour nourrir son corps géant.",
+                    "Ses narines étaient situées tout en haut d'une bosse sur sa tête."
+                ]
+            }
+        ];
+
+        let selectedDinoId = "velociraptor";
+
+        function initEncyclopedia() {
+            const grid = document.getElementById('dino-cards-grid');
+            grid.innerHTML = "";
+
+            DINOSAURS_ENCYCLO.forEach(dino => {
+                const isSelected = dino.id === selectedDinoId;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectDinoEncyclo(dino.id);
+                btn.className = isSelected
+                    ? "bg-emerald-600 text-white p-2.5 rounded-2xl border-2 border-amber-400 shadow-md flex flex-col items-center text-center transition transform scale-[1.02]"
+                    : "bg-white hover:bg-amber-50 text-slate-800 p-2.5 rounded-2xl border-2 border-amber-200 shadow-xs flex flex-col items-center text-center transition";
+
+                btn.innerHTML = `
+                    <span class="text-3xl mb-1">${dino.emoji}</span>
+                    <span class="font-dino text-xs sm:text-sm leading-tight">${dino.name}</span>
+                    <span class="mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${isSelected ? 'bg-emerald-800 text-amber-300 border-emerald-500' : dino.dietColor}">
+                        ${dino.dietIcon} ${dino.dietType}
+                    </span>
+                `;
+                grid.appendChild(btn);
+            });
+
+            renderDinoDetail();
+        }
+
+        function selectDinoEncyclo(id) {
+            playSound('key');
+            selectedDinoId = id;
+            initEncyclopedia();
+        }
+
+        function renderDinoDetail() {
+            const dino = DINOSAURS_ENCYCLO.find(d => d.id === selectedDinoId);
+            const card = document.getElementById('dino-detail-card');
+
+            card.innerHTML = `
+                <!-- En-tête fiche -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-amber-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 bg-amber-100 rounded-2xl border-2 border-amber-300 flex items-center justify-center text-4xl shadow-inner">
+                            ${dino.emoji}
+                        </div>
+                        <div>
+                            <h3 class="font-dino text-2xl text-emerald-950 leading-none">${dino.name}</h3>
+                            <p class="text-xs font-bold text-amber-800 mt-1">Signification : « ${dino.meaning} »</p>
+                        </div>
+                    </div>
+                    <span class="self-start sm:self-center text-xs font-dino px-3 py-1.5 rounded-xl border-2 ${dino.dietColor}">
+                        ${dino.dietIcon} ${dino.dietType}
+                    </span>
+                </div>
+
+                <!-- Bloc 1 : Carte d'identité -->
+                <div class="bg-amber-50/90 rounded-2xl p-3 border border-amber-200 space-y-1.5">
+                    <div class="font-dino text-sm text-amber-950 flex items-center gap-1.5">
+                        <span>🪪</span> <span>Carte d'identité</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-800">
+                        <div><strong class="text-amber-900">⏳ Époque :</strong> ${dino.era}</div>
+                        <div><strong class="text-amber-900">📍 Découverte :</strong> ${dino.location}</div>
+                        <div><strong class="text-amber-900">📏 Taille :</strong> ${dino.size}</div>
+                        <div><strong class="text-amber-900">⚖️ Poids :</strong> ${dino.weight}</div>
+                    </div>
+                </div>
+
+                <!-- Bloc 2 : Régime alimentaire -->
+                <div class="bg-emerald-50/90 rounded-2xl p-3 border border-emerald-200 space-y-1">
+                    <div class="font-dino text-sm text-emerald-950 flex items-center gap-1.5">
+                        <span>${dino.dietIcon}</span> <span>Régime alimentaire (${dino.dietType})</span>
+                    </div>
+                    <p class="text-xs text-emerald-900 font-semibold leading-relaxed">
+                        ${dino.dietDetail}
+                    </p>
+                </div>
+
+                <!-- Bloc 3 : Anecdotes et Records -->
+                <div class="bg-indigo-50/90 rounded-2xl p-3 border border-indigo-200 space-y-1.5">
+                    <div class="font-dino text-sm text-indigo-950 flex items-center gap-1.5">
+                        <span>🏆</span> <span>Anecdotes & Records incroyables</span>
+                    </div>
+                    <ul class="space-y-1 text-xs text-indigo-950 font-semibold list-disc list-inside">
+                        ${dino.anecdotes.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Initialisation au chargement de la page
+        window.onload = function() {
+            initEncyclopedia();
+            resizePongCanvas();
+            drawPongFrame();
+        };
+    </script>
+</body>
+</html>
