@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Noël à Morzine 2026 • Guide Famille (19–26 Déc.)</title>
+    
+    <!-- Configuration iOS / Web App (Icône générée dynamiquement à partir de la photo de la lune) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Morzine Noël">
+    <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="WhatsApp Image 2026-12-10 at 21.56.09.jpeg">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="WhatsApp Image 2026-12-10 at 21.56.09.jpeg">
+
+    <!-- Polices Google Fonts : Inter & Playfair Display pour la touche féerique -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Icônes FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        festive: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        night: {
+                            950: '#050914',
+                            900: '#0B132B',
+                            800: '#162244',
+                            700: '#223363',
+                        },
+                        moon: {
+                            100: '#FEF9C3',
+                            200: '#FEF08A',
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                        },
+                        festive: {
+                            red: '#E11D48',
+                            pine: '#10B981',
+                        }
+                    },
+                    boxShadow: {
+                        'moon-glow': '0 0 35px rgba(253, 224, 71, 0.35), 0 0 12px rgba(253, 224, 71, 0.25)',
+                        'card-luxury': '0 20px 40px -15px rgba(2, 6, 23, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           DESIGN PREMIUM : NUIT ÉTOILÉE ALPINE, VERRE DÉPOLI & NEIGE SCINTILLANTE
+           ===================================================================== */
+        body {
+            background-color: #050914;
+            background-image: 
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.18), transparent),
+                radial-gradient(circle at 88% 12%, rgba(253, 224, 71, 0.14), transparent 40%),
+                radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.09), transparent 45%),
+                linear-gradient(180deg, #070D1F 0%, #0B142C 45%, #060A17 100%);
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Cartes vitrées haut de gamme avec reflet supérieur et bordure fine */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(24, 36, 70, 0.72) 0%, rgba(11, 19, 43, 0.85) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 20px 40px -15px rgba(2, 6, 23, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(253, 224, 71, 0.26);
+        }
+
+        .glass-card-gold {
+            background: linear-gradient(145deg, rgba(34, 46, 85, 0.82) 0%, rgba(12, 20, 44, 0.92) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(253, 224, 71, 0.32);
+            box-shadow: 0 22px 45px -12px rgba(2, 6, 23, 0.85), inset 0 1px 0 0 rgba(254, 240, 138, 0.25);
+        }
+
+        /* Barre de navigation flottante en bas d'écran */
+        .glass-nav {
+            background: rgba(8, 13, 28, 0.88);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Halo animé autour de votre photo Pleine Lune */
+        @keyframes moonPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(253, 224, 71, 0.4), 0 0 8px rgba(255, 255, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(253, 224, 71, 0.65), 0 0 14px rgba(255, 255, 255, 0.45); }
+        }
+        .moon-medallion {
+            animation: moonPulse 4s ease-in-out infinite;
+        }
+
+        /* Flocons de neige animés en arrière-plan */
+        .snowflake {
+            position: fixed;
+            top: -12px;
+            color: rgba(255, 255, 255, 0.45);
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0px) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.6; }
+            100% { transform: translateY(105vh) translateX(25px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Animation douce lors du changement d'onglet */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-panel:not(.hidden) {
+            animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Masquer la barre de défilement horizontale sur les filtres mobiles */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Sécurité bas d'écran iPhone (encoche / barre Home) */
+        .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    </style>
+</head>
+<body class="min-h-screen pb-28 antialiased selection:bg-moon-400 selection:text-night-950">
+
+    <!-- Canvas caché servant à générer l'icône d'application circulaire dorée -->
+    <canvas id="icon-canvas" width="256" height="256" class="hidden"></canvas>
+
+    <!-- Décoration montagneuse alpine subtile en haut d'écran -->
+    <div class="fixed inset-x-0 top-0 h-72 pointer-events-none z-0 overflow-hidden opacity-35">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" class="w-full h-full">
+            <defs>
+                <linearGradient id="mtnGrad1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="mtnGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path fill="url(#mtnGrad1)" d="M0,192L120,144L260,210L420,96L600,185L780,74L960,175L1140,88L1300,165L1440,115L1440,320L0,320Z"/>
+            <path fill="url(#mtnGrad2)" d="M0,240L180,175L340,245L520,145L700,225L890,130L1080,220L1260,150L1440,210L1440,320L0,320Z"/>
+        </svg>
+    </div>
+
+    <!-- Conteneur de flocons de neige -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         EN-TÊTE FESTIF AVEC MÉDAILLON PLEINE LUNE LUMINEUX
+         ===================================================================== -->
+    <header class="relative z-10 pt-5 pb-4 px-4 max-w-3xl mx-auto">
+        <div class="glass-card-gold rounded-[2rem] p-4 sm:p-5 flex items-center justify-between gap-4 relative overflow-hidden">
+            <!-- Éclat lumineux d'arrière-plan -->
+            <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-moon-400/15 blur-2xl pointer-events-none"></div>
+            
+            <div class="flex items-center gap-3.5 sm:gap-4 relative z-10">
+                <!-- Médaillon circulaire avec votre photo sous la pleine lune -->
+                <button onclick="openPhotoModal('moon')" class="relative group shrink-0 focus:outline-none" title="Agrandir la photo Pleine Lune">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-[3px] bg-gradient-to-tr from-amber-500 via-moon-200 to-white moon-medallion transition-transform duration-300 group-hover:scale-105">
+                        <img 
+                            id="header-moon-img"
+                            src="WhatsApp Image 2026-12-10 at 21.56.09.jpeg" 
+                            alt="Morzine 2026" 
+                            class="w-full h-full object-cover rounded-full bg-night-900"
+                            onerror="this.onerror=null; this.src='https://placehold.co/200x200/0B132B/FDE68A?text=Morzine+2026';"
+                        >
+                    </div>
+                    <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-1.5 py-0.5 rounded-full bg-gradient-to-r from-moon-400 to-amber-400 text-night-950 text-[8px] font-extrabold tracking-tight uppercase shadow-md border border-white/60">
+                        Morzine 2026
+                    </span>
+                </button>
+
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-moon-400/20 to-amber-500/10 border border-moon-300/40 text-moon-200 text-[11px] font-bold tracking-wider uppercase mb-1.5 shadow-sm">
+                        <i class="fa-solid fa-snowflake text-sky-300 animate-spin" style="animation-duration: 10s;"></i>
+                        19 – 26 Décembre 2026
+                    </div>
+                    <h1 class="font-festive text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-moon-100 to-moon-300 leading-tight tracking-tight">
+                        Noël à Morzine
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-0.5 flex items-center gap-1.5 font-medium">
+                        <i class="fa-solid fa-people-roof text-moon-300"></i>
+                        Carnet Famille • De 3 à 70 ans
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bouton d'aide installation sur l'écran d'accueil -->
+            <button onclick="openInstallHelp()" class="shrink-0 w-10 h-10 sm:w-auto sm:px-3.5 sm:py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-moon-200 text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-95" title="Installer sur iPhone">
+                <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+                <span class="hidden sm:inline">App iPhone</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CONTENU PRINCIPAL (5 ONGLETS INTERACTIFS)
+         ===================================================================== -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 pt-1 space-y-5">
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 1 : LE LOGEMENT & INFOS SÉJOUR (19–26 DÉCEMBRE)    -->
+        <!-- ========================================================= -->
+        <section id="tab-accueil" class="tab-panel space-y-5">
+            
+            <!-- Carte Hero Séjour & Compte à rebours -->
+            <div class="relative overflow-hidden rounded-[1.75rem] glass-card-gold p-5 sm:p-6">
+                <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-moon-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-house-chimney"></i> Gîtes de France • Morzine (74110)
+                        </span>
+                        <h2 class="font-festive text-2xl sm:text-3xl font-bold text-white mt-1">
+                            Séjour Féerique en Famille
+                        </h2>
+                        <p class="text-sm text-slate-200 mt-1.5 leading-relaxed">
+                            Du <strong class="text-moon-200">samedi 19</strong> au <strong class="text-moon-200">samedi 26 décembre 2026</strong> (7 nuits / 8 jours) au cœur des Portes du Soleil.
+                        </p>
+                    </div>
+                    <!-- Encart Statut / Compte à rebours dynamique -->
+                    <div id="countdown-box" class="shrink-0 bg-night-950/85 border border-moon-300/35 rounded-2xl px-4 py-3 text-center shadow-inner">
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-400">Départ séjour</span>
+                        <span id="countdown-value" class="block text-xl font-extrabold text-moon-300 mt-0.5">J-4</span>
+                        <span id="countdown-sub" class="block text-[11px] text-emerald-400 font-semibold">Valises prêtes 🎿</span>
+                    </div>
+                </div>
+
+                <!-- Lien direct vers la réservation Gîtes.fr -->
+                <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <a href="https://www.gites.fr/reservations/2174f97d-d2d4-4579-97c9-9de79a6d9179?locale=fr-FR&utm_source=app_share&utm_term=ios_share_reservationpage&ctx=mMS_OK1RYv" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-moon-400 via-moon-300 to-amber-300 text-night-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-moon-500/25 hover:brightness-105 active:scale-95 transition">
+                        <i class="fa-solid fa-file-contract"></i>
+                        Ouvrir la réservation Gîtes.fr
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <span class="text-xs text-slate-300 font-medium bg-white/5 px-3 py-1.5 rounded-xl border border-white/10">
+                        <i class="fa-solid fa-mountain text-sky-400 mr-1.5"></i>Village 1 000 m • Pistes 2 466 m
+                    </span>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- RUBRIQUE COMPLÈTE : LE LOGEMENT (RÉSUMÉ PRATIQUE)         -->
+            <!-- ========================================================= -->
+            <div class="glass-card rounded-[1.75rem] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-moon-400/25 to-amber-500/15 border border-moon-300/30 text-moon-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-key text-base"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-bold text-base sm:text-lg text-white">Notre Logement • Fiche Pratique</h3>
+                            <p class="text-xs text-slate-400">Résumé simplifié de la location Gîtes de France</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        3 à 70 ans
+                    </span>
+                </div>
+
+                <!-- 1. Localisation & Accès -->
+                <div class="p-4 rounded-2xl bg-night-950/60 border border-white/10 space-y-2">
+                    <p class="font-bold text-moon-300 text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot"></i> 1. Localisation & Accès
+                    </p>
+                    <ul class="text-xs text-slate-200 space-y-1.5 leading-relaxed">
+                        <li>• <strong>Situation :</strong> Vallée de la Manche / Erigné à Morzine (74110), à ~1,9 km du Lac des Mines d'Or (spot idéal raquettes & ski de rando).</li>
+                        <li>• <strong>Navettes gratuites (Ligne E) :</strong> Arrêt de la <strong>Ligne E</strong> à proximité immédiate pour rejoindre le centre, le Pléney (cours ski matin) et le Téléphérique de Nyon.</li>
+                        <li>• <strong>Stationnement :</strong> Emplacement privatif / dépose-minute devant le logement pour décharger facilement bagages et skis.</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Configuration & Chambres -->
+                <div class="p-4 rounded-2xl bg-night-950/60 border border-white/10 space-y-2">
+                    <p class="font-bold text-sky-300 text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-bed"></i> 2. Chambres & Agencement Famille
+                    </p>
+                    <ul class="text-xs text-slate-200 space-y-1.5 leading-relaxed">
+                        <li>• <strong>Espaces nuit séparés :</strong> Chambres doubles confortables pour les couples et grands-parents, et chambre(s) avec lits simples pour les enfants/ados.</li>
+                        <li>• <strong>Confort Multi-âges :</strong> Salles d'eau / WC bien répartis pour fluidifier les départs au ski le matin ; accès simple adapté aux seniors et au petit de 3 ans.</li>
+                        <li>• <strong>Linge & Jeune enfant :</strong> Draps / linge de maison et équipement bébé (lit parapluie / chaise haute selon options confirmées sur votre réservation Gîtes.fr).</li>
+                    </ul>
+                </div>
+
+                <!-- 3. Équipements & Confort Hiver -->
+                <div class="p-4 rounded-2xl bg-night-950/60 border border-white/10 space-y-2.5">
+                    <p class="font-bold text-emerald-300 text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-fire-burner"></i> 3. Équipements & Confort Hiver
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] font-medium">
+                        <div class="p-2.5 rounded-xl bg-night-900/90 border border-white/10 flex items-center gap-2 text-slate-100">
+                            <i class="fa-solid fa-person-skiing text-sky-400"></i> Local à skis / séchage
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-night-900/90 border border-white/10 flex items-center gap-2 text-slate-100">
+                            <i class="fa-solid fa-cheese text-moon-300"></i> Raclette & Fondue
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-night-900/90 border border-white/10 flex items-center gap-2 text-slate-100">
+                            <i class="fa-solid fa-kitchen-set text-emerald-400"></i> Cuisine + Lave-vaisselle
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-night-900/90 border border-white/10 flex items-center gap-2 text-slate-100">
+                            <i class="fa-solid fa-wifi text-indigo-400"></i> Wi-Fi & Télévision
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-night-900/90 border border-white/10 flex items-center gap-2 text-slate-100">
+                            <i class="fa-solid fa-temperature-arrow-up text-rose-400"></i> Chauffage alpin
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-night-900/90 border border-white/10 flex items-center gap-2 text-slate-100">
+                            <i class="fa-solid fa-mountain text-teal-300"></i> Balcon / Vue neige
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Horaires Arrivée / Départ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-950/70 to-night-950/80 border border-emerald-500/30 text-xs">
+                        <p class="font-bold text-emerald-300 flex items-center gap-1.5 text-sm">
+                            <i class="fa-solid fa-right-to-bracket"></i> Arrivée (Check-in)
+                        </p>
+                        <p class="text-slate-200 mt-1.5 leading-relaxed">
+                            <strong>Samedi 19 déc. 2026</strong> dès <strong>16h00</strong> (contacter le propriétaire / conciergerie la veille pour confirmer l'heure exacte).
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-br from-rose-950/70 to-night-950/80 border border-rose-500/30 text-xs">
+                        <p class="font-bold text-rose-300 flex items-center gap-1.5 text-sm">
+                            <i class="fa-solid fa-right-from-bracket"></i> Départ (Check-out)
+                        </p>
+                        <p class="text-slate-200 mt-1.5 leading-relaxed">
+                            <strong>Samedi 26 déc. 2026</strong> avant <strong>10h00</strong> (état des lieux de sortie & remise des clés).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mini Checklist interactive pour le gîte -->
+                <div class="pt-1">
+                    <p class="text-xs font-bold text-moon-200 mb-2.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-moon-300"></i> Mémo Bagages Gîte (touchez pour cocher) :
+                    </p>
+                    <div id="gite-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <!-- Généré via JS avec sauvegarde localStorage -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accès Rapide en 4 tuiles tactiles colorées -->
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2.5 px-1">Explorer les rubriques</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <button onclick="switchTab('repas')" class="glass-card-gold p-4 rounded-2xl text-left hover:-translate-y-0.5 active:scale-95 transition group col-span-2 sm:col-span-1">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500/30 to-amber-500/10 border border-orange-400/30 text-orange-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-utensils text-lg"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Repas & Menus</p>
+                        <p class="text-xs text-moon-200 mt-0.5">Qui fait quoi & suggestions</p>
+                    </button>
+
+                    <button onclick="switchTab('navettes')" class="glass-card p-4 rounded-2xl text-left hover:-translate-y-0.5 active:scale-95 transition group">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-teal-500/10 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-bus text-lg"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Navettes Gratuites</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Ligne E & Réseau Morzine</p>
+                    </button>
+
+                    <button onclick="switchTab('ski')" class="glass-card p-4 rounded-2xl text-left hover:-translate-y-0.5 active:scale-95 transition group">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500/30 to-blue-500/10 border border-sky-400/30 text-sky-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-person-skiing text-lg"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Ski & Forfaits</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Tarifs 3–70 ans & Piétons</p>
+                    </button>
+
+                    <button onclick="switchTab('activites')" class="glass-card p-4 rounded-2xl text-left hover:-translate-y-0.5 active:scale-95 transition group">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500/30 to-pink-500/10 border border-rose-400/30 text-rose-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-sleigh text-lg"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Magie & Activités</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Noël, luge, sauna, jeux</p>
+                    </button>
+
+                    <button onclick="switchTab('commodites')" class="glass-card p-4 rounded-2xl text-left hover:-translate-y-0.5 active:scale-95 transition group col-span-2 sm:col-span-2">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500/30 to-yellow-500/10 border border-amber-400/30 text-amber-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        </div>
+                        <p class="font-bold text-white text-sm">Courses & Santé</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Horaires supermarchés, boulangeries & urgences</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Temps forts du 19 au 26 décembre -->
+            <div class="glass-card rounded-[1.75rem] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-2xl bg-rose-500/20 border border-rose-400/30 text-rose-400 flex items-center justify-center">
+                        <i class="fa-solid fa-tree"></i>
+                    </span>
+                    <h3 class="font-bold text-base sm:text-lg text-white">Temps Forts de la Semaine (19–26 Déc.)</h3>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div class="p-3.5 rounded-2xl bg-night-950/60 border border-white/10">
+                        <p class="font-bold text-moon-300 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i> Samedi 19 Décembre : Arrivée & Ouverture
+                        </p>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            Installation au gîte dès 16h, mise en service des horaires complets des navettes gratuites de Morzine et lancement du <strong>Village Enchanté de Noël</strong> au centre du village.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-night-950/60 border border-white/10">
+                        <p class="font-bold text-rose-400 flex items-center gap-2">
+                            <i class="fa-solid fa-gifts"></i> Jeudi 24 & Vendredi 25 Décembre
+                        </p>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            Arrivée du Père Noël en traîneau, parade lumineuse dans la Rue du Bourg, descente aux flambeaux des moniteurs ESF au Pléney et feu d'artifice féerique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET NOUVEAU : REPAS, MENUS & ORGANISATION FAMILLE      -->
+        <!-- ========================================================= -->
+        <section id="tab-repas" class="tab-panel hidden space-y-5">
+            
+            <!-- En-tête Festins & Réveillon -->
+            <div class="glass-card-gold rounded-[1.75rem] p-5 sm:p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-moon-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-champagne-glasses"></i> Gastronomie & Partage
+                        </span>
+                        <h2 class="font-festive text-2xl font-bold text-white mt-1">
+                            Organisation des Repas & Menus
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Récapitulatif de la répartition par famille et idées validées sur WhatsApp.
+                        </p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-xs font-bold shrink-0">
+                        🎄 Noël Gourmand
+                    </span>
+                </div>
+
+                <!-- Encart spécial Réveillon & Jour de Noël -->
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-rose-950/60 via-night-950/80 to-amber-950/50 border border-moon-300/30 space-y-2.5">
+                    <p class="font-bold text-moon-300 text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-star"></i> Menus de Fêtes (24 & 25 Décembre)
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-night-950/70 border border-white/10">
+                            <span class="font-extrabold text-rose-300 block mb-1">✨ Soir de Noël (24 Déc.)</span>
+                            <p class="text-slate-200 leading-relaxed">
+                                • <strong>Canettes aux châtaignes (×2)</strong> <em>(déjà commandées par Bruno)</em><br>
+                                • <strong>Foie gras entier mi-cuit</strong> + toasts & pétillants<br>
+                                • Aide déco de table & toasts : <em>Marie-Charlotte</em>
+                            </p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-night-950/70 border border-white/10">
+                            <span class="font-extrabold text-amber-300 block mb-1">🎄 Déjeuner du 25 Déc.</span>
+                            <p class="text-slate-200 leading-relaxed">
+                                • <strong>Escargots de Seynodterroir</strong> <em>(achat fait par Bruno)</em><br>
+                                • <strong>Épaule d'agneau</strong> (ou Rôti d'échine aux pruneaux)<br>
+                                • Haricots verts & petits pois
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtre par responsable / moment -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="renderMealOwners('all')" class="meal-filter active px-4 py-2 rounded-full text-xs font-extrabold bg-moon-400 text-night-950 shrink-0 shadow">Tout le monde</button>
+                <button onclick="renderMealOwners('diners')" class="meal-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🍽️ Dîners & Fêtes</button>
+                <button onclick="renderMealOwners('matin_midi')" class="meal-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🥐 Petit-Déj & Midi</button>
+                <button onclick="renderMealOwners('boissons')" class="meal-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🍷 Boissons & Goûter</button>
+            </div>
+
+            <!-- Cartes "Qui est en charge de quoi ?" -->
+            <div id="meal-owners-container" class="space-y-3">
+                <!-- Généré dynamiquement via JS -->
+            </div>
+
+            <!-- Liste interactive des Suggestions & Idées à valider -->
+            <div class="glass-card rounded-[1.75rem] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-bold text-base text-white">Idées & Suggestions en Réserve</h3>
+                            <p class="text-xs text-slate-400">Touchez une idée pour la marquer « Validée / Au menu »</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajout rapide d'une suggestion familiale -->
+                <form onsubmit="addMealSuggestion(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input id="new-meal-title" type="text" placeholder="Nouvelle idée (ex: Croziflette, Crêpes...)" required
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-night-950/80 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-moon-400">
+                    <input id="new-meal-owner" type="text" placeholder="Qui ? (ex: Thomas)"
+                        class="sm:w-36 px-3.5 py-2.5 rounded-xl bg-night-950/80 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-moon-400">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-moon-400 text-night-950 font-extrabold text-xs hover:brightness-105 active:scale-95 transition shrink-0">
+                        <i class="fa-solid fa-plus mr-1"></i>Ajouter
+                    </button>
+                </form>
+
+                <div id="meal-suggestions-list" class="space-y-2">
+                    <!-- Généré dynamiquement via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 2 : ACCÈS & NAVETTES MORZINE                       -->
+        <!-- ========================================================= -->
+        <section id="tab-navettes" class="tab-panel hidden space-y-5">
+            
+            <!-- Bandeau Service Hiver actif dès le 19 déc. -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/20 to-teal-500/10 border border-emerald-400/40 flex items-start gap-3 shadow-lg">
+                <i class="fa-solid fa-bus text-emerald-300 text-lg mt-0.5"></i>
+                <div class="text-xs leading-relaxed">
+                    <p class="font-bold text-emerald-300 text-sm">Navettes 100 % Gratuites • Horaires d'Hiver Actifs</p>
+                    <p class="text-slate-200 mt-1">
+                        Dès notre arrivée le <strong>samedi 19 décembre 2026</strong> (jusqu'au 4 avril 2027), toutes les lignes régulières et le Petit Train fonctionnent à plein régime.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Aperçu interactif du Plan officiel des Navettes + Schéma SVG haute netteté -->
+            <div class="glass-card rounded-[1.75rem] p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-bold text-white text-base sm:text-lg">Plan des Navettes Morzine</h2>
+                        <p class="text-xs text-slate-400">Carte schématique interactive & photo officielle</p>
+                    </div>
+                    <button onclick="openPhotoModal('map')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-moon-400 to-amber-300 text-night-950 font-extrabold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition shrink-0">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i> Plein écran
+                    </button>
+                </div>
+
+                <!-- Conteneur hybride : Photo officielle si disponible + Schéma vectoriel SVG complet toujours lisible -->
+                <div onclick="openPhotoModal('map')" class="relative rounded-2xl overflow-hidden border border-white/15 bg-night-950 cursor-pointer group shadow-inner">
+                    <img 
+                        id="bus-map-img"
+                        src="WhatsApp Image 2026-12-09 at 12.01.18.jpg" 
+                        alt="Plan et horaires des navettes de Morzine 2026-2027" 
+                        class="w-full h-auto max-h-80 object-contain mx-auto block"
+                        onerror="this.style.display='none'; document.getElementById('svg-bus-map-fallback').classList.remove('hidden');"
+                    >
+                    
+                    <!-- Schéma SVG Vectoriel haute netteté du réseau Morzine (affiché automatiquement si le fichier image externe est absent) -->
+                    <div id="svg-bus-map-fallback" class="hidden p-2 sm:p-3 bg-[#080F24]">
+                        <svg viewBox="0 0 800 500" class="w-full h-auto rounded-xl bg-[#0B132B]" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="800" height="500" fill="#0B132B"/>
+                            <text x="24" y="34" fill="#FDE047" font-family="sans-serif" font-size="18" font-weight="bold">RÉSEAU NAVETTES GRATUITES MORZINE (19 DÉC. 2026 – 4 AVR. 2027)</text>
+                            <text x="24" y="54" fill="#94A3B8" font-family="sans-serif" font-size="12">Schéma des axes principaux et pôles de correspondance</text>
+
+                            <!-- Axe Nord : Montriond / Pied de la Plagne (Ligne U - Bleu) -->
+                            <path d="M 140 85 L 220 150 L 340 245" stroke="#3B82F6" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            <circle cx="140" cy="85" r="7" fill="#60A5FA"/>
+                            <text x="45" y="80" fill="#93C5FD" font-family="sans-serif" font-size="11" font-weight="bold">22-Pied de la Plagne</text>
+                            <text x="45" y="94" fill="#93C5FD" font-family="sans-serif" font-size="10">(Montriond - Ligne U)</text>
+
+                            <circle cx="220" cy="150" r="6" fill="#60A5FA"/>
+                            <text x="105" y="154" fill="#CBD5E1" font-family="sans-serif" font-size="10">26-Nantégué (P) / 27-Maison Méd.</text>
+
+                            <!-- Axe Ouest : Le Pléney / Super Morzine (Petit Train - Rose) -->
+                            <path d="M 190 265 L 340 245 L 430 175" stroke="#EC4899" stroke-width="6" stroke-dasharray="10,6" fill="none" stroke-linecap="round"/>
+                            <circle cx="190" cy="265" r="8" fill="#F472B6"/>
+                            <text x="75" y="270" fill="#F9A8D4" font-family="sans-serif" font-size="12" font-weight="bold">1-LE PLÉNEY 🚡</text>
+
+                            <circle cx="430" cy="175" r="7" fill="#F472B6"/>
+                            <text x="442" y="178" fill="#F9A8D4" font-family="sans-serif" font-size="11" font-weight="bold">68-SUPER MORZINE 🚡</text>
+
+                            <!-- Axe Est : Les Prodains / Avoriaz (Ligne A - Vert) -->
+                            <path d="M 340 245 L 540 245 L 720 220" stroke="#10B981" stroke-width="8" fill="none" stroke-linecap="round"/>
+                            <circle cx="540" cy="245" r="6" fill="#34D399"/>
+                            <text x="505" y="266" fill="#A7F3D0" font-family="sans-serif" font-size="10">9-Pont des Meuniers</text>
+                            <circle cx="720" cy="220" r="9" fill="#10B981"/>
+                            <text x="615" y="202" fill="#6EE7B7" font-family="sans-serif" font-size="12" font-weight="bold">16-LES PRODAINS 🚡</text>
+                            <text x="635" y="215" fill="#A7F3D0" font-family="sans-serif" font-size="10">(Express Avoriaz)</text>
+
+                            <!-- Boucle Udrezants / Croix du Haut (Lignes D & C) -->
+                            <path d="M 340 245 Q 460 110 580 140 Q 620 190 540 245" stroke="#A855F7" stroke-width="5" fill="none"/>
+                            <circle cx="580" cy="140" r="6" fill="#C084FC"/>
+                            <text x="590" y="138" fill="#D8B4FE" font-family="sans-serif" font-size="10">60-Croix du Haut / 39-Udrezants</text>
+
+                            <!-- Axe Sud : Nyon & Vallée de la Manche / Erigné (Lignes N & E) -->
+                            <path d="M 340 245 L 380 340 L 420 415 L 470 465" stroke="#EF4444" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            <path d="M 345 245 L 385 340 L 425 415 L 475 465" stroke="#6366F1" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            
+                            <circle cx="380" cy="340" r="6" fill="#F87171"/>
+                            <text x="245" y="344" fill="#CBD5E1" font-family="sans-serif" font-size="10">5-Rd-Pt Mouille au Clerc</text>
+
+                            <circle cx="420" cy="415" r="8" fill="#EF4444"/>
+                            <text x="434" y="418" fill="#FCA5A5" font-family="sans-serif" font-size="12" font-weight="bold">44-TÉLÉPHÉRIQUE NYON 🚡</text>
+
+                            <circle cx="470" cy="465" r="6" fill="#818CF8"/>
+                            <text x="484" y="468" fill="#C7D2FE" font-family="sans-serif" font-size="11" font-weight="bold">55-Erigné (Ligne E)</text>
+
+                            <!-- Pôle Central : Office de Tourisme / Mairie -->
+                            <rect x="295" y="222" width="90" height="44" rx="10" fill="#FACC15" stroke="#FFF" stroke-width="2"/>
+                            <text x="340" y="241" text-anchor="middle" fill="#050914" font-family="sans-serif" font-size="11" font-weight="bold">CENTRE</text>
+                            <text x="340" y="255" text-anchor="middle" fill="#050914" font-family="sans-serif" font-size="9" font-weight="bold">OT / Mairie</text>
+
+                            <!-- Légende compacte -->
+                            <rect x="24" y="395" width="235" height="86" rx="10" fill="#162244" stroke="#334155"/>
+                            <text x="36" y="414" fill="#FDE047" font-family="sans-serif" font-size="10" font-weight="bold">LÉGENDE DES LIGNES</text>
+                            <text x="36" y="431" fill="#34D399" font-family="sans-serif" font-size="10" font-weight="bold">■ Ligne A : Pléney ↔ Prodains (10-15m)</text>
+                            <text x="36" y="446" fill="#60A5FA" font-family="sans-serif" font-size="10" font-weight="bold">■ Ligne U : Pléney ↔ Pied Plagne</text>
+                            <text x="36" y="461" fill="#F87171" font-family="sans-serif" font-size="10" font-weight="bold">■ Lignes N & E : Nyon / Erigné</text>
+                            <text x="36" y="475" fill="#F472B6" font-family="sans-serif" font-size="10" font-weight="bold">┄ Petit Train : Pléney ↔ Super Morzine</text>
+                        </svg>
+                    </div>
+
+                    <div class="p-3 bg-night-950/90 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <i class="fa-solid fa-hand-pointer text-moon-300"></i> Touchez pour zoomer en plein écran
+                        </span>
+                        <span class="text-moon-300 font-bold">Correspondances OT / Pléney</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtre rapide des lignes de bus -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="renderBusLines('all')" class="bus-filter active px-4 py-2 rounded-full text-xs font-extrabold bg-moon-400 text-night-950 shrink-0 shadow">Toutes les lignes</button>
+                <button onclick="renderBusLines('ski')" class="bus-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">Accès Téléphériques</button>
+                <button onclick="renderBusLines('village')" class="bus-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">Centre & Quartiers</button>
+            </div>
+
+            <!-- Liste détaillée des lignes de navettes issues du plan -->
+            <div id="bus-lines-container" class="space-y-3">
+                <!-- Généré dynamiquement via JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 3 : STATIONS DE SKI & TARIFS FORFAITS (3–70 ANS)   -->
+        <!-- ========================================================= -->
+        <section id="tab-ski" class="tab-panel hidden space-y-5">
+            
+            <!-- Sélecteur de durée (1 Jour / 6 Jours) -->
+            <div class="glass-card rounded-[1.75rem] p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-bold text-white text-base sm:text-lg">Forfaits Ski & Piétons (Hiver 2026–2027)</h2>
+                        <p class="text-xs text-slate-400">Tarifs indicatifs publics • Gratuit pour les moins de 5 ans !</p>
+                    </div>
+                    <div class="inline-flex p-1 rounded-xl bg-night-950 border border-white/15 self-start">
+                        <button id="btn-pass-1d" onclick="setPassDuration('1d')" class="px-4 py-1.5 rounded-lg text-xs font-extrabold bg-moon-400 text-night-950 transition shadow">1 Jour</button>
+                        <button id="btn-pass-6d" onclick="setPassDuration('6d')" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-300 transition">6 Jours (Semaine)</button>
+                    </div>
+                </div>
+
+                <!-- Tableau des tranches d'âge 3 à 70 ans -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="ski-prices-grid">
+                    <!-- Généré dynamiquement via JS -->
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-400/25 text-xs text-slate-200 flex items-start gap-2.5">
+                    <i class="fa-solid fa-id-card text-sky-400 mt-0.5 text-sm"></i>
+                    <p><strong>Bon à savoir :</strong> Présentez une pièce d'identité aux caisses pour bénéficier du <strong>forfait gratuit (3–4 ans)</strong> et du <strong>tarif Senior (65–70 ans)</strong>. Support mains-libres : +3 €.</p>
+                </div>
+            </div>
+
+            <!-- Comparatif des 3 domaines accessibles depuis le gîte -->
+            <div class="space-y-3">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 px-1">Domaines accessibles depuis Morzine</h3>
+
+                <!-- Domaine 1 : Morzine - Les Gets -->
+                <div class="glass-card rounded-2xl p-4 space-y-2 border-l-4 border-l-emerald-400">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-white text-sm">1. Morzine – Les Gets (120 km de pistes)</h4>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Idéal Famille</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Départ direct au centre du village par la télécabine du <strong>Pléney</strong> ou de <strong>Super Morzine</strong>. Pistes larges en forêt, espaces débutants (Espace des Pingouins / Grand Cry) parfaits pour les enfants dès 3 ans.
+                    </p>
+                </div>
+
+                <!-- Domaine 2 : Les Portes du Soleil -->
+                <div class="glass-card rounded-2xl p-4 space-y-2 border-l-4 border-l-sky-400">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-white text-sm">2. Les Portes du Soleil (600 km • France / Suisse)</h4>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">Grand Ski</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Relie 12 stations (Morzine, Avoriaz 1800, Les Gets, Châtel, Champéry…). Accès express à Avoriaz via la <strong>Ligne A jusqu'aux Prodains</strong> (téléphérique 3S en 4 min).
+                    </p>
+                </div>
+
+                <!-- Domaine 3 : Secteur Nyon & Piétons -->
+                <div class="glass-card rounded-2xl p-4 space-y-2 border-l-4 border-l-moon-400">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-white text-sm">3. Plateau de Nyon & Forfaits Piétons (3–70 ans)</h4>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-moon-400/20 text-moon-300 border border-moon-400/30">Non-skieurs</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Accès via la <strong>Ligne N (Téléphérique de Nyon)</strong>. Panorama à 360° au Pas de l'Aigle, restaurants d'altitude accessibles en télécabine sans skis (forfait piéton ~14–18 €/jour).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 4 : ACTIVITÉS HIVERNALES DE LA VALLÉE (3–70 ANS)   -->
+        <!-- ========================================================= -->
+        <section id="tab-activites" class="tab-panel hidden space-y-4">
+            
+            <div class="glass-card rounded-[1.75rem] p-5 space-y-3">
+                <div>
+                    <h2 class="font-bold text-white text-base sm:text-lg">Activités Hivernales pour Tous</h2>
+                    <p class="text-xs text-slate-400">Filtrez selon les âges de votre groupe (3 à 70 ans)</p>
+                </div>
+
+                <!-- Filtres par tranche d'âge -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="renderActivities('all')" class="act-filter active px-4 py-2 rounded-xl text-xs font-extrabold bg-moon-400 text-night-950 shrink-0 shadow">Tous (3–70 ans)</button>
+                    <button onclick="renderActivities('3-6')" class="act-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🧸 Tout-petits (3–6 ans)</button>
+                    <button onclick="renderActivities('7-14')" class="act-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🛷 Enfants & Ados</button>
+                    <button onclick="renderActivities('adultes')" class="act-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🏔️ Adultes</button>
+                    <button onclick="renderActivities('seniors')" class="act-filter px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">☕ Doux & Seniors</button>
+                </div>
+            </div>
+
+            <!-- Grille des activités -->
+            <div id="activities-container" class="space-y-3">
+                <!-- Généré dynamiquement via JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ONGLET 5 : COMMODITÉS & HORAIRES D'OUVERTURE              -->
+        <!-- ========================================================= -->
+        <section id="tab-commodites" class="tab-panel hidden space-y-4">
+            
+            <!-- Bandeau Numéros d'urgence (accès direct tactile) -->
+            <div class="glass-card rounded-[1.75rem] p-5 border border-rose-500/35 space-y-3">
+                <div class="flex items-center gap-2 text-rose-400 font-bold text-sm">
+                    <i class="fa-solid fa-kit-medical"></i>
+                    <span>Santé, Secours & Contacts Utiles</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                    <a href="tel:112" class="p-3 rounded-2xl bg-gradient-to-b from-rose-500/25 to-rose-950/40 border border-rose-500/35 text-center hover:brightness-110 active:scale-95 transition">
+                        <span class="block font-extrabold text-rose-300 text-base">112</span>
+                        <span class="text-slate-200 text-[11px]">Urgences Europe</span>
+                    </a>
+                    <a href="tel:15" class="p-3 rounded-2xl bg-gradient-to-b from-rose-500/25 to-rose-950/40 border border-rose-500/35 text-center hover:brightness-110 active:scale-95 transition">
+                        <span class="block font-extrabold text-rose-300 text-base">15</span>
+                        <span class="text-slate-200 text-[11px]">SAMU / Médecin</span>
+                    </a>
+                    <a href="tel:+33450747272" class="p-3 rounded-2xl bg-white/5 border border-white/15 text-center hover:bg-white/10 active:scale-95 transition">
+                        <span class="block font-extrabold text-moon-300 text-sm">Office Tourisme</span>
+                        <span class="text-slate-300 text-[11px]">04 50 74 72 72</span>
+                    </a>
+                    <a href="tel:+33450790916" class="p-3 rounded-2xl bg-white/5 border border-white/15 text-center hover:bg-white/10 active:scale-95 transition">
+                        <span class="block font-extrabold text-sky-300 text-sm">Objets Trouvés</span>
+                        <span class="text-slate-300 text-[11px]">Police Municipale</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filtre Commodités -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="renderAmenities('all')" class="com-filter active px-4 py-2 rounded-full text-xs font-extrabold bg-moon-400 text-night-950 shrink-0 shadow">Tout voir</button>
+                <button onclick="renderAmenities('courses')" class="com-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🛒 Courses & Boulangeries</button>
+                <button onclick="renderAmenities('sante')" class="com-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🏥 Santé & Pharmacies</button>
+                <button onclick="renderAmenities('services')" class="com-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 shrink-0 border border-white/10">🎿 Location Ski & Services</button>
+            </div>
+
+            <!-- Liste des commodités et horaires -->
+            <div id="amenities-container" class="space-y-3">
+                <!-- Généré dynamiquement via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         BARRE DE NAVIGATION INFÉRIEURE FIXE (ERGONOMIE IPHONE)
+         ===================================================================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 glass-nav pb-safe">
+        <div class="max-w-3xl mx-auto grid grid-cols-6 h-16 px-1 pt-1">
+            <button onclick="switchTab('accueil')" data-tab="accueil" class="nav-btn active flex flex-col items-center justify-center gap-1 rounded-2xl bg-moon-400/15 text-moon-300 transition">
+                <i class="fa-solid fa-house-chimney text-sm"></i>
+                <span class="text-[9px] sm:text-[10px] font-extrabold">Logement</span>
+            </button>
+            <button onclick="switchTab('repas')" data-tab="repas" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-utensils text-sm"></i>
+                <span class="text-[9px] sm:text-[10px] font-semibold">Repas</span>
+            </button>
+            <button onclick="switchTab('navettes')" data-tab="navettes" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-bus text-sm"></i>
+                <span class="text-[9px] sm:text-[10px] font-semibold">Navettes</span>
+            </button>
+            <button onclick="switchTab('ski')" data-tab="ski" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-person-skiing text-sm"></i>
+                <span class="text-[9px] sm:text-[10px] font-semibold">Ski/Tarifs</span>
+            </button>
+            <button onclick="switchTab('activites')" data-tab="activites" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-sleigh text-sm"></i>
+                <span class="text-[9px] sm:text-[10px] font-semibold">Activités</span>
+            </button>
+            <button onclick="switchTab('commodites')" data-tab="commodites" class="nav-btn flex flex-col items-center justify-center gap-1 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+                <i class="fa-solid fa-clock text-sm"></i>
+                <span class="text-[9px] sm:text-[10px] font-semibold">Horaires</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         MODALE PLEIN ÉCRAN POUR ZOOMER LA PHOTO LUNE OU LE PLAN DES NAVETTES
+         ===================================================================== -->
+    <div id="photo-modal" class="fixed inset-0 z-50 hidden bg-night-950/95 backdrop-blur-xl flex flex-col">
+        <div class="flex items-center justify-between p-4 border-b border-white/10">
+            <h3 id="modal-title" class="font-bold text-white text-sm sm:text-base">Aperçu</h3>
+            <button onclick="closePhotoModal()" class="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 active:scale-95 transition" aria-label="Fermer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div id="modal-body" class="flex-1 overflow-auto p-3 flex items-center justify-center">
+            <img id="modal-image" src="" alt="Aperçu agrandi" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+        </div>
+        <div id="modal-caption" class="p-3 text-center text-xs text-slate-300 bg-night-900/90 border-t border-white/10">
+            Pincez avec deux doigts pour zoomer sur les détails.
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. GÉNÉRATION DYNAMIQUE DE L'ICÔNE PWA / APPLE-TOUCH-ICON & FAVICON
+           ===================================================================== */
+        function generateAppIconFromMoonPhoto() {
+            const sourceImg = document.getElementById('header-moon-img');
+            const img = new Image();
+            img.src = sourceImg ? sourceImg.src : "WhatsApp Image 2026-12-10 at 21.56.09.jpeg";
+            img.onload = function() {
+                try {
+                    const canvas = document.getElementById('icon-canvas');
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+                    const size = canvas.width;
+
+                    // Fond nuit alpine
+                    ctx.clearRect(0, 0, size, size);
+                    ctx.fillStyle = '#050914';
+                    ctx.fillRect(0, 0, size, size);
+
+                    // Découpe circulaire de la photo au centre
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(size / 2, size / 2, size * 0.44, 0, Math.PI * 2);
+                    ctx.clip();
+
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+                    ctx.drawImage(img, sx, sy, minDim, minDim, size * 0.06, size * 0.06, size * 0.88, size * 0.88);
+                    ctx.restore();
+
+                    // Bordure dorée lumineuse autour de l'icône
+                    ctx.beginPath();
+                    ctx.arc(size / 2, size / 2, size * 0.44, 0, Math.PI * 2);
+                    ctx.lineWidth = 8;
+                    ctx.strokeStyle = '#FDE047';
+                    ctx.stroke();
+
+                    // Ruban / badge "Morzine 2026" en bas de l'icône d'application
+                    const badgeW = 196;
+                    const badgeH = 38;
+                    const badgeX = (size - badgeW) / 2;
+                    const badgeY = size - 54;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 19);
+                    ctx.fillStyle = '#FACC15';
+                    ctx.fill();
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#050914';
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#050914';
+                    ctx.font = '800 18px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('MORZINE 2026', size / 2, badgeY + badgeH / 2 + 1);
+                    ctx.restore();
+
+                    const dataUrl = canvas.toDataURL('image/png');
+                    document.getElementById('dynamic-favicon').href = dataUrl;
+                    document.getElementById('dynamic-apple-icon').href = dataUrl;
+                } catch (e) {
+                    console.warn("Utilisation directe de la photo pour l'icône", e);
+                }
+            };
+        }
+
+        /* =====================================================================
+           2. FLOCONS DE NEIGE SUBTILS EN ARRIÈRE-PLAN
+           ===================================================================== */
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            const flakes = ['❄', '❅', '✦', '•'];
+            for (let i = 0; i < 24; i++) {
+                const span = document.createElement('span');
+                span.className = 'snowflake';
+                span.textContent = flakes[i % flakes.length];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                span.style.animationDuration = (Math.random() * 10 + 11) + 's';
+                span.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(span);
+            }
+        }
+
+        /* =====================================================================
+           3. COMPTE À REBOURS DYNAMIQUE DU SÉJOUR (19–26 DÉCEMBRE 2026)
+           ===================================================================== */
+        function updateStayCountdown() {
+            const now = new Date();
+            const start = new Date('2026-12-19T00:00:00');
+            const end = new Date('2026-12-26T23:59:59');
+            const valEl = document.getElementById('countdown-value');
+            const subEl = document.getElementById('countdown-sub');
+
+            if (now < start) {
+                const diffDays = Math.ceil((start - now) / (1000 * 60 * 60 * 24));
+                valEl.textContent = `J-${diffDays}`;
+                subEl.textContent = diffDays <= 4 ? "Départ imminent ! ❄️" : "Bientôt la neige 🎿";
+            } else if (now >= start && now <= end) {
+                const dayNum = Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1;
+                valEl.textContent = `Jour ${dayNum}/8`;
+                subEl.textContent = "Bonnes vacances ! 🎄";
+            } else {
+                valEl.textContent = "19–26 Déc.";
+                subEl.textContent = "Souvenirs magiques ✨";
+            }
+        }
+
+        /* =====================================================================
+           3B. CHECKLIST INTERACTIVE DU GÎTE (SAUVEGARDÉE SUR L'APPAREIL)
+           ===================================================================== */
+        const defaultChecklist = [
+            { id: 'chk-1', label: 'Bon de réservation Gîtes.fr + Pièces d’identité (gratuité -5 ans)' },
+            { id: 'chk-2', label: 'Jeux de société (Skyjo, 5 Rois, Enquêtes, Puissance 4) & jouets petits' },
+            { id: 'chk-3', label: 'Maillots de bain (Espace Aquatique / Sauna / Aquariaz)' },
+            { id: 'chk-4', label: 'Vérifier auprès du proprio : cafetière filtre, réhausseurs, appareil raclette & luges' }
+        ];
+
+        function renderGiteChecklist() {
+            const container = document.getElementById('gite-checklist');
+            if (!container) return;
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem('morzine_gite_checklist') || '{}');
+            } catch (e) {}
+
+            container.innerHTML = defaultChecklist.map(item => {
+                const checked = !!saved[item.id];
+                return `
+                    <button type="button" onclick="toggleChecklistItem('${item.id}')" class="p-3 rounded-xl border text-left flex items-start gap-2.5 transition ${checked ? 'bg-emerald-950/60 border-emerald-400/40 text-emerald-100' : 'bg-night-950/70 border-white/10 text-slate-200 hover:border-moon-400/40'}">
+                        <i class="fa-solid ${checked ? 'fa-square-check text-emerald-400' : 'fa-square text-slate-500'} mt-0.5 text-sm shrink-0"></i>
+                        <span class="${checked ? 'line-through opacity-75' : ''} leading-snug">${item.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleChecklistItem(id) {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem('morzine_gite_checklist') || '{}');
+            } catch (e) {}
+            saved[id] = !saved[id];
+            try {
+                localStorage.setItem('morzine_gite_checklist', JSON.stringify(saved));
+            } catch (e) {}
+            renderGiteChecklist();
+        }
+
+        /* =====================================================================
+           3C. ORGANISATION DES REPAS, RESPONSABLES & SUGGESTIONS (CHAT WHATSAPP)
+           ===================================================================== */
+        const mealOwnersData = [
+            {
+                person: "Bruno (Papy & Mamy)",
+                role: "Dîners Festifs & Terroir",
+                cat: "diners",
+                badgeBg: "bg-gradient-to-r from-rose-500 to-amber-600 text-white",
+                icon: "fa-crown",
+                items: [
+                    "<strong>Noël (24/12 soir) :</strong> Canettes aux châtaignes ×2 (déjà commandées)",
+                    "<strong>Noël (25/12 midi) :</strong> Escargots de Seynodterroir (achat fait) & Foie gras entier mi-cuit",
+                    "<strong>Plats viande :</strong> Épaule d'agneau + Rôti de porc dans l'échine aux pruneaux",
+                    "<strong>Convivial & Légumes :</strong> Raclette (achetée sur place) • Chou chinois poulet gingembre • Haricots verts & petits pois surgelés (à cuire vendredi)",
+                    "<strong>Cave :</strong> Pétillants, Vin Rouge & Vin Blanc"
+                ]
+            },
+            {
+                person: "Marie-Charlotte",
+                role: "Plats Conviviaux & Aide Fêtes",
+                cat: "diners",
+                badgeBg: "bg-gradient-to-r from-emerald-500 to-teal-600 text-white",
+                icon: "fa-fire-burner",
+                items: [
+                    "<strong>Mont d'Or chaud :</strong> Mont d'Or + charcuterie + salade",
+                    "<strong>Sauté de porc :</strong> Sauté de porc au curry coco avec du riz",
+                    "<strong>Quiche maison :</strong> Quiche lardon / saumon / poireaux (avec moule à tarte apporté) + salade",
+                    "<strong>Soupe réconfort :</strong> Soupe préparée vendredi/samedi pour les premiers jours",
+                    "<strong>Aide Noël & Goûter :</strong> Toasts, surveillance escargots, déco de table, yaourts & goûter crêpes (si appareil sur place)"
+                ]
+            },
+            {
+                person: "Yannick & Alizé",
+                role: "Plats Familiaux Généreux",
+                cat: "diners",
+                badgeBg: "bg-gradient-to-r from-sky-500 to-indigo-600 text-white",
+                icon: "fa-plate-wheat",
+                items: [
+                    "<strong>Poulets rôtis :</strong> 3 poulets entiers Label Rouge + légumes d'accompagnement + riz",
+                    "<strong>Plat familial :</strong> De quoi préparer de grandes lasagnes maison dans la semaine"
+                ]
+            },
+            {
+                person: "Thomas (& Julie)",
+                role: "Petits-Déjeuners & Granola Maison",
+                cat: "matin_midi",
+                badgeBg: "bg-gradient-to-r from-amber-400 to-orange-500 text-night-950",
+                icon: "fa-mug-hot",
+                items: [
+                    "<strong>Organisation Petits-Déjeuners :</strong> Gestion complète des matins pour toute la tribu",
+                    "<strong>Spécialité maison :</strong> Granola maison apporté (flocons d'avoine, amandes, cacahuètes, tournesol, pignons, chocolat noir)",
+                    "<strong>Envies famille recensées :</strong> Café, thé, chocolat en poudre/Milka, lait, baguette, brioche aux pépites / parisienne, pains au lait, beurre, confiture fraise, miel, sirop d'érable, Nutella, crème de marron, œufs, skyr coco/vanille, fromage blanc 0%, Cookie Crisp, muesli chocolat, jus de pomme & bananes"
+                ]
+            },
+            {
+                person: "Déjeuners du Midi (Autonomie / Pistes)",
+                role: "Flexible selon météo & cours ski",
+                cat: "matin_midi",
+                badgeBg: "bg-gradient-to-r from-cyan-500 to-blue-600 text-white",
+                icon: "fa-sun",
+                items: [
+                    "<strong>Organisation souple :</strong> Pique-nique au soleil sur les pistes ou retour au gîte selon la météo et les cours ESF de Samuel & Alix au Pléney",
+                    "<strong>Idées pique-nique :</strong> Sandwichs (option Crozisandwich !), restes de quiche / soupe / poulet froid, et le fameux <em>tacos Kiri jambon</em> (spécialité de Yaya)"
+                ]
+            },
+            {
+                person: "Boissons & Douceurs",
+                role: "Apéros, Softs & Desserts",
+                cat: "boissons",
+                badgeBg: "bg-gradient-to-r from-purple-500 to-pink-600 text-white",
+                icon: "fa-wine-bottle",
+                items: [
+                    "<strong>Marie-Charlotte :</strong> 2 bouteilles de blanc, 2 de rouge, bières sans alcool, pack de 4 bouteilles de Coca, yaourts",
+                    "<strong>Bruno :</strong> Pétillants de Noël, vin rouge & vin blanc",
+                    "<strong>Dessert signature proposé :</strong> Coupe fromage blanc (125g) + 1/2 poire en dés + Kellogg's Extra granola chocolat noir/noisettes + crème de marrons Faugier"
+                ]
+            }
+        ];
+
+        const defaultMealSuggestions = [
+            { id: 'sug-1', title: "Dessert Poire / Fromage blanc / Granola choc-noisettes / Crème de marrons Faugier", owner: "Idée Bruno", status: "À tester" },
+            { id: 'sug-2', title: "Pâtes en billes, truite ou saumon fumé, crème fraîche & ratatouille (recette Marylène)", owner: "Idée Bruno", status: "En réserve" },
+            { id: 'sug-3', title: "Salade d'endives aux noix et bleu", owner: "Idée Bruno", status: "Accompagnement" },
+            { id: 'sug-4', title: "Goûter crêpes (vérifier si appareil à crêpes multiples sur place)", owner: "Marie-Charlotte", status: "Option goûter" },
+            { id: 'sug-5', title: "Tacos Kiri jambon (spécialité de Yaya) & Crozisandwich sur les pistes", owner: "Thomas / MC", status: "Midi / Pistes" }
+        ];
+
+        function renderMealOwners(filter) {
+            document.querySelectorAll('.meal-filter').forEach(btn => {
+                btn.classList.remove('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+                btn.classList.add('bg-white/10', 'text-slate-200', 'font-semibold');
+            });
+            const activeBtn = Array.from(document.querySelectorAll('.meal-filter')).find(b => b.getAttribute('onclick').includes(`'${filter}'`));
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white/10', 'text-slate-200', 'font-semibold');
+                activeBtn.classList.add('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+            }
+
+            const container = document.getElementById('meal-owners-container');
+            if (!container) return;
+            const filtered = filter === 'all' ? mealOwnersData : mealOwnersData.filter(m => m.cat === filter);
+
+            container.innerHTML = filtered.map(group => `
+                <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-xl text-xs font-extrabold shadow-sm flex items-center gap-1.5 ${group.badgeBg}">
+                                <i class="fa-solid ${group.icon}"></i> ${group.person}
+                            </span>
+                        </div>
+                        <span class="text-[11px] font-bold text-moon-300 bg-moon-400/10 px-2.5 py-0.5 rounded-full border border-moon-400/25">
+                            ${group.role}
+                        </span>
+                    </div>
+                    <ul class="text-xs text-slate-200 space-y-1.5 leading-relaxed">
+                        ${group.items.map(it => `<li class="flex items-start gap-2"><span class="text-moon-300 mt-0.5">•</span><span>${it}</span></li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        function getStoredMealSuggestions() {
+            try {
+                const custom = JSON.parse(localStorage.getItem('morzine_custom_meals') || '[]');
+                const validated = JSON.parse(localStorage.getItem('morzine_validated_meals') || '{}');
+                return { custom, validated };
+            } catch (e) {
+                return { custom: [], validated: {} };
+            }
+        }
+
+        function renderMealSuggestions() {
+            const listEl = document.getElementById('meal-suggestions-list');
+            if (!listEl) return;
+            const { custom, validated } = getStoredMealSuggestions();
+            const allItems = [...defaultMealSuggestions, ...custom];
+
+            listEl.innerHTML = allItems.map(item => {
+                const isDone = !!validated[item.id];
+                return `
+                    <button onclick="toggleMealSuggestion('${item.id}')" class="w-full p-3 rounded-xl border text-left flex items-start justify-between gap-3 transition ${isDone ? 'bg-emerald-950/60 border-emerald-400/40 text-emerald-100' : 'bg-night-950/70 border-white/10 text-slate-200 hover:border-moon-400/40'}">
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid ${isDone ? 'fa-circle-check text-emerald-400' : 'fa-circle-plus text-moon-300'} mt-0.5 text-sm"></i>
+                            <span class="text-xs leading-snug">${item.title}</span>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${isDone ? 'bg-emerald-500/25 text-emerald-300' : 'bg-white/10 text-slate-300'}">
+                            ${isDone ? 'Validé ✓' : (item.owner || 'Idée')}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleMealSuggestion(id) {
+            const { custom, validated } = getStoredMealSuggestions();
+            validated[id] = !validated[id];
+            try {
+                localStorage.setItem('morzine_validated_meals', JSON.stringify(validated));
+            } catch (e) {}
+            renderMealSuggestions();
+        }
+
+        function addMealSuggestion(e) {
+            e.preventDefault();
+            const titleInput = document.getElementById('new-meal-title');
+            const ownerInput = document.getElementById('new-meal-owner');
+            const title = titleInput.value.trim();
+            const owner = ownerInput.value.trim() || 'Famille';
+            if (!title) return;
+
+            const { custom } = getStoredMealSuggestions();
+            custom.push({
+                id: 'custom-' + Date.now(),
+                title: title,
+                owner: owner,
+                status: 'Ajouté'
+            });
+            try {
+                localStorage.setItem('morzine_custom_meals', JSON.stringify(custom));
+            } catch (e) {}
+            titleInput.value = '';
+            ownerInput.value = '';
+            renderMealSuggestions();
+        }
+
+        /* =====================================================================
+           4. DONNÉES & RENDU DES NAVETTES GRATUITES (PLAN OFFICIEL)
+           ===================================================================== */
+        const busLinesData = [
+            {
+                code: "LIGNE A",
+                badgeBg: "bg-gradient-to-r from-emerald-500 to-teal-600 text-white",
+                type: "ski",
+                route: "1-Le Pléney ⇄ 16-Les Prodains (Express Avoriaz)",
+                freq: "Toutes les 10 à 15 min (08h00 – 20h45)",
+                stops: "Office de Tourisme • Mairie • Pont des Meuniers • Les Prodains (Téléphérique 3S Avoriaz)",
+                tip: "Ligne principale pour rejoindre le domaine d'Avoriaz 1800 sans prendre la voiture."
+            },
+            {
+                code: "LIGNE U",
+                badgeBg: "bg-gradient-to-r from-blue-500 to-indigo-600 text-white",
+                type: "village",
+                route: "1-Le Pléney ⇄ 22-Le Pied de la Plagne (Montriond)",
+                freq: "Toutes les 20 à 30 min (07h30 – 20h25)",
+                stops: "Rd-Pt Passerelle • Maison Médicale • Morzine 1000 • Le Nantégué (Parking Gratuit) • Pied de la Plagne",
+                tip: "Dessert la Maison Médicale et le grand parking gratuit du Nantégué."
+            },
+            {
+                code: "LIGNE N",
+                badgeBg: "bg-gradient-to-r from-rose-500 to-red-600 text-white",
+                type: "ski",
+                route: "1-Le Pléney ⇄ 44-Téléphérique de Nyon",
+                freq: "Toutes les 30 min (08h30 – 17h55)",
+                stops: "Office de Tourisme • Mairie • Rd-Pt Mouille au Clerc • Téléphérique de Nyon",
+                tip: "Accès direct au secteur de Nyon, au Pas de l'Aigle et aux restaurants d'altitude piétons."
+            },
+            {
+                code: "PETIT TRAIN",
+                badgeBg: "bg-gradient-to-r from-pink-500 to-rose-600 text-white",
+                type: "ski",
+                route: "1-Le Pléney ⇄ 68-Super Morzine",
+                freq: "Service continu (08h30 – 17h50)",
+                stops: "Liaison directe entre le front de neige du Pléney et la télécabine de Super Morzine",
+                tip: "Adoré par les enfants de 3 à 12 ans et très pratique pour changer de versant sans marcher !"
+            },
+            {
+                code: "LIGNE D",
+                badgeBg: "bg-gradient-to-r from-purple-500 to-violet-600 text-white",
+                type: "village",
+                route: "1-Le Pléney ⇄ 39-Les Udrezants",
+                freq: "Toutes les 30 min (08h00 – 19h55)",
+                stops: "École • Mas Metout • Seraussaix • Les Udrezants • Pont des Meuniers • Caserne Pompiers",
+                tip: "Boucle pratique desservant les chalets des hauteurs."
+            },
+            {
+                code: "LIGNE E",
+                badgeBg: "bg-gradient-to-r from-indigo-600 to-blue-800 text-white",
+                type: "village",
+                route: "1-Le Pléney ⇄ 55-Erigné (Vallée de la Manche)",
+                freq: "Toutes les 30 min (08h00 – 18h35)",
+                stops: "Mairie • Téléphérique de Nyon • La Marmotte • Les Allamands • Erigné",
+                tip: "Idéal pour rejoindre les départs de balades en raquettes et ski de fond de la Vallée de la Manche."
+            },
+            {
+                code: "LIGNE C",
+                badgeBg: "bg-gradient-to-r from-cyan-500 to-sky-600 text-white",
+                type: "village",
+                route: "60-Croix du Haut ⇄ 67-Le Rocher",
+                freq: "Toutes les 40 min (08h00 – 18h35)",
+                stops: "Bois de la Croix • Pied de la Croix • Pont des Meuniers • Rd-Pt Coutettaz • Les Nants • Le Rocher",
+                tip: "Relie les quartiers sud et est sans passer par la rue principale."
+            },
+            {
+                code: "LIGNE M",
+                badgeBg: "bg-gradient-to-r from-amber-500 to-orange-600 text-white",
+                type: "ski",
+                route: "Montriond ⇄ 44-Téléphérique de Nyon",
+                freq: "Liaison inter-villages (correspondance Balad'Aulps)",
+                stops: "Relie le village de Montriond au centre de Morzine et au téléphérique de Nyon",
+                tip: "Pratique pour aller au lac de Montriond en hiver."
+            }
+        ];
+
+        function renderBusLines(filter) {
+            document.querySelectorAll('.bus-filter').forEach(btn => {
+                btn.classList.remove('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+                btn.classList.add('bg-white/10', 'text-slate-200', 'font-semibold');
+            });
+            const activeBtn = Array.from(document.querySelectorAll('.bus-filter')).find(b => b.getAttribute('onclick').includes(`'${filter}'`));
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white/10', 'text-slate-200', 'font-semibold');
+                activeBtn.classList.add('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+            }
+
+            const container = document.getElementById('bus-lines-container');
+            const filtered = filter === 'all' ? busLinesData : busLinesData.filter(l => l.type === filter);
+
+            container.innerHTML = filtered.map(line => `
+                <div class="glass-card rounded-2xl p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-lg text-xs font-extrabold tracking-wide shadow-sm ${line.badgeBg}">
+                            ${line.code}
+                        </span>
+                        <span class="text-xs font-bold text-moon-300">
+                            <i class="fa-regular fa-clock mr-1"></i>${line.freq}
+                        </span>
+                    </div>
+                    <p class="font-bold text-white text-sm sm:text-base">${line.route}</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-slate-100">Arrêts :</strong> ${line.stops}
+                    </p>
+                    <p class="text-[11px] text-emerald-300 bg-emerald-500/10 px-3 py-2 rounded-xl border border-emerald-500/20">
+                        <i class="fa-solid fa-lightbulb mr-1.5"></i>${line.tip}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        /* =====================================================================
+           5. DONNÉES & RENDU DES TARIFS FORFAITS (3 À 70 ANS)
+           ===================================================================== */
+        const skiPassData = {
+            '1d': [
+                { age: "3 – 4 ans", badge: "Tout-petits", ml: "GRATUIT", pds: "GRATUIT", note: "Sur présentation d'un justificatif d'âge en caisse" },
+                { age: "5 – 15 ans", badge: "Enfant", ml: "~41 €", pds: "~51 €", note: "Tarif réduit jeune skieur" },
+                { age: "16 – 64 ans", badge: "Adulte / Jeune", ml: "~54 €", pds: "~68 €", note: "Tarif jeune 16–25 ans légèrement réduit (~49 € / ~61 €)" },
+                { age: "65 – 70 ans", badge: "Senior", ml: "~49 €", pds: "~61 €", note: "Tarif préférentiel Senior (gratuit dès 75 ans)" }
+            ],
+            '6d': [
+                { age: "3 – 4 ans", badge: "Tout-petits", ml: "GRATUIT", pds: "GRATUIT", note: "Accès illimité aux remontées avec un adulte" },
+                { age: "5 – 15 ans", badge: "Enfant", ml: "~206 €", pds: "~259 €", note: "Idéal semaine complète de cours ESF" },
+                { age: "16 – 64 ans", badge: "Adulte / Jeune", ml: "~272 €", pds: "~342 €", note: "Tarif jeune 16–25 ans (~245 € / ~308 €)" },
+                { age: "65 – 70 ans", badge: "Senior", ml: "~245 €", pds: "~308 €", note: "Réduction Senior d'environ 10 %" }
+            ]
+        };
+
+        function setPassDuration(duration) {
+            const btn1 = document.getElementById('btn-pass-1d');
+            const btn6 = document.getElementById('btn-pass-6d');
+            if (duration === '1d') {
+                btn1.className = "px-4 py-1.5 rounded-lg text-xs font-extrabold bg-moon-400 text-night-950 transition shadow";
+                btn6.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-300 transition";
+            } else {
+                btn6.className = "px-4 py-1.5 rounded-lg text-xs font-extrabold bg-moon-400 text-night-950 transition shadow";
+                btn1.className = "px-4 py-1.5 rounded-lg text-xs font-bold text-slate-300 transition";
+            }
+
+            const grid = document.getElementById('ski-prices-grid');
+            grid.innerHTML = skiPassData[duration].map(row => `
+                <div class="p-4 rounded-2xl bg-night-950/75 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-white text-sm sm:text-base">${row.age}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-moon-400/15 text-moon-300 border border-moon-400/25">${row.badge}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/25">
+                            <span class="block text-[10px] text-emerald-300 font-bold">Morzine–Les Gets</span>
+                            <span class="font-extrabold text-white text-sm sm:text-base">${row.ml}</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/25">
+                            <span class="block text-[10px] text-sky-300 font-bold">Portes du Soleil</span>
+                            <span class="font-extrabold text-white text-sm sm:text-base">${row.pds}</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400">${row.note}</p>
+                </div>
+            `).join('');
+        }
+
+        /* =====================================================================
+           6. DONNÉES & RENDU DES ACTIVITÉS HIVERNALES (3 À 70 ANS)
+           ===================================================================== */
+        const activitiesData = [
+            {
+                title: "Village Enchanté du Père Noël & Parades",
+                category: "Magie de Noël",
+                icon: "fa-sleigh",
+                iconBg: "bg-gradient-to-br from-rose-500/30 to-pink-600/10 border border-rose-400/30 text-rose-300",
+                ages: ["3-6", "7-14", "adultes", "seniors"],
+                ageLabel: "3 à 70 ans • Tout public",
+                desc: "Au cœur de Morzine (19–26 déc.) : spectacles de rue, contes de Noël, ateliers créatifs pour les enfants, vin chaud/chocolat chaud et descente aux flambeaux ESF."
+            },
+            {
+                title: "Pistes de Luge Sécurisées (Pléney & Crusaz)",
+                category: "Glisse en famille",
+                icon: "fa-snowflake",
+                iconBg: "bg-gradient-to-br from-sky-500/30 to-blue-600/10 border border-sky-400/30 text-sky-300",
+                ages: ["3-6", "7-14"],
+                ageLabel: "Dès 3 ans (espace dédié)",
+                desc: "Espace luge réservé aux tout-petits (3–6 ans) au pied du Pléney et piste plus pentue pour les plus grands. Casque fortement conseillé."
+            },
+            {
+                title: "Balade en Calèche dans le Village Illuminé",
+                category: "Découverte douce",
+                icon: "fa-horse",
+                iconBg: "bg-gradient-to-br from-amber-500/30 to-yellow-600/10 border border-amber-400/30 text-amber-300",
+                ages: ["3-6", "7-14", "adultes", "seniors"],
+                ageLabel: "3 à 70 ans • Sans effort",
+                desc: "Départ près de l'Office de Tourisme. Tour commenté au rythme des chevaux sous les guirlandes de Noël, emmitouflés sous des plaids."
+            },
+            {
+                title: "Espace Aquatique de Morzine & Aquariaz (Avoriaz)",
+                category: "Détente & Jeux d'eau",
+                icon: "fa-water-ladder",
+                iconBg: "bg-gradient-to-br from-cyan-500/30 to-teal-600/10 border border-cyan-400/30 text-cyan-300",
+                ages: ["3-6", "7-14", "adultes", "seniors"],
+                ageLabel: "3 à 70 ans",
+                desc: "Bassins chauffés à 29°C, pataugeoire ludique pour les 3 ans, espace bien-être (sauna/hammam) pour adultes & seniors, ou lagon tropical Aquariaz à Avoriaz."
+            },
+            {
+                title: "Chiens de Traîneau (Avoriaz / Vallée de la Manche)",
+                category: "Aventure Polaire",
+                icon: "fa-dog",
+                iconBg: "bg-gradient-to-br from-indigo-500/30 to-purple-600/10 border border-indigo-400/30 text-indigo-300",
+                ages: ["3-6", "7-14", "adultes", "seniors"],
+                ageLabel: "Baptême assis dès 3 ans",
+                desc: "Baptême confortablement installé dans le traîneau conduit par un musher à travers les sapins enneigés. Réservation indispensable à l'avance !"
+            },
+            {
+                title: "Patinoire Couverte & Matchs des Pingouins de Morzine",
+                category: "Glace & Spectacle",
+                icon: "fa-icicles",
+                iconBg: "bg-gradient-to-br from-blue-500/30 to-sky-600/10 border border-blue-400/30 text-blue-300",
+                ages: ["3-6", "7-14", "adultes", "seniors"],
+                ageLabel: "Patinage dès 3 ans (patinettes)",
+                desc: "Location de patinettes double-lame et luges-pousseurs pour les petits. En soirée, assistez à un match de hockey sur glace avec ambiance garantie !"
+            },
+            {
+                title: "Balades en Raquettes & Marcher sur la Neige",
+                category: "Nature & Panorama",
+                icon: "fa-person-hiking",
+                iconBg: "bg-gradient-to-br from-emerald-500/30 to-green-600/10 border border-emerald-400/30 text-emerald-300",
+                ages: ["7-14", "adultes", "seniors"],
+                ageLabel: "7 à 70 ans (parcours faciles)",
+                desc: "Sentiers damés accessibles à pied ou en raquettes dans la Vallée de la Manche (Ligne E) ou autour du lac de Montriond."
+            },
+            {
+                title: "Parapente à Ski & Motoneige en Soirée",
+                category: "Sensations Fortes",
+                icon: "fa-parachute-box",
+                iconBg: "bg-gradient-to-br from-purple-500/30 to-fuchsia-600/10 border border-purple-400/30 text-purple-300",
+                ages: ["7-14", "adultes"],
+                ageLabel: "Enfants dès 6–7 ans / Adultes",
+                desc: "Baptême de parapente biplace au-dessus de la vallée enneigée ou randonnée en motoneige après la fermeture des pistes."
+            }
+        ];
+
+        function renderActivities(ageGroup) {
+            document.querySelectorAll('.act-filter').forEach(btn => {
+                btn.classList.remove('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+                btn.classList.add('bg-white/10', 'text-slate-200', 'font-semibold');
+            });
+            const activeBtn = Array.from(document.querySelectorAll('.act-filter')).find(b => b.getAttribute('onclick').includes(`'${ageGroup}'`));
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white/10', 'text-slate-200', 'font-semibold');
+                activeBtn.classList.add('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+            }
+
+            const container = document.getElementById('activities-container');
+            const filtered = ageGroup === 'all' ? activitiesData : activitiesData.filter(a => a.ages.includes(ageGroup));
+
+            container.innerHTML = filtered.map(act => `
+                <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl ${act.iconBg} flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid ${act.icon} text-lg"></i>
+                    </div>
+                    <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-moon-300">${act.category}</span>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/10">${act.ageLabel}</span>
+                        </div>
+                        <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${act.title}</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">${act.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* =====================================================================
+           7. DONNÉES & RENDU DES COMMODITÉS ET HORAIRES D'OUVERTURE
+           ===================================================================== */
+        const amenitiesData = [
+            {
+                name: "Supermarché Carrefour Market Morzine",
+                cat: "courses",
+                icon: "fa-cart-shopping",
+                color: "text-emerald-400",
+                hours: "Lun–Sam : 08h00 – 20h00 • Dim : 08h30 – 19h30",
+                details: "Route de la Plagne (Ligne U). Grand choix, produits savoyards, parking couvert. Horaires adaptés les 24 et 25 déc. (fermeture anticipée vers 18h le 24)."
+            },
+            {
+                name: "Supérettes Centre-Ville (Spar / Casino Shop)",
+                cat: "courses",
+                icon: "fa-basket-shopping",
+                color: "text-emerald-400",
+                hours: "Tous les jours : 07h30 – 20h00",
+                details: "Rue du Bourg & Place de l'Office de Tourisme. Idéal à pied pour le dépannage quotidien."
+            },
+            {
+                name: "Boulangeries & Pâtisseries (Le Bourg)",
+                cat: "courses",
+                icon: "fa-bread-slice",
+                color: "text-amber-300",
+                hours: "Tous les jours : 06h30 – 19h30",
+                details: "Pain frais, viennoiseries dès 6h30 avant le ski et bûches de Noël (pensez à commander votre bûche avant le 22 décembre !)."
+            },
+            {
+                name: "Marché Hebdomadaire de Morzine",
+                cat: "courses",
+                icon: "fa-store",
+                color: "text-amber-300",
+                hours: "Mercredi matin (23 déc.) : 08h00 – 12h30",
+                details: "Place de la Poste. Fromages d'alpage (Abondance, Reblochon, Tomme), charcuterie artisanale et spécialités locales."
+            },
+            {
+                name: "Pharmacies du Centre (Pharmacie du Bourg / des Alpes)",
+                cat: "sante",
+                icon: "fa-prescription-bottle-medical",
+                color: "text-rose-400",
+                hours: "Lun–Sam : 08h30 – 12h30 & 14h00 – 19h30",
+                details: "Centre du village. Pharmacie de garde affichée sur la vitrine et disponible via le 3237 les dimanches et le 25 décembre."
+            },
+            {
+                name: "Maison Médicale de Morzine (Cabinet Médecins)",
+                cat: "sante",
+                icon: "fa-user-doctor",
+                color: "text-rose-400",
+                hours: "Tous les jours en saison : 09h00 – 19h00",
+                details: "Arrêt Ligne U « 27-Maison Médicale ». Médecine générale et traumatologie du ski (radiologie sur place). Appelez avant de vous déplacer."
+            },
+            {
+                name: "Magasins de Location Ski & Consignes (Pléney / Super Morzine)",
+                cat: "services",
+                icon: "fa-person-skiing",
+                color: "text-sky-400",
+                hours: "Tous les jours : 08h00 – 19h30",
+                details: "Skiset, Intersport, Sport 2000 au pied des télécabines. Astuce : louez des casiers chauffants au pied du Pléney pour éviter de porter les skis des enfants et seniors !"
+            },
+            {
+                name: "Office de Tourisme de Morzine",
+                cat: "services",
+                icon: "fa-circle-info",
+                color: "text-moon-300",
+                hours: "Tous les jours : 08h30 – 19h00",
+                details: "Arrêt « 3-Office de Tourisme » (toutes lignes). Programme détaillé des animations de Noël, plans des pistes et météo avalanche."
+            }
+        ];
+
+        function renderAmenities(cat) {
+            document.querySelectorAll('.com-filter').forEach(btn => {
+                btn.classList.remove('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+                btn.classList.add('bg-white/10', 'text-slate-200', 'font-semibold');
+            });
+            const activeBtn = Array.from(document.querySelectorAll('.com-filter')).find(b => b.getAttribute('onclick').includes(`'${cat}'`));
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white/10', 'text-slate-200', 'font-semibold');
+                activeBtn.classList.add('bg-moon-400', 'text-night-950', 'font-extrabold', 'shadow');
+            }
+
+            const container = document.getElementById('amenities-container');
+            const filtered = cat === 'all' ? amenitiesData : amenitiesData.filter(item => item.cat === cat);
+
+            container.innerHTML = filtered.map(item => `
+                <div class="glass-card rounded-2xl p-4 space-y-2">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid ${item.icon} ${item.color} text-base mt-1"></i>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-white text-sm sm:text-base">${item.name}</h3>
+                            <p class="text-xs font-bold text-moon-300 mt-0.5">
+                                <i class="fa-regular fa-clock mr-1"></i>${item.hours}
+                            </p>
+                            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${item.details}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* =====================================================================
+           8. NAVIGATION PAR ONGLETS, MODALE PLEIN ÉCRAN & AIDE IPHONE
+           ===================================================================== */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-moon-300', 'bg-moon-400/15');
+                btn.classList.add('text-slate-400');
+                btn.querySelector('span').classList.remove('font-extrabold');
+                btn.querySelector('span').classList.add('font-semibold');
+            });
+
+            const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'text-moon-300', 'bg-moon-400/15');
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.querySelector('span').classList.add('font-extrabold');
+                activeBtn.querySelector('span').classList.remove('font-semibold');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openInstallHelp() {
+            const modal = document.getElementById('photo-modal');
+            const body = document.getElementById('modal-body');
+            const title = document.getElementById('modal-title');
+            const caption = document.getElementById('modal-caption');
+
+            title.textContent = "Ajouter sur l'écran d'accueil iPhone";
+            const moonSrc = document.getElementById('header-moon-img').src;
+            const iconCanvas = document.getElementById('icon-canvas');
+            const generatedIconSrc = (iconCanvas && iconCanvas.toDataURL) ? iconCanvas.toDataURL('image/png') : moonSrc;
+            body.innerHTML = `
+                <div class="glass-card-gold rounded-3xl p-6 max-w-md w-full text-center space-y-4">
+                    <img src="${generatedIconSrc}" alt="Icône Morzine 2026" class="w-24 h-24 rounded-full object-cover mx-auto border-2 border-moon-300 shadow-moon-glow">
+                    <h4 class="font-festive text-xl font-bold text-white">Icône Morzine 2026</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        Pour installer ce carnet de vacances avec votre photo et l'icône <strong>Morzine 2026</strong> sur l'écran d'accueil de votre iPhone :
+                    </p>
+                    <ol class="text-left text-xs text-slate-200 space-y-2.5 bg-night-950/70 p-4 rounded-2xl border border-white/10">
+                        <li><strong>1.</strong> Ouvrez cette page dans <strong>Safari</strong>.</li>
+                        <li><strong>2.</strong> Touchez l'icône <strong>Partager</strong> <i class="fa-solid fa-arrow-up-from-bracket text-sky-400 mx-1"></i> en bas de l'écran.</li>
+                        <li><strong>3.</strong> Sélectionnez <strong>« Sur l'écran d'accueil »</strong> <i class="fa-regular fa-square-plus text-moon-300 mx-1"></i> puis <strong>Ajouter</strong>.</li>
+                    </ol>
+                </div>
+            `;
+            caption.textContent = "Fonctionne aussi sur Android via Chrome (Menu ⋮ → Ajouter à l'écran d'accueil).";
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openPhotoModal(type) {
+            const modal = document.getElementById('photo-modal');
+            const body = document.getElementById('modal-body');
+            const title = document.getElementById('modal-title');
+            const caption = document.getElementById('modal-caption');
+
+            if (type === 'moon') {
+                title.textContent = "Morzine 2026 • Photo Souvenir";
+                const moonSrc = document.getElementById('header-moon-img').src;
+                body.innerHTML = `<img src="${moonSrc}" alt="Icône Morzine 2026" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl border border-moon-300/40">`;
+                caption.textContent = "Photo utilisée pour l'icône de notre séjour à Morzine (19–26 décembre 2026).";
+            } else {
+                title.textContent = "Plan & Horaires Navettes Morzine (19 Déc. – 4 Avr.)";
+                const mapImg = document.getElementById('bus-map-img');
+                if (mapImg && mapImg.style.display !== 'none' && mapImg.complete && mapImg.naturalWidth > 0) {
+                    body.innerHTML = `<img src="${mapImg.src}" alt="Plan Officiel Navettes Morzine" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">`;
+                } else {
+                    const svgHtml = document.getElementById('svg-bus-map-fallback').innerHTML;
+                    body.innerHTML = `<div class="w-full max-w-4xl">${svgHtml}</div>`;
+                }
+                caption.textContent = "Pincez l'écran avec deux doigts pour zoomer sur les arrêts et les grilles horaires.";
+            }
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photo-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Initialisation au chargement de la page
+        window.addEventListener('DOMContentLoaded', () => {
+            generateAppIconFromMoonPhoto();
+            createSnowflakes();
+            updateStayCountdown();
+            renderGiteChecklist();
+            renderMealOwners('all');
+            renderMealSuggestions();
+            renderBusLines('all');
+            setPassDuration('1d');
+            renderActivities('all');
+            renderAmenities('all');
+        });
+    </script>
+</body>
+</html>
